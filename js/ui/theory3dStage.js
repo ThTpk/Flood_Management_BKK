@@ -654,25 +654,39 @@ export async function mountTheory3dStage({ containerEl, demData = null, bkkParam
 
   function updateSceneUhGeometry() {
     const tcM1 = state.uhTcHr;
+    const maxTb = 2.67 * (0.125 + 0.6 * tcM1 * 1.25);
+    const tMaxHr = Math.max(18.0, Math.ceil(maxTb + 2.5));
     const totalSeries = new Float32Array(UH_STEPS);
-    for (const zo of uhZoneObjects) {
+    const zoneSeries = uhZoneObjects.map(() => new Float32Array(UH_STEPS));
+
+    let maxZoneQ = 0.01;
+    uhZoneObjects.forEach((zo, zIdx) => {
       const tc = tcM1 * zo.zInfo.lagMult;
       const tp = 0.125 + 0.6 * tc;
       const tb = 2.67 * tp;
       const up = (0.208 * zo.zInfo.area) / tp;
       for (let i = 0; i < UH_STEPS; i++) {
-        const tHr = (i / (UH_STEPS - 1)) * 16.0;
+        const tHr = (i / (UH_STEPS - 1)) * tMaxHr;
         // Convolve the 3 excess rain bursts spaced 0.75h apart starting at t = 0.5h
         let q = 0;
         uhRainPulses.forEach((pulse, pIdx) => {
           q += pulse * evalTriangularUh(tHr - (0.5 + pIdx * 0.75), tp, tb, up);
         });
+        zoneSeries[zIdx][i] = q;
         totalSeries[i] += q;
-        const h = clamp(q * 0.24, 0.06, 3.3);
+        if (q > maxZoneQ) maxZoneQ = q;
+      }
+    });
+
+    const ZONE_MAX_H = 3.2;
+    uhZoneObjects.forEach((zo, zIdx) => {
+      for (let i = 0; i < UH_STEPS; i++) {
+        const q = zoneSeries[zIdx][i];
+        const h = Math.max(0.05, (q / maxZoneQ) * ZONE_MAX_H);
         zo.bars[i].scale.y = h;
         zo.bars[i].position.y = h * 0.5;
       }
-    }
+    });
 
     let maxSum = 0.01;
     let maxIdx = 0;
@@ -681,20 +695,25 @@ export async function mountTheory3dStage({ containerEl, demData = null, bkkParam
         maxSum = totalSeries[i];
         maxIdx = i;
       }
-      const h = clamp(totalSeries[i] * 0.14, 0.08, 4.2);
+    }
+
+    const SUM_MAX_H = 4.0;
+    for (let i = 0; i < UH_STEPS; i++) {
+      const h = Math.max(0.07, (totalSeries[i] / maxSum) * SUM_MAX_H);
       uhSumBars[i].scale.y = h;
       uhSumBars[i].position.y = h * 0.5;
     }
 
     const peakH = uhSumBars[maxIdx].scale.y;
     const peakX = uhSumBars[maxIdx].position.x;
+    const peakTimeHr = (maxIdx / (UH_STEPS - 1)) * tMaxHr;
     uhPeakOrb.position.set(peakX, peakH + 0.35, 4.7);
     const tpM1 = 0.125 + 0.6 * tcM1;
     const tbM1 = 2.67 * tpM1;
     const upM1 = (0.208 * 79.5) / tpM1;
     updateSpriteLabel(
       uhPeakLbl,
-      `ยอดคลื่นรวม Peak Lag (Tp=${tpM1.toFixed(1)} ชม.)`,
+      `ยอดคลื่นรวม Peak Lag (~${peakTimeHr.toFixed(1)} ชม.)`,
       'rgba(185, 28, 28, 0.92)'
     );
     uhPeakLbl.position.set(clamp(peakX, -2.5, 3.2), peakH + 1.05, 4.7);
@@ -703,7 +722,7 @@ export async function mountTheory3dStage({ containerEl, demData = null, bkkParam
     const lblStat = controlsBar?.querySelector('#lbl-3d-uh-stat');
     if (lblTc) lblTc.textContent = `${tcM1.toFixed(1)} ชม.`;
     if (lblStat) {
-      lblStat.innerHTML = `กรุงเทพกลาง: T<sub>p</sub> = <strong>${tpM1.toFixed(2)} ชม.</strong> | T<sub>b</sub> = <strong>${tbM1.toFixed(2)} ชม.</strong> | u<sub>p</sub> = <strong>${upM1.toFixed(2)} m³/s/มม.</strong>`;
+      lblStat.innerHTML = `กรุงเทพกลาง: T<sub>p</sub> = <strong>${tpM1.toFixed(2)} ชม.</strong> | T<sub>b</sub> = <strong>${tbM1.toFixed(2)} ชม.</strong> | u<sub>p</sub> = <strong>${upM1.toFixed(2)}</strong> | ยอดรวม Q<sub>in,peak</sub> = <strong>${maxSum.toFixed(1)} m³/s/มม.</strong>`;
     }
   }
 

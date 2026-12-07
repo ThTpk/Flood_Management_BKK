@@ -6,7 +6,7 @@
 
 import { loadJson } from './models/dataLoader.js?v=20261207bkk1';
 import { computeScsCnRunoff } from './models/hydrology.js?v=20261207bkk1';
-import { mountTheory3dStage } from './ui/theory3dStage.js?v=20261207bkk2';
+import { mountTheory3dStage } from './ui/theory3dStage.js?v=20261207bkk3';
 import { mountTheoryVisuals } from './ui/theoryVisuals.js?v=20261207bkk1';
 
 const THEORY_SCENES = [
