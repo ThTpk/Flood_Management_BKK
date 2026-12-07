@@ -1937,10 +1937,117 @@ body.citizen-mode .workspace {
   transition: all 0.15s ease;
 }
 
-.theory-jump-pill:hover {
+.theory-jump-pill:hover,
+.theory-jump-pill.active {
   background: #0284c7;
   color: #ffffff;
   border-color: #0369a1;
+}
+
+.theory-single-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.theory-single-stage > .theory-card[hidden] {
+  display: none !important;
+}
+
+.theory-sync-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  background: linear-gradient(90deg, #f0f9ff 0%, #ffffff 100%);
+  border: 1px solid #7dd3fc;
+  border-left: 5px solid #0284c7;
+  border-radius: 10px;
+}
+
+.theory-sync-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0c4a6e;
+}
+
+.theory-sync-sub {
+  font-size: 0.77rem;
+  color: #475569;
+  margin-top: 2px;
+}
+
+.theory-sync-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.theory-plain-box {
+  margin: 10px 0 12px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f0fdf4 0%, #f0f9ff 100%);
+  border: 1px solid #bae6fd;
+  border-left: 5px solid #0ea5e9;
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: #0f172a;
+}
+
+.theory-plain-lead {
+  margin: 0 0 8px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #0369a1;
+}
+
+.theory-analogy-banner {
+  margin: 8px 0 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px dashed #38bdf8;
+  font-size: 0.87rem;
+  line-height: 1.62;
+  color: #1e293b;
+}
+
+.theory-takeaways {
+  margin: 8px 0 0;
+  padding: 9px 12px 9px 28px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  font-size: 0.85rem;
+  line-height: 1.62;
+  color: #1e293b;
+}
+
+.theory-takeaways li {
+  margin-bottom: 5px;
+}
+
+.theory-takeaways li:last-child {
+  margin-bottom: 0;
+}
+
+.theory-formula-details {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.theory-formula-details > summary {
+  cursor: pointer;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #0369a1;
+  user-select: none;
 }
 
 .theory-grid-2 {

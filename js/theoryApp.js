@@ -6,8 +6,53 @@
 
 import { loadJson } from './models/dataLoader.js?v=20261207bkk1';
 import { computeScsCnRunoff } from './models/hydrology.js?v=20261207bkk1';
-import { mountTheory3dStage } from './ui/theory3dStage.js?v=20261207bkk1';
+import { mountTheory3dStage } from './ui/theory3dStage.js?v=20261207bkk2';
 import { mountTheoryVisuals } from './ui/theoryVisuals.js?v=20261207bkk1';
+
+const THEORY_SCENES = [
+  {
+    sceneId: 'rain_d8',
+    sectionId: 'sec-scs',
+    step: 1,
+    shortTitle: 'ทฤษฎีที่ 1 จาก 6: ฝนตกแล้วน้ำซึมดินหรือท่วมถนนได้อย่างไร? (SCS-CN)',
+    shortDesc: 'พื้นปูนในเมืองซับน้ำไม่ได้เหมือนดินหญ้า — ยิ่งฝนตกติดกันหลายวัน น้ำยิ่งขังเร็ว'
+  },
+  {
+    sceneId: 'uh_convolution',
+    sectionId: 'sec-uh',
+    step: 2,
+    shortTitle: 'ทฤษฎีที่ 2 จาก 6: ทำไมฝนหยุดตกแล้ว แต่น้ำในคลองยังสูงขึ้นต่อ? (Unit Hydrograph)',
+    shortDesc: 'พื้นที่ กทม. ราบเรียบมาก น้ำจากซอยต่าง ๆ ไหลมารวมกันทีหลัง (Peak Lag)'
+  },
+  {
+    sceneId: 'canal_tide',
+    sectionId: 'sec-hydraulics',
+    step: 3,
+    shortTitle: 'ทฤษฎีที่ 3 จาก 6: คลอง อุโมงค์ยักษ์ และน้ำทะเลหนุน ทำงานร่วมกันอย่างไร? (Manning)',
+    shortDesc: 'ขยะ–ตะกอนและน้ำหนุนทำให้คลองระบายช้าลง ต้องพร่องน้ำและเร่งสูบข้ามกำแพง'
+  },
+  {
+    sceneId: 'bathtub_msl',
+    sectionId: 'sec-2d-msl',
+    step: 4,
+    shortTitle: 'ทฤษฎีที่ 4 จาก 6: "ฝนท่วมขังในซอย" ต่างจาก "น้ำเจ้าพระยาล้นตลิ่ง" อย่างไร? (2D vs ม.รทก.)',
+    shortDesc: 'แยกให้ชัดระหว่างน้ำฝนล้นท่อภายในเมือง กับระดับน้ำทะเล/เจ้าพระยาเทียบคันกั้นน้ำ'
+  },
+  {
+    sceneId: 'ahp_stack',
+    sectionId: 'sec-ahp',
+    step: 5,
+    shortTitle: 'ทฤษฎีที่ 5 จาก 6: ทำไมบางซอยท่วมประจำ? แผนที่จุดเสี่ยงคิดคะแนนอย่างไร (AHP / FSI)',
+    shortDesc: 'นำปัจจัยพื้นที่ 7 ด้านมาชั่งน้ำหนักรวมเป็นแผนที่สีเขียว–แดง เพื่อส่งเครื่องสูบน้ำให้ถูกจุด'
+  },
+  {
+    sceneId: 'idf_ics',
+    sectionId: 'sec-idf-ics',
+    step: 6,
+    shortTitle: 'ทฤษฎีที่ 6 จาก 6: คำว่า "ฝนรอบ 25 ปี" และระดับเตือนภัย กทม. ดูอย่างไร? (IDF & ICS)',
+    shortDesc: 'พายุรอบ 25 ปีมีโอกาสเกิด 4% ทุกปี และระบบเตือนภัยจะยึดสัญญาณที่อันตรายที่สุดเสมอ'
+  }
+];
 
 const FALLBACK_AHP_FACTORS = [
   { name_th: 'ระยะห่างจากลำน้ำ/คลอง', weight: 0.2541 },
@@ -146,8 +191,128 @@ function initMicroCalculator() {
   updateCalc();
 }
 
+function initSingleTheoryController() {
+  let currentSceneId = 'rain_d8';
+  let stageController = null;
+
+  const sections = Array.from(document.querySelectorAll('[data-theory-scene]'));
+  const tocPills = Array.from(document.querySelectorAll('.theory-jump-pill[data-select-scene]'));
+  const tabBtns = Array.from(document.querySelectorAll('[data-3d-scene]'));
+  const flowNodes = Array.from(document.querySelectorAll('[data-flow-scene]'));
+  const syncTitleEl = document.getElementById('theory-sync-title');
+  const syncSubEl = document.getElementById('theory-sync-sub');
+  const prevBtn = document.getElementById('btn-theory-prev');
+  const nextBtn = document.getElementById('btn-theory-next');
+
+  function syncUiOnly(sceneId) {
+    const idx = THEORY_SCENES.findIndex((s) => s.sceneId === sceneId);
+    const meta = idx >= 0 ? THEORY_SCENES[idx] : THEORY_SCENES[0];
+    currentSceneId = meta.sceneId;
+
+    sections.forEach((sec) => {
+      const match = sec.getAttribute('data-theory-scene') === meta.sceneId;
+      sec.hidden = !match;
+    });
+
+    tabBtns.forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-3d-scene') === meta.sceneId);
+    });
+
+    tocPills.forEach((pill) => {
+      pill.classList.toggle('active', pill.getAttribute('data-select-scene') === meta.sceneId);
+    });
+
+    flowNodes.forEach((node) => {
+      const isMatch = node.getAttribute('data-flow-scene') === meta.sceneId;
+      node.setAttribute('opacity', isMatch ? '1' : '0.68');
+      const rect = node.querySelector('rect');
+      if (rect) rect.setAttribute('stroke-width', isMatch ? '3' : '1.4');
+    });
+
+    if (syncTitleEl) syncTitleEl.textContent = meta.shortTitle;
+    if (syncSubEl) syncSubEl.textContent = meta.shortDesc;
+
+    const currentIndex = THEORY_SCENES.findIndex((s) => s.sceneId === meta.sceneId);
+    if (prevBtn) {
+      prevBtn.disabled = currentIndex <= 0;
+      prevBtn.setAttribute('data-target-scene', currentIndex > 0 ? THEORY_SCENES[currentIndex - 1].sceneId : '');
+    }
+    if (nextBtn) {
+      nextBtn.disabled = currentIndex >= THEORY_SCENES.length - 1;
+      nextBtn.setAttribute('data-target-scene', currentIndex < THEORY_SCENES.length - 1 ? THEORY_SCENES[currentIndex + 1].sceneId : '');
+    }
+  }
+
+  function selectScene(sceneId, { scrollTarget = null, fromStage = false } = {}) {
+    const valid = THEORY_SCENES.some((s) => s.sceneId === sceneId);
+    const targetId = valid ? sceneId : 'rain_d8';
+    syncUiOnly(targetId);
+
+    if (!fromStage && stageController && typeof stageController.switchScene === 'function') {
+      stageController.switchScene(targetId);
+    }
+
+    if (scrollTarget) {
+      const el = document.getElementById(scrollTarget);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  // Fallback click wiring before WebGL finishes loading, plus TOC & flow diagram links
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-3d-scene');
+      if (id) selectScene(id);
+    });
+  });
+
+  tocPills.forEach((pill) => {
+    pill.addEventListener('click', (e) => {
+      const id = pill.getAttribute('data-select-scene');
+      if (!id) return;
+      e.preventDefault();
+      selectScene(id, { scrollTarget: 'sec-3d-animation' });
+    });
+  });
+
+  flowNodes.forEach((node) => {
+    node.addEventListener('click', () => {
+      const id = node.getAttribute('data-flow-scene');
+      if (id) selectScene(id, { scrollTarget: 'sec-3d-animation' });
+    });
+  });
+
+  prevBtn?.addEventListener('click', () => {
+    const target = prevBtn.getAttribute('data-target-scene');
+    if (target) selectScene(target, { scrollTarget: 'sec-3d-animation' });
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    const target = nextBtn.getAttribute('data-target-scene');
+    if (target) selectScene(target, { scrollTarget: 'sec-3d-animation' });
+  });
+
+  const hashId = window.location.hash ? window.location.hash.slice(1) : '';
+  const hashMatch = THEORY_SCENES.find((s) => s.sectionId === hashId);
+  if (hashMatch) {
+    currentSceneId = hashMatch.sceneId;
+  }
+  syncUiOnly(currentSceneId);
+
+  return {
+    getInitialSceneId: () => currentSceneId,
+    attachStage: (ctrl) => {
+      stageController = ctrl;
+    },
+    onStageSceneChange: (sceneId) => {
+      syncUiOnly(sceneId);
+    }
+  };
+}
+
 async function initTheoryApp() {
   initMicroCalculator();
+  const theoryCtrl = initSingleTheoryController();
   let params = null;
   let demData = null;
   try {
@@ -165,11 +330,16 @@ async function initTheoryApp() {
 
   const stageEl = document.getElementById('sec-3d-animation');
   if (stageEl) {
-    await mountTheory3dStage({
+    const ctrl = await mountTheory3dStage({
       containerEl: stageEl,
       demData,
-      bkkParams: params
+      bkkParams: params,
+      initialSceneId: theoryCtrl.getInitialSceneId(),
+      onSceneChange: (sceneId) => theoryCtrl.onStageSceneChange(sceneId)
     });
+    if (ctrl) {
+      theoryCtrl.attachStage(ctrl);
+    }
   }
 }
 

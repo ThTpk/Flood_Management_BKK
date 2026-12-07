@@ -213,7 +213,7 @@ function buildTerrainGeometry(THREE, terrain, width = 12, depth = 12.6, yScale =
   return geo;
 }
 
-export async function mountTheory3dStage({ containerEl, demData = null, bkkParams = null }) {
+export async function mountTheory3dStage({ containerEl, demData = null, bkkParams = null, onSceneChange = null, initialSceneId = 'rain_d8' }) {
   if (!containerEl) return null;
 
   const canvasWrap = containerEl.querySelector('#threejs-canvas-wrap');
@@ -570,7 +570,7 @@ export async function mountTheory3dStage({ containerEl, demData = null, bkkParam
   });
 
   // =========================================================================
-  // SCENE 2 (THEORY 2): 3D Unit Hydrograph Convolution & Peak Lag (ม.1–ม.3)
+  // SCENE 2 (THEORY 2): 3D Unit Hydrograph Convolution & Peak Lag (6 กลุ่มเขต กทม.)
   // =========================================================================
   const sUh = sceneGroups.uh_convolution;
   const uhBase = new THREE.Mesh(
@@ -1067,6 +1067,7 @@ export async function mountTheory3dStage({ containerEl, demData = null, bkkParam
   }
 
   function switchScene(sceneId) {
+    if (!sceneGroups[sceneId]) return;
     activeSceneId = sceneId;
     Object.entries(sceneGroups).forEach(([id, grp]) => {
       grp.visible = id === sceneId;
@@ -1074,6 +1075,7 @@ export async function mountTheory3dStage({ containerEl, demData = null, bkkParam
     tabBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-3d-scene') === sceneId));
     resetCameraForScene(sceneId);
     renderSceneControlsAndCaption();
+    if (typeof onSceneChange === 'function') onSceneChange(sceneId);
   }
 
   tabBtns.forEach((btn) => {
@@ -1190,7 +1192,7 @@ export async function mountTheory3dStage({ containerEl, demData = null, bkkParam
     renderer.render(scene, camera);
   }
 
-  switchScene('rain_d8');
+  switchScene(sceneGroups[initialSceneId] ? initialSceneId : 'rain_d8');
   animate();
 
   return {
