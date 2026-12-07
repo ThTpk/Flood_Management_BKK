@@ -110,10 +110,42 @@ function renderTelemetrySection(data) {
     `;
   }
 
+const TELEMETRY_KEY_LABELS_TH = {
+  min_bank_m_msl: 'ตลิ่งต่ำสุด (ม.รทก.)',
+  min_bank: 'ตลิ่งต่ำสุด (ม.รทก.)',
+  bank_m_msl: 'ระดับตลิ่ง (ม.รทก.)',
+  reference_bank_m_msl: 'ตลิ่งอ้างอิง (ม.รทก.)',
+  floodwall_m_msl: 'พนังกั้นน้ำ (ม.รทก.)',
+  floodwall_segment_m_msl: 'แนวพนังกั้นน้ำ',
+  warning_cms: 'เฝ้าระวัง (ลบ.ม./วิ)',
+  critical_cms: 'วิกฤต (ลบ.ม./วิ)',
+  historical_2554_peak_cms: 'สถิติปี 2554',
+  watch_high_tide_m_msl: 'เฝ้าระวังน้ำหนุน',
+  critical_m_msl: 'ระดับวิกฤต',
+  critical_tide_m_msl: 'น้ำหนุนวิกฤต (ม.รทก.)',
+  live_sample_m_msl: 'ค่าล่าสุด',
+  sample_wl_msl: 'ระดับน้ำตัวอย่าง (ม.รทก.)',
+  cpy015_bank_m_msl: 'ตลิ่ง CPY015 (ม.รทก.)',
+  cpy015_min_bank_m_msl: 'ตลิ่งต่ำสุด CPY015 (ม.รทก.)',
+  cpy015_sample_m_msl: 'ค่าล่าสุด CPY015',
+  glf001_sample_m_msl: 'ค่าล่าสุด GLF001',
+  BKK009_bank: 'ตลิ่ง BKK009 (ม.รทก.)',
+  BKK020_bank: 'ตลิ่ง BKK020 (ม.รทก.)',
+  BKK021_bank: 'ตลิ่ง BKK021 (ม.รทก.)',
+  'FW.LKB.01_bank': 'ตลิ่ง FW.LKB.01 (ม.รทก.)',
+  'FW.LKB.01_warn': 'เตือนภัย FW.LKB.01 (ม.รทก.)',
+  note: 'หมายเหตุ'
+};
+
 function formatFlexibleField(val, fallback = '-') {
   if (val === null || val === undefined || val === '') return fallback;
   if (typeof val === 'object' && !Array.isArray(val)) {
-    return Object.entries(val).map(([k, v]) => `${k}: ${v}`).join(' | ');
+    return Object.entries(val)
+      .map(([k, v]) => {
+        const label = TELEMETRY_KEY_LABELS_TH[k] || k.replace(/_m_msl$/i, ' (ม.รทก.)').replace(/_cms$/i, ' (ลบ.ม./วิ)').replace(/_/g, ' ');
+        return `${label}: ${v}`;
+      })
+      .join(' | ');
   }
   if (Array.isArray(val)) return val.join(', ');
   return String(val);
