@@ -1017,7 +1017,7 @@ export class BkkGisMap {
 }
 
 export class SplitFloodMap {
-  constructor({ containerEl, mode, bkkParams, boundaryGeoJson, waterwaysGeoJson, grid, sharedRasterCache }) {
+  constructor({ containerEl, mode, bkkParams, boundaryGeoJson, waterwaysGeoJson, grid, sharedRasterCache, showOfficeLabels = true }) {
     this.container = containerEl;
     this.mode = mode;
     this.bkkParams = bkkParams;
@@ -1025,6 +1025,7 @@ export class SplitFloodMap {
     this.waterwaysGeoJson = waterwaysGeoJson;
     this.grid = grid;
     this.rasterCache = sharedRasterCache || createSharedRasterCache(grid);
+    this.showOfficeLabels = showOfficeLabels !== false;
 
     this.map = null;
     this.basemaps = {};
@@ -1059,6 +1060,11 @@ export class SplitFloodMap {
 
   invalidateSize() {
     if (this.map) this.map.invalidateSize({ animate: false });
+  }
+
+  setOfficeLabelsVisible(visible) {
+    this.showOfficeLabels = Boolean(visible);
+    this.render();
   }
 
   focusCoordinates(lat, lon, zoom = 13, label = null) {
@@ -1134,8 +1140,10 @@ export class SplitFloodMap {
         const label = mslItem
           ? `${pt.name_th.split(' (')[0]} (+${mslItem.groundMsl.toFixed(2)} ม. | ${isFlooded ? `ท่วม ${mslItem.depthM.toFixed(2)} ม.` : 'พ้นน้ำ'})`
           : pt.name_th;
+        const showPermanent = this.showOfficeLabels && (pt.category === 'administration' || pt.id === 'pak_khlong_talat');
         m.bindTooltip(label, {
-          permanent: pt.category === 'administration' || pt.id === 'pak_khlong_talat',
+          permanent: showPermanent,
+          sticky: !showPermanent,
           direction: 'top',
           className: isFlooded ? 'map-label-flooded' : 'map-label-normal'
         });
@@ -1147,4 +1155,39 @@ export class SplitFloodMap {
       }
     }
   }
+}
+
+/**
+ * เชื่อมปุ่มขยายแผนที่เต็มจอ (.split-map-card.map-fullscreen) พร้อมกด Esc เพื่อย่อกลับ
+ */
+export function bindSplitMapFullscreen({ buttonEl, cardEl, mapInstance }) {
+  if (!buttonEl || !cardEl || !mapInstance) return;
+
+  const setExpanded = (expanded) => {
+    cardEl.classList.toggle('map-fullscreen', expanded);
+    document.body.classList.toggle('map-fullscreen-open', expanded);
+    buttonEl.classList.toggle('active-expand', expanded);
+    buttonEl.setAttribute('aria-pressed', String(expanded));
+    buttonEl.textContent = expanded ? '✕ ย่อกลับ' : '⛶ ขยายเต็มจอ';
+    requestAnimationFrame(() => {
+      mapInstance.invalidateSize();
+      setTimeout(() => mapInstance.invalidateSize(), 80);
+    });
+  };
+
+  buttonEl.addEventListener('click', () => {
+    setExpanded(!cardEl.classList.contains('map-fullscreen'));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && cardEl.classList.contains('map-fullscreen')) {
+      setExpanded(false);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (cardEl.classList.contains('map-fullscreen')) {
+      mapInstance.invalidateSize();
+    }
+  });
 }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>พื้นที่น้ำท่วมจากฝน 12 ชม. (ทีละ 15 นาที) — กรุงเทพมหานคร (50 เขต / 6 กลุ่มเขต)</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="./css/styles.css?v=20261207bkk1" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261207bkk2" />
 </head>
 <body>
   <header class="topbar">
@@ -192,6 +192,7 @@
               <option value="topo">ภูมิประเทศ (OpenTopo)</option>
             </select>
             <button id="btn-map-reset" class="preset-btn" type="button">รีเซ็ตมุมมอง</button>
+            <button id="btn-map-fullscreen" class="preset-btn map-fullscreen-btn" type="button" aria-pressed="false" title="ขยายแผนที่เต็มจอ (กด Esc เพื่อย่อกลับ)">⛶ ขยายเต็มจอ</button>
           </div>
         </div>
         <div id="model-flood-stats-bar" class="split-stats-bar">กำลังคำนวณผลแบบจำลอง...</div>
@@ -214,6 +215,6 @@
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script type="module" src="./js/rainFloodApp.js?v=20261207bkk1"></script>
+  <script type="module" src="./js/rainFloodApp.js?v=20261207bkk2"></script>
 </body>
 </html>

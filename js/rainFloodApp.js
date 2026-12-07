@@ -12,7 +12,7 @@ import {
   runHyetograph15mSimulation,
   evaluateHyetographStepOnGrid
 } from './models/hyetograph15mModel.js?v=20261207bkk1';
-import { SplitFloodMap } from './ui/gisMap.js?v=20261207bkk1';
+import { SplitFloodMap, bindSplitMapFullscreen } from './ui/gisMap.js?v=20261207bkk2';
 import { HyetographEditor } from './ui/hyetographEditor.js?v=20261207bkk1';
 
 const GROUP_COORDS = {
@@ -487,6 +487,12 @@ async function initRainFloodApp() {
       if (modelFloodMap.boundaryBounds && modelFloodMap.map) {
         modelFloodMap.map.fitBounds(modelFloodMap.boundaryBounds, { padding: [18, 18] });
       }
+    });
+
+    bindSplitMapFullscreen({
+      buttonEl: document.getElementById('btn-map-fullscreen'),
+      cardEl: document.querySelector('.split-map-card'),
+      mapInstance: modelFloodMap
     });
 
     renderGridForCurrentTime(true);

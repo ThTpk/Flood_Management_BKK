@@ -6,7 +6,7 @@
 import { loadCoreMapDatasets } from './models/dataLoader.js?v=20261207bkk1';
 import { buildSpatialGrid } from './models/overland2d.js?v=20261207bkk1';
 import { assessInundationByMsl } from './models/inundationMsl.js?v=20261207bkk1';
-import { SplitFloodMap } from './ui/gisMap.js?v=20261207bkk1';
+import { SplitFloodMap, bindSplitMapFullscreen } from './ui/gisMap.js?v=20261207bkk2';
 import { renderMslAssessmentPanel } from './ui/simulationPanel.js?v=20261207bkk1';
 
 async function initMslFloodApp() {
@@ -15,13 +15,15 @@ async function initMslFloodApp() {
     const { bkkParams, demData, boundaryGeoJson, waterwaysGeoJson, canalModelData } = await loadCoreMapDatasets();
     const grid = buildSpatialGrid(bkkParams, demData, boundaryGeoJson, waterwaysGeoJson, canalModelData);
 
+    const officeLabelsToggle = document.getElementById('toggle-office-labels');
     const mslFloodMap = new SplitFloodMap({
       containerEl: document.getElementById('map-msl-flood'),
       mode: 'msl_flood',
       bkkParams,
       boundaryGeoJson,
       waterwaysGeoJson,
-      grid
+      grid,
+      showOfficeLabels: officeLabelsToggle ? officeLabelsToggle.checked : true
     });
 
     const sliderEl = document.getElementById('input-flood-msl');
@@ -78,10 +80,20 @@ async function initMslFloodApp() {
       mslFloodMap.setBasemap(e.target.value);
     });
 
+    officeLabelsToggle?.addEventListener('change', (e) => {
+      mslFloodMap.setOfficeLabelsVisible(e.target.checked);
+    });
+
     document.getElementById('btn-map-reset')?.addEventListener('click', () => {
       if (mslFloodMap.boundaryBounds && mslFloodMap.map) {
         mslFloodMap.map.fitBounds(mslFloodMap.boundaryBounds, { padding: [18, 18] });
       }
+    });
+
+    bindSplitMapFullscreen({
+      buttonEl: document.getElementById('btn-map-fullscreen'),
+      cardEl: document.querySelector('.split-map-card'),
+      mapInstance: mslFloodMap
     });
 
     updateMsl();
