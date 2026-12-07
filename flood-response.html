@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ข้อมูลพื้นฐานการรับมือน้ำท่วม — กรุงเทพมหานคร (50 เขต / 6 กลุ่มเขต)</title>
+  <link rel="stylesheet" href="./css/styles.css?v=20261207bkk1" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>ข้อมูลปฏิบัติการ &amp; คู่มือรับมือน้ำท่วม — กรุงเทพมหานคร (50 เขต / 6 กลุ่มเขต)</h1>
+      <div class="subtitle">อ้างอิง สนน.กทม. (02-248-5115 / 1555), ThaiWater, กรมชลประทาน C.29A, กรมอุทกศาสตร์ GLF001, MEA 1130, MWA 1125 &amp; สิทธิ์เยียวยา กทม./กค. 2568</div>
+    </div>
+    <div class="topbar-right">
+      <div id="fr-summary-badge" class="overall-badge" style="background:#0369a1;">กำลังโหลดข้อมูล...</div>
+    </div>
+  </header>
+
+  <nav class="page-nav" aria-label="เมนูหลัก 6 หน้า">
+    <a class="page-nav-link" href="./index.html">1. ภาพรวมพื้นที่ &amp; ICS</a>
+    <a class="page-nav-link" href="./rain-flood.html">2. น้ำท่วมจากฝน 12 ชม. (ทีละ 15 นาที)</a>
+    <a class="page-nav-link" href="./msl-flood.html">3. น้ำท่วมตามระดับน้ำทะเล (ม.รทก.)</a>
+    <a class="page-nav-link" href="./theory.html">4. ทฤษฎี &amp; สมการคำนวณ</a>
+    <a class="page-nav-link" href="./references.html">5. เอกสารอ้างอิง &amp; งานวิจัย</a>
+    <a class="page-nav-link active" href="./flood-response.html">6. ข้อมูลรับมือน้ำท่วม</a>
+  </nav>
+
+  <details id="data-status-banner" class="status-banner">
+    <summary><strong>ขอบเขตข้อมูลปฏิบัติการ กทม. (Verified Real Data vs จุดรอรับรองรายเหตุการณ์):</strong> ข้อมูลทุกส่วนโหลดสดจาก <code>flood_response_operational_data.json</code> <span class="badge-verified">50 เขต • 80 กม. คันกั้นน้ำ • 6 อุโมงค์ • 38 แก้มลิง</span></summary>
+    <div class="status-banner-body">
+      1) คู่มือปฏิบัติการ กทม. ใช้เกณฑ์ฝนเมือง <strong>60 มม./ชม.</strong> (ความจุท่อ) และ <strong>100+ มม.</strong> (ฝนหนักมากจุดอ่อนถนน) ร่วมกับอัตราไหล <strong>C.29A บางไทร</strong> (&ge;2,500–3,500 cms) และฐานน้ำทะเล <strong>GLF001</strong> • 2) รายชื่ออาคารศูนย์พักพิงชั่วคราวเปิดจริงทุกรอบเหตุการณ์ต้องรอสำนักงานเขตประกาศรับรองหน้างาน (<code>NOT_FOUND_PUBLIC_NEEDS_BMA_FIELD_VERIFY</code>) ติดตามผ่านสายด่วน <strong>1555</strong> หรือ Traffy Fondue
+    </div>
+  </details>
+
+  <main class="fr-page-wrap">
+    <section class="ref-filter-bar" aria-label="กรองข้อมูลรับมือน้ำท่วม">
+      <div class="ref-search-wrap">
+        <label for="fr-search-input" style="font-size:0.8rem;font-weight:700;white-space:nowrap;">🔎 ค้นหา:</label>
+        <input id="fr-search-input" class="ref-search-input" type="search" placeholder="พิมพ์คำค้น เช่น C.29A, ปากคลองตลาด, พระโขนง, อุโมงค์, แจ้งวัฒนะ, ดินแดง, 9000, 88600, 1130..." />
+      </div>
+      <div class="ref-filter-pills" role="group" aria-label="กรองหมวดข้อมูลรับมือน้ำท่วม">
+        <button type="button" class="ref-cat-btn active" data-fr-cat="all">ทั้งหมด</button>
+        <button type="button" class="ref-cat-btn" data-fr-cat="telemetry">ตรวจวัด &amp; เจ้าพระยา</button>
+        <button type="button" class="ref-cat-btn" data-fr-cat="embankments">พนัง อุโมงค์ &amp; แก้มลิง</button>
+        <button type="button" class="ref-cat-btn" data-fr-cat="roads_shelters">จุดอ่อนถนน รพ. &amp; พักพิง</button>
+        <button type="button" class="ref-cat-btn" data-fr-cat="citizen">ประชาชน &amp; เยียวยา</button>
+        <button type="button" class="ref-cat-btn" data-fr-cat="hotlines">50 เขต &amp; สายด่วน</button>
+      </div>
+    </section>
+
+    <section class="theory-card" data-fr-section="telemetry" aria-label="สถานีตรวจวัดน้ำเจ้าพระยา คลองใน และเรดาร์ฝน กทม.">
+      <h2>
+        <span>1. สถานีตรวจวัดน้ำเหนือ C.29A–เจ้าพระยา–คลองใน–เรดาร์ฝน &amp; ตัวแปลง ร.ส.ท. ↔ ม.รทก.</span>
+        <span class="badge-verified">ชป. / ThaiWater / สนน.กทม. / กรมอุทกศาสตร์</span>
+      </h2>
+
+      <div class="fr-two-col">
+        <div class="fr-datum-box" aria-label="เครื่องมือแปลงหน่วยระดับน้ำทะเล ร.ส.ท. เป็น ม.รทก.">
+          <div class="fr-box-title">
+            <span>🌊 เครื่องมือแปลงหน่วย ร.ส.ท. (กรมอุทกศาสตร์) ↔ ม.รทก. (MSL)</span>
+            <span class="badge-verified">ม.รทก. ≈ ร.ส.ท. − 1.84 ม.</span>
+          </div>
+          <div class="fr-datum-grid">
+            <label class="fr-datum-field">
+              <span>ระดับน้ำกรมอุทกศาสตร์ (<strong>ม. ร.ส.ท. / Chart Datum</strong>)</span>
+              <input id="fr-rst-input" type="number" step="0.01" value="3.84" />
+            </label>
+            <div class="fr-datum-arrow" aria-hidden="true">⇄</div>
+            <label class="fr-datum-field">
+              <span>ระดับเทียบพื้นดินบนบก (<strong>ม.รทก. / MSL</strong>)</span>
+              <input id="fr-msl-input" type="number" step="0.01" value="2.00" />
+            </label>
+          </div>
+          <div id="fr-datum-status" class="fr-datum-status"></div>
+          <div class="preset-row" style="margin-top:6px;">
+            <span class="muted" style="font-size:0.72rem;font-weight:700;">ค่าทดสอบเร็ว:</span>
+            <button type="button" class="preset-btn" data-rst-preset="3.54">3.54 ร.ส.ท. (+1.70 เฝ้าระวัง)</button>
+            <button type="button" class="preset-btn active-preset" data-rst-preset="3.84">3.84 ร.ส.ท. (+2.00 นอกคันฯ)</button>
+            <button type="button" class="preset-btn" data-rst-preset="4.34">4.34 ร.ส.ท. (+2.50 สูงมาก)</button>
+            <button type="button" class="preset-btn" data-rst-preset="4.84">4.84 ร.ส.ท. (+3.00 ใกล้พนัง)</button>
+          </div>
+          <p class="muted" style="font-size:0.72rem;margin:6px 0 0;">หมายเหตุ Datum: ความสัมพันธ์ <code>ม.รทก. ≈ ร.ส.ท. − 1.84 ม.</code> เป็นค่าประมาณมาตรฐานที่สถานีป้อมพระจุลจอมเกล้าฯ (GLF001) จุดตรวจวัดในแม่น้ำเจ้าพระยาตอนบนและจุดฐานดินทรุดควรเทียบตารางหมุดฐานประจำปีของกรมอุทกศาสตร์และ สนน.กทม.</p>
+        </div>
+
+        <div class="fr-live-links-box">
+          <div class="fr-box-title">
+            <span>📡 เปิดดูโทรมาตรและเรดาร์ฝนกรุงเทพมหานครสด</span>
+            <span class="badge-verified">Real-Time Links</span>
+          </div>
+          <div class="fr-live-links-grid">
+            <a class="fr-ext-link" href="https://dds.bangkok.go.th" target="_blank" rel="noopener noreferrer">
+              <strong>ศูนย์ป้องกันน้ำท่วม กทม. (DDS)</strong>
+              <span>สถานีสูบน้ำ อุโมงค์ ระดับน้ำเจ้าพระยา–คลอง</span>
+            </a>
+            <a class="fr-ext-link" href="https://weather.bangkok.go.th" target="_blank" rel="noopener noreferrer">
+              <strong>เรดาร์ฝน กทม. (หนองจอก &amp; หนองแขม)</strong>
+              <span>ตรวจกลุ่มฝนความละเอียดสูงทั่ว 50 เขต</span>
+            </a>
+            <a class="fr-ext-link" href="https://www.thaiwater.net/water/wl" target="_blank" rel="noopener noreferrer">
+              <strong>ThaiWater: เจ้าพระยา &amp; คลองใน กทม.</strong>
+              <span>ปากคลองตลาด, สะพานพุทธ, AIT001, GLF001</span>
+            </a>
+            <a class="fr-ext-link" href="https://water.rid.go.th" target="_blank" rel="noopener noreferrer">
+              <strong>กรมชลประทาน: น้ำเหนือ C.29A บางไทร</strong>
+              <span>เฝ้าระวังปริมาณน้ำไหลผ่านเหนือ กทม.</span>
+            </a>
+            <a class="fr-ext-link" href="https://weather.tmd.go.th" target="_blank" rel="noopener noreferrer">
+              <strong>เรดาร์ฝน กรมอุตุฯ (TMD — เวลา UTC+7)</strong>
+              <span>พยากรณ์อากาศและฝน 24 ชม. กรุงเทพมหานคร</span>
+            </a>
+            <a class="fr-ext-link" href="https://www.hydro.navy.mi.th/tide.html" target="_blank" rel="noopener noreferrer">
+              <strong>กรมอุทกศาสตร์ กองทัพเรือ</strong>
+              <span>ตารางน้ำขึ้น–ลงแม่น้ำเจ้าพระยา (ร.ส.ท.)</span>
+            </a>
+          </div>
+          <div id="fr-tmd-thresholds" class="fr-tmd-row"></div>
+        </div>
+      </div>
+
+      <h3>1.1 สถานีตรวจวัดเจ้าพระยา &amp; น้ำทะเลหนุน (C.29A, ปากคลองตลาด, GLF001)</h3>
+      <div class="table-scroll-x" style="margin-bottom:10px;">
+        <table class="gantt-table" style="font-size:0.75rem;">
+          <thead>
+            <tr>
+              <th>รหัส &amp; สถานี</th>
+              <th>หน่วยงาน</th>
+              <th>ระดับคันกั้นน้ำ / ตลิ่ง (ม.รทก.)</th>
+              <th>เกณฑ์แจ้งเตือน / วิกฤต</th>
+              <th>ดูสด / พิกัด</th>
+            </tr>
+          </thead>
+          <tbody id="fr-stations-tbody"></tbody>
+        </table>
+      </div>
+
+      <h3>1.2 สถานีคลองชั้นใน (BMA/ThaiWater) และสถานีเรดาร์ฝน กทม.</h3>
+      <div id="fr-rain-stations-grid" class="fr-mini-cards"></div>
+    </section>
+
+    <section class="theory-card" data-fr-section="embankments" aria-label="แนวป้องกันน้ำท่วม อุโมงค์ยักษ์ สถานีสูบน้ำ และแก้มลิง กทม.">
+      <h2>
+        <span>2. คันกั้นน้ำเจ้าพระยา (80 กม.), 16 ชุมชนนอกคันฯ, 6 อุโมงค์ยักษ์, สถานีสูบน้ำ &amp; 38 แก้มลิง</span>
+        <span class="badge-verified">สำนักการระบายน้ำ กทม.</span>
+      </h2>
+      <div id="fr-embankments-wrap"></div>
+      <div id="fr-tunnels-pumps-wrap" style="margin-top:10px;"></div>
+    </section>
+
+    <section class="theory-card" data-fr-section="roads_shelters" aria-label="จุดอ่อนถนน โรงพยาบาล 6 กลุ่มเขต และมาตรฐานศูนย์พักพิง กทม.">
+      <h2>
+        <span>3. จุดอ่อนน้ำท่วมถนน 7 สายหลัก, โรงพยาบาล 6 กลุ่มเขต &amp; มาตรฐานศูนย์พักพิง กทม.</span>
+        <span class="badge-demo">รายการเปิดศูนย์พักพิงรอประกาศสำนักงานเขตรายเหตุการณ์</span>
+      </h2>
+      <h3>3.1 ถนนและจุดอ่อนน้ำท่วมขังซ้ำซาก (7 เส้นทางอ้างอิง)</h3>
+      <div id="fr-road-advisories-grid" class="fr-mini-cards" style="margin-bottom:10px;"></div>
+
+      <h3>3.2 โรงพยาบาลหลัก 6 กลุ่มเขต กทม. &amp; มาตรฐานศูนย์พักพิงชั่วคราว (3.5 ตร.ม./คน)</h3>
+      <div id="fr-hospitals-shelters-wrap"></div>
+    </section>
+
+    <section class="theory-card" data-fr-section="citizen" aria-label="คู่มือประชาชน 3 ระยะ MEA 1130 MWA 1125 การเดินทาง และสิทธิ์เยียวยา">
+      <h2>
+        <span>4. คู่มือประชาชน 3 ระยะ (MEA 1130 / MWA 1125 / BTS-MRT-เรือ) &amp; เยียวยา 9,000 / 88,600 บาท</span>
+        <span class="badge-verified">บันทึกอัตโนมัติ (bkk_citizen_prep_v1)</span>
+      </h2>
+
+      <div class="fr-checklist-header">
+        <div id="fr-prep-progress" class="fr-progress-text">ความคืบหน้าเตรียมพร้อม: กำลังโหลด...</div>
+        <button id="fr-reset-prep" type="button" class="preset-btn">↺ รีเซ็ต Checklist</button>
+      </div>
+      <div id="fr-phases-grid" class="fr-phases-grid"></div>
+
+      <h3>4.1 กฎความปลอดภัย กฟน. (MEA 1130), กปน. (MWA 1125) และเกณฑ์น้ำลึกบนถนน 4 ระดับ + ขนส่งสาธารณะ</h3>
+      <div id="fr-utilities-grid" class="ref-cards-grid" style="margin-bottom:8px;"></div>
+      <div id="fr-road-depths-grid" class="fr-depth-cards" style="margin-bottom:10px;"></div>
+
+      <h3>4.2 สิทธิ์เงินเยียวยา ครม. 9,000 บาท &amp; ข้อบัญญัติ กทม./กค. 2568 (ซ่อมบ้านสูงสุด 88,600 บาท)</h3>
+      <div id="fr-relief-wrap"></div>
+    </section>
+
+    <section class="theory-card" data-fr-section="hotlines" aria-label="ทำเนียบสายด่วน กทม. และ 50 สำนักงานเขต">
+      <h2>
+        <span>5. ศูนย์รับแจ้งเหตุ กทม. &amp; ทำเนียบสายด่วน 50 สำนักงานเขต (ค้นหาตามชื่อเขต/กลุ่มเขต)</span>
+        <span class="badge-verified">กทม. 1555 • ครบ 50 สำนักงานเขต</span>
+      </h2>
+      <div id="fr-central-hotlines-grid" class="ref-cards-grid" style="margin-bottom:12px;"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+        <h3 style="margin:0;">5.1 รายชื่อเบอร์โทรศัพท์ 50 สำนักงานเขต กรุงเทพมหานคร (แบ่งตาม 6 กลุ่มเขต)</h3>
+        <input id="fr-district-search" class="ref-search-input" style="max-width:280px;" type="search" placeholder="พิมพ์ชื่อเขต เช่น ดินแดง, จตุจักร, ลาดกระบัง..." />
+      </div>
+      <div class="table-scroll-x">
+        <table class="gantt-table" style="font-size:0.75rem;">
+          <thead>
+            <tr>
+              <th>เขต</th>
+              <th>กลุ่มเขต</th>
+              <th>โทรศัพท์สำนักงานเขต</th>
+              <th>สถานะตรวจสอบ</th>
+            </tr>
+          </thead>
+          <tbody id="fr-districts-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/floodResponseApp.js?v=20261207bkk1"></script>
+</body>
+</html>

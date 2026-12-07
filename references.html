@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เอกสารอ้างอิง &amp; งานวิจัยที่เกี่ยวข้อง — กรุงเทพมหานคร (50 เขต / 6 กลุ่มเขต)</title>
+  <link rel="stylesheet" href="./css/styles.css?v=20261207bkk1" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>คลังเอกสารอ้างอิง งานวิจัย และแหล่งข้อมูล GIS — กรุงเทพมหานคร (50 เขต / 6 กลุ่มเขต)</h1>
+      <div class="subtitle">รหัส DOPA 10 (1,568.737 ตร.กม. ทางการ / 1,566.58 ตร.กม. เรขาคณิต | ประชากร 5,422,568 คน) | แยกชัดเจนระหว่างข้อมูลจริงราชการ และพารามิเตอร์สาธิต (Demo)</div>
+    </div>
+    <div class="topbar-right">
+      <div id="ref-count-badge" class="overall-badge" style="background:#0369a1;">กำลังโหลดรายการ...</div>
+    </div>
+  </header>
+
+  <nav class="page-nav" aria-label="เมนูหลัก 6 หน้า">
+    <a class="page-nav-link" href="./index.html">1. ภาพรวมพื้นที่ &amp; ICS</a>
+    <a class="page-nav-link" href="./rain-flood.html">2. น้ำท่วมจากฝน 12 ชม. (ทีละ 15 นาที)</a>
+    <a class="page-nav-link" href="./msl-flood.html">3. น้ำท่วมตามระดับน้ำทะเล (ม.รทก.)</a>
+    <a class="page-nav-link" href="./theory.html">4. ทฤษฎี &amp; สมการคำนวณ</a>
+    <a class="page-nav-link active" href="./references.html">5. เอกสารอ้างอิง &amp; งานวิจัย</a>
+    <a class="page-nav-link" href="./flood-response.html">6. ข้อมูลรับมือน้ำท่วม</a>
+  </nav>
+
+  <details id="data-status-banner" class="status-banner">
+    <summary><strong>หลักความโปร่งใสของโครงการ:</strong> ทุกข้อมูลตัวเลข แผนที่ และสมการบนเว็บทั้ง 6 หน้าสามารถตรวจสอบย้อนกลับไปยังเอกสารต้นทางและไฟล์ JSON ได้ <span class="badge-verified">50 เขต กทม. | OSM 454 | Copernicus DEM</span></summary>
+    <div class="status-banner-body">
+      ระบบนี้จัดทำเพื่อสนับสนุนการวิเคราะห์เชิงพื้นที่ การซ้อมแผน และระบบบัญชาการเหตุการณ์ กอปภ.กทม. โดยระบุขอบเขตข้อมูลจริง vs ค่าสาธิตตามวรรณกรรมไว้อย่างชัดเจนเพื่อป้องกันการนำผลจำลองเบื้องต้นไปใช้แทนแบบก่อสร้างหรือระบบโทรมาตรจริงของ สนน.กทม.
+    </div>
+  </details>
+
+  <main class="ref-page-wrap">
+    <section class="ref-filter-bar" aria-label="ค้นหาและกรองเอกสารอ้างอิง">
+      <div class="ref-search-wrap">
+        <label for="ref-search-input" style="font-size:0.8rem;font-weight:700;white-space:nowrap;">🔎 ค้นหา:</label>
+        <input id="ref-search-input" class="ref-search-input" type="search" placeholder="พิมพ์คำค้น เช่น Saaty, SCS-CN, เจ้าพระยา, คลองแสนแสบ, พระโขนง, อุโมงค์, C.29A, Demo..." />
+      </div>
+      <div class="ref-filter-pills" role="group" aria-label="กรองตามหมวดหมู่">
+        <button type="button" class="ref-cat-btn active" data-ref-cat="all">ทั้งหมด</button>
+        <button type="button" class="ref-cat-btn" data-ref-cat="academic">งานวิจัยวิชาการ</button>
+        <button type="button" class="ref-cat-btn" data-ref-cat="agency">หน่วยงานราชการ &amp; กฎหมาย</button>
+        <button type="button" class="ref-cat-btn" data-ref-cat="gis">ฐานข้อมูล GIS &amp; DEM</button>
+        <button type="button" class="ref-cat-btn" data-ref-cat="transparency">ความโปร่งใส &amp; Demo</button>
+      </div>
+    </section>
+
+    <section class="theory-card" data-ref-section="transparency" aria-label="ความโปร่งใสของข้อมูลจริงและค่าสาธิต">
+      <h2>
+        <span>ความโปร่งใสของข้อมูล: ข้อมูลจริง (Verified Real Data) vs ค่าสาธิตตามวรรณกรรม (Demo Assumptions)</span>
+        <span class="badge-demo">แนวทางการสอบเทียบกับโทรมาตร สนน.กทม.</span>
+      </h2>
+      <div class="table-scroll-x">
+        <table class="gantt-table" style="font-size:0.78rem;">
+          <thead>
+            <tr>
+              <th style="width:22%;">ชุดข้อมูล / องค์ประกอบ</th>
+              <th style="width:39%;">ข้อมูลจริง (Verified Real Data)</th>
+              <th style="width:39%;">สมมติฐานสาธิต (Demo — รอสอบเทียบภาคสนาม)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-ref-search="ขอบเขต ประชากร 50 เขต 6 กลุ่มเขต DOPA 10 1568.737 1566.58">
+              <td><strong>แนวเขต &amp; ประชากร</strong></td>
+              <td><span class="badge-verified">ข้อมูลจริง</span> OpenGISData-Thailand / DOPA 10 ครบ <strong>50 เขต / 6 กลุ่มเขต</strong> (พื้นที่เรขาคณิต <strong>1,566.58 ตร.กม.</strong> / ทางการ <strong>1,568.737 ตร.กม.</strong>) และประชากร <strong>5,422,568 คน</strong> (DOPA 2568)</td>
+              <td>พารามิเตอร์อุทกวิทยาสรุปเป็น 6 กลุ่มเขต (เช่น <i>CN</i><sub>II</sub>, <i>L</i>, <i>S</i>) เพื่อจำลองภาพรวมมหานคร ใช้ร่วมกับแผนผังท่อซอยจริงของแต่ละสำนักงานเขต</td>
+            </tr>
+            <tr data-ref-search="คลอง แม่น้ำ OSM 454 14 คลอง แสนแสบ ลาดพร้าว เปรมประชากร เจ้าพระยา">
+              <td><strong>โครงข่ายแม่น้ำและคลอง 14 สาย</strong></td>
+              <td><span class="badge-verified">ข้อมูลจริง</span> OpenStreetMap Overpass API <strong>454 waterways</strong> + ความยาว <i>L</i> และความลาดชัน <i>S</i> จริงสำหรับแม่น้ำเจ้าพระยา + 13 คลองหลักในเขต กทม.</td>
+              <td><span class="badge-demo">Demo Cross-Section</span> หน้าตัดคางหมูเทียบเท่าและสัมประสิทธิ์ <i>n</i> สะอาด/ตื้นเขิน — ต้องปรับด้วยรูปตัดสำรวจจริงของ สนน.กทม.</td>
+            </tr>
+            <tr data-ref-search="DEM ความสูง m MSL Copernicus GLO-90 28x25 17 จุด">
+              <td><strong>ระดับความสูง (DEM) &amp; 17 จุดจริง</strong></td>
+              <td><span class="badge-verified">ข้อมูลจริง</span> <strong>Copernicus DEM GLO-90</strong> กริด 28×25 ครอบคลุม 50 เขต พร้อมพิกัดอ้างอิงจริง <strong>17 จุด</strong> ทั่ว กทม.</td>
+              <td>Copernicus GLO-90 เป็น DSM ความละเอียด ~90 ม. ซึ่งยอดอาคารในเมืองชั้นในอาจอ่านสูงกว่าผิวถนน — งานระดับซอยต้องเทียบหมุดระดับ กทม./กรมแผนที่ทหาร</td>
+            </tr>
+            <tr data-ref-search="ฝน WMO IDF 1702.1 พระโขนง 173 อุโมงค์ พระราม 9 บางซื่อ หนองบอน มักกะสัน C.29A">
+              <td><strong>ฝน, อุโมงค์ยักษ์ &amp; สถานีสูบน้ำ</strong></td>
+              <td><span class="badge-verified">ข้อมูลจริง</span> สถิติฝน WMO 48455 กรุงเทพฯ 1991–2020 (เฉลี่ย <strong>1,702.1 มม./ปี</strong>), เกณฑ์ท่อ กทม. <strong>60 มม./ชม.</strong>, <strong>6 อุโมงค์ยักษ์</strong>, สถานีพระโขนง (<strong>173 cms</strong>) และคันกั้นน้ำ <strong>80 กม. (+2.80–3.50 ม.รทก.)</strong></td>
+              <td><span class="badge-demo">Demo IDF/AHP</span> สมการ Sherman IDF กรุงเทพฯ (<code>a=2050, m=0.18, b=18, n=0.82</code>), น้ำหนัก AHP 7 ปัจจัย (CR 0.0101), และทรัพยากรเสริม 6 กลุ่มเขต</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:10px 0 4px;font-size:0.84rem;color:#991b1b;">ความเสี่ยงและข้อจำกัด 4 ด้าน (โหลดจาก <code>bkk_parameters.json</code>)</h3>
+      <ul id="ref-risks-list" class="gov-list" style="font-size:0.78rem;line-height:1.5;"></ul>
+    </section>
+
+    <section class="theory-card" data-ref-section="academic" aria-label="งานวิจัยวิชาการนานาชาติและการประยุกต์ในกรุงเทพมหานคร">
+      <h2>
+        <span>หมวด 1 — งานวิจัยวิชาการนานาชาติ &amp; กรอบวิธีการศึกษา Polder เมืองใหญ่</span>
+        <span class="badge-verified">8 เอกสารหลัก</span>
+      </h2>
+      <div class="ref-cards-grid">
+        <article class="ref-item-card" data-ref-search="Saaty 1980 AHP Analytic Hierarchy Process CR RI น้ำหนัก 7 ปัจจัย">
+          <div class="ref-item-head">
+            <span class="ref-item-title">1. Saaty, T. L. (1980) — Analytic Hierarchy Process (AHP)</span>
+            <span class="badge-verified">MCDA Theory</span>
+          </div>
+          <div class="ref-item-citation">Saaty, T. L. (1980). <em>The Analytic Hierarchy Process</em>. McGraw-Hill. กำหนดมาตราส่วนเปรียบเทียบเชิงคู่ (1–9 Scale), ค่าความสอดคล้อง &lambda;<sub>max</sub> และเกณฑ์ Consistency Ratio (<i>CR = CI/RI &lt; 0.10</i>) โดยชุด 7 ปัจจัย กทม. มี <strong>CR = 0.0101</strong></div>
+          <div class="ref-usage-row">
+            <span class="muted" style="font-size:0.7rem;">นำไปใช้จริงใน:</span>
+            <a class="ref-usage-tag" href="./theory.html#sec-ahp">theory.html (#sec-ahp)</a>
+            <span class="ref-usage-tag">ahpRisk.js</span>
+            <span class="ref-usage-tag">bkk_parameters.json</span>
+          </div>
+        </article>
+
+        <article class="ref-item-card" data-ref-search="Kazakis Kougias Patsialis 2015 FIGUSED AHP 7 ปัจจัย FSI">
+          <div class="ref-item-head">
+            <span class="ref-item-title">2. Kazakis, Kougias &amp; Patsialis (2015) — กรอบ FIGUSED 7 ปัจจัย</span>
+            <span class="badge-verified">Peer-Reviewed</span>
+          </div>
+          <div class="ref-item-citation">Kazakis, N., Kougias, I., &amp; Patsialis, T. (2015). Assessment of flood hazard areas at a regional scale using an index-based approach and Analytical Hierarchy Process. <em>Science of the Total Environment</em>, 538, 555–563.</div>
+          <div class="ref-usage-row">
+            <span class="muted" style="font-size:0.7rem;">นำไปใช้จริงใน:</span>
+            <a class="ref-usage-tag" href="./index.html">index.html (AHP Layer)</a>
+            <span class="ref-usage-tag">ahpRisk.js</span>
+          </div>
+        </article>
+
+        <article class="ref-item-card" data-ref-search="Danumah 2016 Geoenvironmental Disasters urban GIS-MCDA">
+          <div class="ref-item-head">
+            <span class="ref-item-title">3. Danumah et al. (2016) — GIS-MCDA มหานครขยายตัวหนาแน่น</span>
+            <span class="badge-verified">Peer-Reviewed</span>
+          </div>
+          <div class="ref-item-citation">Danumah, J. H., et al. (2016). Flood risk assessment and mapping in Abidjan district using multi-criteria evaluation (AHP) model and geoinformation techniques. <em>Geoenvironmental Disasters</em>, 3(1), 10.</div>
+          <div class="ref-usage-row">
+            <span class="muted" style="font-size:0.7rem;">นำไปใช้จริงใน:</span>
+            <a class="ref-usage-tag" href="./index.html">index.html</a>
+            <span class="ref-usage-tag">overland2d.js (LULC/HSG)</span>
+          </div>
+        </article>
+
+        <article class="ref-item-card" data-ref-search="Vojtek Vojtekova 2019 Water AHP TWI Drainage Density CN">
+          <div class="ref-item-head">
+            <span class="ref-item-title">4. Vojtek &amp; Vojteková (2019) — AHP + TWI + Drainage Density</span>
+            <span class="badge-verified">Peer-Reviewed</span>
+          </div>
+          <div class="ref-item-citation">Vojtek, M., &amp; Vojteková, J. (2019). Flood Susceptibility Mapping on a National Scale in Slovakia Using the Analytical Hierarchy Process. <em>Water</em>, 11(2), 364. ผสาน TWI = ln(<i>A</i><sub>s</sub>/tan&beta;), ความหนาแน่นลำน้ำ <i>D</i><sub>d</sub>, ระยะห่างคลอง และ Curve Number</div>
+          <div class="ref-usage-row">
+            <span class="muted" style="font-size:0.7rem;">นำไปใช้จริงใน:</span>
+            <span class="ref-usage-tag">overland2d.js (TWI &amp; Dd)</span>
+            <span class="ref-usage-tag">ahpRisk.js</span>
+          </div>
+        </article>
+
+        <article class="ref-item-card" data-ref-search="USDA NRCS 1986 TR-55 SCS Curve Number AMC Discrete UH">
+          <div class="ref-item-head">
+            <span class="ref-item-title">5. USDA-NRCS (1986) — TR-55 SCS-CN, AMC &amp; Triangular UH</span>
+            <span class="badge-verified">US Standard</span>
+          </div>
+          <div class="ref-item-citation">USDA Natural Resources Conservation Service (1986). <em>Urban Hydrology for Small Watersheds (Technical Release 55)</em>. สมการ <i>S, I</i><sub>a</sub> = 0.2<i>S</i>, <i>Q</i>, การปรับ <i>CN</i> ตาม <i>AMC I/II/III</i>, Incremental excess &Delta;<i>q</i><sub>k</sub> และ SCS Triangular Unit Hydrograph</div>
+          <div class="ref-usage-row">
+            <span class="muted" style="font-size:0.7rem;">นำไปใช้จริงใน:</span>
+            <a class="ref-usage-tag" href="./rain-flood.html">rain-flood.html</a>
+            <a class="ref-usage-tag" href="./theory.html#sec-scs">theory.html (#sec-scs)</a>
+          </div>
+        </article>
+
+        <article class="ref-item-card" data-ref-search="Chow 1959 1988 Manning Kirpich Tc Rational Method">
+          <div class="ref-item-head">
+            <span class="ref-item-title">6. Chow (1959) &amp; Chow, Maidment &amp; Mays (1988) — Open-Channel &amp; Applied Hydrology</span>
+            <span class="badge-verified">Hydrology Textbook</span>
+          </div>
+          <div class="ref-item-citation">Chow, V. T. (1959). <em>Open-Channel Hydraulics</em>; Chow, V. T., Maidment, D. R., &amp; Mays, L. W. (1988). <em>Applied Hydrology</em> (McGraw-Hill). สมการ Manning, เวลาไหลรวม Kirpich <i>T</i><sub>c</sub> และ Rational Method</div>
+          <div class="ref-usage-row">
+            <span class="muted" style="font-size:0.7rem;">นำไปใช้จริงใน:</span>
+            <a class="ref-usage-tag" href="./theory.html#sec-hydraulics">theory.html (#sec-hydraulics)</a>
+            <span class="ref-usage-tag">hydrology.js / canalCapacityModel.js</span>
+          </div>
+        </article>
+
+        <article class="ref-item-card" data-ref-search="EPA SWMM Rossman Polder กรุงเทพมหานคร Bangkok Chao Phraya">
+          <div class="ref-item-head">
+            <span class="ref-item-title">7. US EPA SWMM (Rossman) &amp; การวิเคราะห์ระบบปิดล้อม Polder กรุงเทพฯ</span>
+            <span class="badge-verified">Urban Drainage</span>
+          </div>
+          <div class="ref-item-citation">Rossman, L. A. (US EPA). <em>Storm Water Management Model (SWMM) User's Manual</em> ร่วมกับหลักการ Polder City สำหรับพื้นที่ลุ่มต่ำริมเจ้าพระยา กทม. ที่ต้องควบคุมระดับน้ำด้วยคันกั้นน้ำ ประตูระบายน้ำ อุโมงค์ยักษ์ และสถานีสูบน้ำ</div>
+          <div class="ref-usage-row">
+            <span class="muted" style="font-size:0.7rem;">นำไปใช้จริงใน:</span>
+            <span class="ref-usage-tag">drainageModel.js</span>
+            <span class="ref-usage-tag">hyetograph15mModel.js</span>
+          </div>
+        </article>
+
+        <article class="ref-item-card" data-ref-search="Moriasi 2007 NSE R2 PBIAS Calibration Validation">
+          <div class="ref-item-head">
+            <span class="ref-item-title">8. Moriasi et al. (2007) — เกณฑ์ประเมินความแม่นยำการสอบเทียบ</span>
+            <span class="badge-verified">Calibration Standard</span>
+          </div>
+          <div class="ref-item-citation">Moriasi, D. N., et al. (2007). Model evaluation guidelines for systematic quantification of accuracy in watershed simulations. <em>Transactions of the ASABE</em>, 50(3), 885–900. เกณฑ์ยอมรับ <strong>NSE &ge; 0.50</strong>, <strong>R² &ge; 0.60</strong>, <strong>|PBIAS| &lt; 25%</strong></div>
+          <div class="ref-usage-row">
+            <span class="muted" style="font-size:0.7rem;">นำไปใช้จริงใน:</span>
+            <a class="ref-usage-tag" href="./index.html">index.html (แท็บมาตรฐาน)</a>
+            <a class="ref-usage-tag" href="./theory.html#sec-idf-ics">theory.html (#sec-idf-ics)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="theory-card" data-ref-section="agency" aria-label="เอกสารราชการ แผนปฏิบัติการ และหน่วยงานอ้างอิงจริง กรุงเทพมหานคร">
+      <h2>
+        <span>หมวด 2 — หน่วยงานหลัก เอกสารราชการ และมาตรฐานปฏิบัติการกรุงเทพมหานคร</span>
+        <span class="badge-verified">6 หน่วยงาน &amp; ข้อบัญญัติ กทม.</span>
+      </h2>
+      <div class="ref-cards-grid">
+        <article class="ref-item-card is-agency" data-ref-search="สนน.กทม. สำนักการระบายน้ำ 02-248-5115 1555 อุโมงค์ยักษ์ พระโขนง คันกั้นน้ำ">
+          <div class="ref-item-head">
+            <span class="ref-item-title">1. สำนักการระบายน้ำ กรุงเทพมหานคร (สนน.กทม.) — ศูนย์ป้องกันน้ำท่วม</span>
+            <span class="badge-verified">ปฏิบัติการหลัก กทม.</span>
+          </div>
+          <div class="ref-item-citation">ศูนย์ป้องกันน้ำท่วม กทม. (โทร. <strong>02-248-5115</strong> / สายด่วน <strong>1555</strong> / @traffyfondue) — ควบคุมแนวพนังกั้นน้ำ <strong>80 กม. (+2.80–3.50 ม.รทก.)</strong>, <strong>6 อุโมงค์ระบายน้ำหลัก</strong>, สถานีสูบน้ำพระโขนง (<strong>173 m³/s</strong>) และ <strong>38 แก้มลิง (13.71 ล้าน ลบ.ม.)</strong></div>
+          <div class="ref-usage-row">
+            <a class="ref-link-pill" href="https://dds.bangkok.go.th" target="_blank" rel="noopener noreferrer">🔗 dds.bangkok.go.th</a>
+            <a class="ref-link-pill" href="https://weather.bangkok.go.th" target="_blank" rel="noopener noreferrer">🔗 weather.bangkok.go.th</a>
+          </div>
+        </article>
+
+        <article class="ref-item-card is-agency" data-ref-search="กรมชลประทาน RID C.29A บางไทร C.12 เจ้าพระยา 2500 3500">
+          <div class="ref-item-head">
+            <span class="ref-item-title">2. กรมชลประทาน (RID) — สถานีวัดน้ำเหนือ C.29A บางไทร &amp; โครงข่ายเจ้าพระยา</span>
+            <span class="badge-verified">ข้อมูลน้ำเหนือ</span>
+          </div>
+          <div class="ref-item-citation">ติดตามปริมาณน้ำไหลผ่านเหนือ กทม. ที่สถานี <strong>C.29A บางไทร</strong> (เกณฑ์เตือน 2,500 cms / วิกฤต 3,500 cms) ร่วมกับประตูระบายน้ำรอบพื้นที่ปริมณฑล โทร. <strong>1460</strong></div>
+          <div class="ref-usage-row">
+            <a class="ref-link-pill" href="https://water.rid.go.th" target="_blank" rel="noopener noreferrer">🔗 water.rid.go.th</a>
+            <span class="ref-usage-tag">flood-response.html</span>
+          </div>
+        </article>
+
+        <article class="ref-item-card is-agency" data-ref-search="กรมอุตุนิยมวิทยา TMD WMO 48455 กรุงเทพ 1702.1 60 มม./ชม.">
+          <div class="ref-item-head">
+            <span class="ref-item-title">3. กรมอุตุนิยมวิทยา (TMD) &amp; WMO 48455 Climate Normals (1991–2020)</span>
+            <span class="badge-verified">สถิติฝนจริง</span>
+          </div>
+          <div class="ref-item-citation">สถิติภูมิอากาศสถานี <strong>48455 กรุงเทพฯ</strong>: ปริมาณฝนเฉลี่ย <strong>1,702.1 มม./ปี</strong> เดือนฝนสูงสุด กันยายน (<strong>335.9 มม.</strong>) และเกณฑ์ฝนรายวัน 4–5 ระดับของ TMD</div>
+          <div class="ref-usage-row">
+            <a class="ref-link-pill" href="https://www.tmd.go.th" target="_blank" rel="noopener noreferrer">🔗 tmd.go.th</a>
+            <span class="ref-usage-tag">drainage_rainfall_tiers.json</span>
+          </div>
+        </article>
+
+        <article class="ref-item-card is-agency" data-ref-search="สสน. ThaiWater GLF001 ป้อมพระจุล ปากคลองตลาด สะพานพุทธ AIT001 BKK">
+          <div class="ref-item-head">
+            <span class="ref-item-title">4. สสน. (ThaiWater) &amp; กรมอุทกศาสตร์ — สถานีเจ้าพระยาและน้ำทะเลหนุน</span>
+            <span class="badge-verified">โทรมาตร &amp; Datum</span>
+          </div>
+          <div class="ref-item-citation">ระดับน้ำแม่น้ำเจ้าพระยา (<strong>ปากคลองตลาด</strong>, สะพานพุทธ CPY015, บางนา) คลองแสนแสบ (<strong>AIT001</strong>) และฐานน้ำขึ้น–ลง <strong>GLF001</strong> (<code>ม.รทก. = ร.ส.ท. − 1.84 ม.</code>)</div>
+          <div class="ref-usage-row">
+            <a class="ref-link-pill" href="https://www.thaiwater.net" target="_blank" rel="noopener noreferrer">🔗 thaiwater.net</a>
+            <a class="ref-link-pill" href="https://www.hydro.navy.mi.th/tide.html" target="_blank" rel="noopener noreferrer">🔗 hydro.navy.mi.th</a>
+          </div>
+        </article>
+
+        <article class="ref-item-card is-agency" data-ref-search="ปภ. 1784 CBS ข้อบัญญัติ กทม. 88600 9000 claim.bangkok.go.th ทางรัฐ">
+          <div class="ref-item-head">
+            <span class="ref-item-title">5. ปภ. (1784 / CBS), ข้อบัญญัติ กทม. &amp; ระเบียบกระทรวงการคลัง พ.ศ. 2568</span>
+            <span class="badge-verified">กฎหมาย &amp; เยียวยา</span>
+          </div>
+          <div class="ref-item-citation">พ.ร.บ. ปภ. 2550, แจ้งเตือน CBS (1784), มติ ครม. <strong>9,000 บาท/ครัวเรือน</strong> และข้อบัญญัติ กทม. (ฉบับที่ 6 พ.ศ. 2567) ปรับเพดานซ่อมบ้าน <strong>88,600 บาท</strong> ยื่นทาง <code>claim.bangkok.go.th</code> / แอปฯ <strong>ทางรัฐ</strong> ภายใน 30 วัน</div>
+          <div class="ref-usage-row">
+            <a class="ref-link-pill" href="https://claim.bangkok.go.th" target="_blank" rel="noopener noreferrer">🔗 claim.bangkok.go.th</a>
+            <a class="ref-usage-tag" href="./flood-response.html">flood-response.html</a>
+          </div>
+        </article>
+
+        <article class="ref-item-card is-agency" data-ref-search="MEA 1130 MWA 1125 199 1669 1197 สำนักการแพทย์ กรุงเทพมหานคร">
+          <div class="ref-item-head">
+            <span class="ref-item-title">6. เครือข่ายฉุกเฉิน 50 สำนักงานเขต กทม. &amp; สาธารณูปโภคหลัก</span>
+            <span class="badge-verified">สายด่วน กทม.</span>
+          </div>
+          <div class="ref-item-citation">กทม. <strong>1555</strong>, สปภ. <strong>199</strong>, เอราวัณ <strong>1669</strong>, จราจร <strong>1197</strong>, กฟน. <strong>MEA 1130</strong>, กปน. <strong>MWA 1125</strong> พร้อมทำเนียบ 50 สำนักงานเขต และ รพ. ใน 6 กลุ่มเขต กทม.</div>
+          <div class="ref-usage-row">
+            <a class="ref-usage-tag" href="./flood-response.html">flood-response.html (50 เขต)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="theory-card" data-ref-section="gis" aria-label="ฐานข้อมูล GIS, DEM และโครงข่ายลำน้ำจริงกรุงเทพมหานคร">
+      <h2>
+        <span>หมวด 3 — ฐานข้อมูล GIS, Copernicus DEM GLO-90 และโครงข่าย 14 ลำน้ำหลัก กทม.</span>
+        <span class="badge-verified">Live JSON Tables</span>
+      </h2>
+      <div class="ref-cards-grid" style="margin-bottom:10px;">
+        <article class="ref-item-card is-gis" data-ref-search="OpenGISData-Thailand DOPA 10 50 เขต bkk_boundary.geojson 1566.58">
+          <div class="ref-item-head">
+            <span class="ref-item-title">OpenGISData-Thailand — แนวเขต 50 เขต / 6 กลุ่มเขต กทม.</span>
+            <span class="badge-verified">50 Polygons • 1,566.58 km²</span>
+          </div>
+          <div class="ref-item-citation">ขอบเขตการปกครองจริง <code>bkk_boundary.geojson</code> ใช้คำนวณ Point-in-Polygon ตัดขอบ Raster และแยกรายงาน 6 กลุ่มเขตบนแผนที่ทั้ง 3 หน้า</div>
+          <div class="ref-usage-row"><span class="ref-usage-tag">overland2d.js / gisMap.js</span></div>
+        </article>
+
+        <article class="ref-item-card is-gis" data-ref-search="OpenStreetMap Overpass API 454 waterways bkk_waterways.geojson">
+          <div class="ref-item-head">
+            <span class="ref-item-title">OpenStreetMap Overpass API (454 Waterways) &amp; Basemap Tiles</span>
+            <span class="badge-verified">Real Geometry</span>
+          </div>
+          <div class="ref-item-citation">ข้อมูลแม่น้ำและคลองจริง <code>bkk_waterways.geojson</code> (454 features: แม่น้ำเจ้าพระยา &amp; คลองระบายน้ำ กทม.) เชื่อมกับแผนที่ฐาน OSM, Esri World Imagery และ OpenTopoMap</div>
+          <div class="ref-usage-row">
+            <a class="ref-link-pill" href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">🔗 openstreetmap.org</a>
+            <span class="ref-usage-tag">canalCapacityModel.js</span>
+          </div>
+        </article>
+
+        <article class="ref-item-card is-gis" data-ref-search="Copernicus DEM GLO-90 28x25 MSL bkk_dem_elevation.json">
+          <div class="ref-item-head">
+            <span class="ref-item-title">Copernicus DEM GLO-90 (28×25 Grid ทั่วกรุงเทพมหานคร)</span>
+            <span class="badge-verified">m MSL Grid</span>
+          </div>
+          <div class="ref-item-citation">ไฟล์กริด 28×25 (<code>bkk_dem_elevation.json</code>) ใช้คำนวณ 2D D8 Slope, Bathtub m MSL (หน้า 3) และ 3D Terrain Mesh (หน้า 4)</div>
+          <div class="ref-usage-row">
+            <a class="ref-usage-tag" href="./msl-flood.html">msl-flood.html</a>
+            <a class="ref-usage-tag" href="./theory.html#sec-3d-animation">theory.html (3D DEM)</a>
+          </div>
+        </article>
+
+        <article class="ref-item-card is-gis" data-ref-search="พิกัดอ้างอิงจริง 17 จุด กทม. เสาชิงช้า ดินแดง ปากคลองตลาด ดอนเมือง พระโขนง">
+          <div class="ref-item-head">
+            <span class="ref-item-title">ฐานพิกัดอ้างอิงจริง 17 จุดทั่ว กทม. (Nominatim / สนน.กทม.)</span>
+            <span class="badge-verified">EPSG:4326</span>
+          </div>
+          <div class="ref-item-citation">จุดอ้างอิง 17 แห่งครบ 6 กลุ่มเขต (เช่น ศาลาว่าการ กทม. 1–2, ปากคลองตลาด, สนามบินดอนเมือง, สถานีพระโขนง, ศูนย์ฯ อุโมงค์) แสดงสถานะ ม.รทก. ในหน้า 1 และ 3</div>
+          <div class="ref-usage-row"><span class="ref-usage-tag">inundationMsl.js / gisMap.js</span></div>
+        </article>
+      </div>
+
+      <h3 style="margin:6px 0 4px;font-size:0.86rem;color:#0c4a6e;">ตารางโครงข่าย 14 แม่น้ำ/คลองหลัก กทม. (โหลดสดจาก <code>canal_capacity_model.json</code>)</h3>
+      <div class="table-scroll-x" style="margin-bottom:12px;">
+        <table class="gantt-table" style="font-size:0.74rem;">
+          <thead>
+            <tr>
+              <th>ลำดับ &amp; ชื่อลำน้ำ / แนวเขต</th>
+              <th>OSM Way IDs</th>
+              <th style="text-align:right;">ความยาว (ม.)</th>
+              <th style="text-align:right;">ลาดชัน (<i>S</i>)</th>
+              <th style="text-align:right;">หัว→ท้าย (ม.รทก.)</th>
+              <th style="text-align:right;">Q<sub>cap</sub> สะอาด/ตื้นเขิน</th>
+            </tr>
+          </thead>
+          <tbody id="ref-canals-tbody"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:6px 0 4px;font-size:0.86rem;color:#0c4a6e;">ตารางพิกัดอ้างอิงจริง 17 จุด กทม. (โหลดสดจาก <code>bkk_parameters.json</code> &amp; <code>bkk_dem_elevation.json</code>)</h3>
+      <div class="table-scroll-x">
+        <table class="gantt-table" style="font-size:0.74rem;">
+          <thead>
+            <tr>
+              <th>สถานที่ / จุดอ้างอิง</th>
+              <th>พิกัด (Lat, Lon)</th>
+              <th style="text-align:right;">ระดับ DEM (ม.รทก.)</th>
+              <th>แหล่งที่มา (Source)</th>
+            </tr>
+          </thead>
+          <tbody id="ref-points-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/referencesApp.js?v=20261207bkk1"></script>
+</body>
+</html>

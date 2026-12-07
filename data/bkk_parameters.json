@@ -1,0 +1,1684 @@
+{
+  "metadata": {
+    "project_name": "ระบบ GIS และแบบจำลองทางคณิตศาสตร์วิเคราะห์จุดเสี่ยงน้ำท่วม–คาดการณ์การไหลของน้ำ กรุงเทพมหานคร (50 เขต / 6 กลุ่มเขต)",
+    "target_area": {
+      "city_name_th": "กรุงเทพมหานคร (Bangkok Metropolitan Administration: BMA)",
+      "dopa_code": "10",
+      "administrative_structure": "50 สำนักงานเขต แบ่งเป็น 6 กลุ่มเขตการบริหาร (กรุงเทพกลาง, กรุงเทพใต้, กรุงเทพเหนือ, กรุงเทพตะวันออก, กรุงธนเหนือ, กรุงธนใต้)",
+      "basin": "ลุ่มน้ำเจ้าพระยาตอนล่าง (ฝั่งพระนคร Polder ตะวันออก & ฝั่งธนบุรี Polder ตะวันตก)",
+      "official_area_sqkm": 1568.737,
+      "area_sqkm_from_geometry": 1566.58,
+      "population_dopa_2566": 5471588,
+      "population_dopa_2567_approx": 5455020,
+      "population_dopa_2568_official": 5422568,
+      "population_daytime_with_commuters_approx": "8,000,000 - 10,000,000+",
+      "population_source": "สำนักบริหารการทะเบียน กรมการปกครอง (2566 รายเขต = 5,471,588 คน; 2567 = 5,455,020 คน; 2568 = 5,422,568 คน)",
+      "jurisdiction_note": "ระบบป้องกันน้ำท่วมหลักดูแลโดยสำนักการระบายน้ำ กทม. (พนังกั้นน้ำริมเจ้าพระยา ~80 กม., อุโมงค์ระบายน้ำขนาดใหญ่, สถานีสูบน้ำหลัก และแก้มลิง 38 แห่ง ความจุ ~13.71 ล้าน ลบ.ม.)"
+    },
+    "methodology_template_source": "โครงสร้างมาตรฐานงานวิจัย GIS-MCDA/AHP + SCS-CN + Rational + Sherman IDF + Manning/Polder (เข้ากันได้กับ schema ต้นแบบเพื่อเชื่อมหน้าเว็บ 6 หน้า)",
+    "prepared_by": "Agent 1 (Flood Research & Modeling Analyst)",
+    "version": "1.0.0",
+    "last_updated": "2026-12-07",
+    "data_transparency_notice": "ขอบเขต 50 เขต (bkk_boundary.geojson), โครงข่ายคลอง 454 features จาก OSM Overpass (bkk_waterways.geojson), พิกัด 17 จุดสำคัญจาก Nominatim/ThaiWater, DEM Copernicus GLO-90 (bkk_dem_elevation.json), สถิติประชากร กรมการปกครอง (DOPA 2566–2568), สถิติภูมิอากาศ WMO กรุงเทพฯ (1991–2020: 1,702.1 มม./ปี), กำลังสูบสถานีพระโขนง (173 ลบ.ม./วิ) และอุโมงค์ระบายน้ำ (พระราม 9/บางซื่อ/บึงหนองบอน 60 ลบ.ม./วิ, มักกะสัน 45 ลบ.ม./วิ, เปรมฯ 30 ลบ.ม./วิ) เป็นข้อมูลจริง ส่วนน้ำหนัก AHP, พารามิเตอร์รับน้ำย่อย 6 กลุ่มเขต, หน้าตัดคลองออกแบบ และสัมประสิทธิ์ IDF Baseline เป็นค่าสาธิต (is_demo_parameter=true)"
+  },
+  "spatial_reference": {
+    "crs": "EPSG:4326",
+    "recommended_metric_crs_for_gis": "EPSG:32647 (WGS 84 / UTM Zone 47N)",
+    "map_center": {
+      "lat": 13.7563,
+      "lon": 100.55,
+      "zoom": 11
+    },
+    "verified_points": [
+      {
+        "id": "bma_city_hall_saochingcha",
+        "name_th": "ศาลาว่าการ กทม. (เสาชิงช้า) เขตพระนคร",
+        "category": "administration",
+        "zone_group": "central_bkk",
+        "lat": 13.753682,
+        "lon": 100.501754,
+        "dem_m_msl": 9.0,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim / ThaiWater RF.KTY.03 & Copernicus DEM GLO-90"
+      },
+      {
+        "id": "bma_city_hall_2_dindaeng",
+        "name_th": "ศาลาว่าการ กทม. 2 (ดินแดง)",
+        "category": "administration",
+        "zone_group": "central_bkk",
+        "lat": 13.770797,
+        "lon": 100.553913,
+        "dem_m_msl": 3.0,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim / ThaiWater RF.KTY.03 & Copernicus DEM GLO-90"
+      },
+      {
+        "id": "pak_khlong_talat",
+        "name_th": "ปากคลองตลาด (ริมเจ้าพระยา เขตพระนคร)",
+        "category": "telemetry_landmark",
+        "zone_group": "central_bkk",
+        "lat": 13.741709,
+        "lon": 100.49633,
+        "dem_m_msl": 10.0,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim / ThaiWater RF.KTY.03 & Copernicus DEM GLO-90"
+      },
+      {
+        "id": "victory_monument",
+        "name_th": "อนุสาวรีย์ชัยสมรภูมิ เขตราชเทวี",
+        "category": "landmark",
+        "zone_group": "central_bkk",
+        "lat": 13.764931,
+        "lon": 100.538286,
+        "dem_m_msl": 3.0,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim / ThaiWater RF.KTY.03 & Copernicus DEM GLO-90"
+      },
+      {
+        "id": "asok_sukhumvit",
+        "name_th": "แยกอโศก–สุขุมวิท เขตวัฒนา/คลองเตย",
+        "category": "commercial_hub",
+        "zone_group": "south_bkk",
+        "lat": 13.736401,
+        "lon": 100.561268,
+        "dem_m_msl": 10.0,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim / ThaiWater RF.KTY.03 & Copernicus DEM GLO-90"
+      },
+      {
+        "id": "ratchada_latphrao",
+        "name_th": "แยกรัชดา–ลาดพร้าว เขตจตุจักร/ห้วยขวาง",
+        "category": "hotspot",
+        "zone_group": "north_bkk",
+        "lat": 13.805456,
+        "lon": 100.574832,
+        "dem_m_msl": 6.0,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim / ThaiWater RF.KTY.03 & Copernicus DEM GLO-90"
+      },
+      {
+        "id": "don_mueang_airport",
+        "name_th": "ท่าอากาศยานดอนเมือง เขตดอนเมือง",
+        "category": "infrastructure",
+        "zone_group": "north_bkk",
+        "lat": 13.912221,
+        "lon": 100.603531,
+        "dem_m_msl": 1.0,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim / ThaiWater RF.KTY.03 & Copernicus DEM GLO-90"
+      },
+      {
+        "id": "sai_mai_office",
+        "name_th": "สำนักงานเขตสายไหม / คลองหกวาสายล่าง",
+        "category": "administration",
+        "zone_group": "north_bkk",
+        "lat": 13.895223,
+        "lon": 100.660816,
+        "dem_m_msl": 4.0,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim / ThaiWater RF.KTY.03 & Copernicus DEM GLO-90"
+      },
+      {
+        "id": "min_buri_office",
+        "name_th": "สำนักงานเขตมีนบุรี / แยกมีนบุรี",
+        "category": "administration",
+        "zone_group": "east_bkk",
+        "lat": 13.813498,
+        "lon": 100.731738,
+        "dem_m_msl": 3.0,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim / ThaiWater RF.KTY.03 & Copernicus DEM GLO-90"
+      },
+      {
+        "id": "nong_chok_office",
+        "name_th": "สำนักงานเขตหนองจอก",
+        "category": "administration",
+        "zone_group": "east_bkk",
+        "lat": 13.855724,
+        "lon": 100.862575,
+        "dem_m_msl": 6.0,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim / ThaiWater RF.KTY.03 & Copernicus DEM GLO-90"
+      },
+      {
+        "id": "lat_krabang_office",
+        "name_th": "สำนักงานเขตลาดกระบัง / คลองประเวศบุรีรมย์",
+        "category": "administration",
+        "zone_group": "east_bkk",
+        "lat": 13.721904,
+        "lon": 100.75914,
+        "dem_m_msl": 3.0,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim / ThaiWater RF.KTY.03 & Copernicus DEM GLO-90"
+      },
+      {
+        "id": "bang_na_intersection",
+        "name_th": "แยกบางนา เขตบางนา",
+        "category": "landmark",
+        "zone_group": "south_bkk",
+        "lat": 13.673179,
+        "lon": 100.606736,
+        "dem_m_msl": 7.0,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim / ThaiWater RF.KTY.03 & Copernicus DEM GLO-90"
+      },
+      {
+        "id": "siriraj_bangkok_noi",
+        "name_th": "ศิริราช – คลองบางกอกน้อย เขตบางกอกน้อย",
+        "category": "hospital_landmark",
+        "zone_group": "thonburi_north",
+        "lat": 13.757822,
+        "lon": 100.485383,
+        "dem_m_msl": 13.0,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim / ThaiWater RF.KTY.03 & Copernicus DEM GLO-90"
+      },
+      {
+        "id": "bang_khae_office",
+        "name_th": "สำนักงานเขตบางแค – ถ.เพชรเกษม",
+        "category": "administration",
+        "zone_group": "thonburi_south",
+        "lat": 13.695856,
+        "lon": 100.409305,
+        "dem_m_msl": 4.0,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim / ThaiWater RF.KTY.03 & Copernicus DEM GLO-90"
+      },
+      {
+        "id": "bang_khun_thian_office",
+        "name_th": "สำนักงานเขตบางขุนเทียน – คลองสนามชัย",
+        "category": "administration",
+        "zone_group": "thonburi_south",
+        "lat": 13.660964,
+        "lon": 100.435385,
+        "dem_m_msl": 5.0,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim / ThaiWater RF.KTY.03 & Copernicus DEM GLO-90"
+      },
+      {
+        "id": "phra_khanong_pump",
+        "name_th": "สถานีสูบน้ำพระโขนง (ปากคลองพระโขนง)",
+        "category": "pumping_station",
+        "zone_group": "south_bkk",
+        "lat": 13.70857,
+        "lon": 100.59542,
+        "dem_m_msl": 2.0,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim / ThaiWater RF.KTY.03 & Copernicus DEM GLO-90"
+      },
+      {
+        "id": "rama9_bang_kapi_canal",
+        "name_th": "อุโมงค์/บึงรับน้ำพระราม 9–แสนแสบ",
+        "category": "tunnel_drainage",
+        "zone_group": "central_bkk",
+        "lat": 13.759819,
+        "lon": 100.59405,
+        "dem_m_msl": 5.0,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim / ThaiWater RF.KTY.03 & Copernicus DEM GLO-90"
+      }
+    ],
+    "demo_schematic_polylines": {
+      "is_demo_geometry": false,
+      "warning_th": "ใช้เส้นโครงข่ายลำน้ำและคลองสายหลักจริง 454 features จาก bkk_waterways.geojson เป็นหลัก (แนวน้ำท่า/ถนนโครงร่างเสริมเพื่อเชื่อมแผนที่)",
+      "highways": [
+        {
+          "id": "vibhavadi_rangsit",
+          "name_th": "ถ.วิภาวดีรังสิต – ดอนเมืองโทลล์เวย์",
+          "role": "แกนเหนือ–ใต้ (ดอนเมือง–หลักสี่–จตุจักร–ดินแดง)",
+          "coordinates": [
+            [
+              13.9122,
+              100.6035
+            ],
+            [
+              13.8055,
+              100.5748
+            ],
+            [
+              13.7708,
+              100.5539
+            ]
+          ]
+        },
+        {
+          "id": "sukhumvit_rd",
+          "name_th": "ถ.สุขุมวิท (อโศก – พระโขนง – บางนา)",
+          "role": "แกนกรุงเทพใต้เชื่อมสถานีสูบน้ำพระโขนงและบางนา",
+          "coordinates": [
+            [
+              13.7364,
+              100.5613
+            ],
+            [
+              13.7086,
+              100.5954
+            ],
+            [
+              13.6732,
+              100.6067
+            ]
+          ]
+        },
+        {
+          "id": "phetkasem_rd",
+          "name_th": "ถ.เพชรเกษม (บางกอกใหญ่ – ภาษีเจริญ – บางแค – หนองแขม)",
+          "role": "แกนหลักกรุงธนใต้ขนานคลองภาษีเจริญ",
+          "coordinates": [
+            [
+              13.73,
+              100.47
+            ],
+            [
+              13.7144,
+              100.437
+            ],
+            [
+              13.6959,
+              100.4093
+            ],
+            [
+              13.7057,
+              100.3493
+            ]
+          ]
+        }
+      ],
+      "canals": [
+        {
+          "id": "chao_phraya_axis",
+          "canal_model_id": "chao_phraya_river",
+          "name_th": "แม่น้ำเจ้าพระยา (ช่วง กทม.)",
+          "coordinates": [
+            [
+              13.8162,
+              100.5072
+            ],
+            [
+              13.7578,
+              100.4854
+            ],
+            [
+              13.7417,
+              100.4963
+            ],
+            [
+              13.7003,
+              100.4928
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "ahp_model": {
+    "description": "GIS-MCDA Analytic Hierarchy Process ปรับบริบทพื้นที่ปิดล้อม Polder กรุงเทพมหานคร (Saaty 1980; Kazakis et al. 2015; Vojtek & Vojteková 2019)",
+    "is_demo_parameter": true,
+    "consistency": {
+      "n": 7,
+      "lambda_max": 7.07982,
+      "ci": 0.0133,
+      "ri": 1.32,
+      "cr": 0.01008,
+      "cr_threshold": 0.1,
+      "is_consistent": true
+    },
+    "factors": [
+      {
+        "id": "distance_from_river",
+        "name_th": "ระยะห่างจากแม่น้ำเจ้าพระยา/คลองสายหลัก",
+        "unit": "m",
+        "weight": 0.2541,
+        "reclass_rules": [
+          {
+            "range": "< 150 m",
+            "score": 5,
+            "risk": "สูงมาก"
+          },
+          {
+            "range": "150 - 400 m",
+            "score": 4,
+            "risk": "สูง"
+          },
+          {
+            "range": "400 - 800 m",
+            "score": 3,
+            "risk": "ปานกลาง"
+          },
+          {
+            "range": "800 - 1500 m",
+            "score": 2,
+            "risk": "ต่ำ"
+          },
+          {
+            "range": "> 1500 m",
+            "score": 1,
+            "risk": "ต่ำมาก"
+          }
+        ]
+      },
+      {
+        "id": "slope",
+        "name_th": "ระดับความสูงต่ำและความลาดชัน (Lowland Slope/DEM)",
+        "unit": "%",
+        "weight": 0.2209,
+        "reclass_rules": [
+          {
+            "range": "< 0.5% (หรือระดับพื้น <= 1.5 ม.รทก.)",
+            "score": 5,
+            "risk": "สูงมาก"
+          },
+          {
+            "range": "0.5 - 1.2%",
+            "score": 4,
+            "risk": "สูง"
+          },
+          {
+            "range": "1.2 - 2.5%",
+            "score": 3,
+            "risk": "ปานกลาง"
+          },
+          {
+            "range": "2.5 - 4.0%",
+            "score": 2,
+            "risk": "ต่ำ"
+          },
+          {
+            "range": "> 4.0%",
+            "score": 1,
+            "risk": "ต่ำมาก"
+          }
+        ]
+      },
+      {
+        "id": "lulc",
+        "name_th": "การใช้ประโยชน์ที่ดิน (LULC / ผิวทึบน้ำเขตเมือง)",
+        "unit": "class",
+        "weight": 0.1681,
+        "reclass_rules": [
+          {
+            "range": "ย่านพาณิชยกรรม/CBD/ถนนหนาแน่น",
+            "score": 5,
+            "risk": "สูงมาก"
+          },
+          {
+            "range": "ที่อยู่อาศัยหนาแน่น/ทาวน์โฮม/ตึกแถว",
+            "score": 4,
+            "risk": "สูง"
+          },
+          {
+            "range": "ชานเมืองผสมผสาน/บ้านจัดสรร",
+            "score": 3,
+            "risk": "ปานกลาง"
+          },
+          {
+            "range": "พื้นที่เกษตรชานเมือง (หนองจอก/บางขุนเทียน)",
+            "score": 2,
+            "risk": "ต่ำ"
+          },
+          {
+            "range": "สวนสาธารณะ/แก้มลิง/พื้นที่สีเขียว",
+            "score": 1,
+            "risk": "ต่ำมาก"
+          }
+        ]
+      },
+      {
+        "id": "twi",
+        "name_th": "ดัชนีความชื้นเชิงภูมิประเทศ (TWI — แอ่ง Polder)",
+        "unit": "dimensionless",
+        "formula": "ln(As / tan(beta))",
+        "weight": 0.1383,
+        "reclass_rules": [
+          {
+            "range": "> 13",
+            "score": 5,
+            "risk": "สูงมาก"
+          },
+          {
+            "range": "10 - 13",
+            "score": 4,
+            "risk": "สูง"
+          },
+          {
+            "range": "7 - 10",
+            "score": 3,
+            "risk": "ปานกลาง"
+          },
+          {
+            "range": "4 - 7",
+            "score": 2,
+            "risk": "ต่ำ"
+          },
+          {
+            "range": "< 4",
+            "score": 1,
+            "risk": "ต่ำมาก"
+          }
+        ]
+      },
+      {
+        "id": "drainage_density",
+        "name_th": "ความหนาแน่นคลอง/ท่อระบายและจุดคอขวด Polder",
+        "unit": "km/km2",
+        "weight": 0.0856,
+        "reclass_rules": [
+          {
+            "range": "> 3.0",
+            "score": 5,
+            "risk": "สูงมาก"
+          },
+          {
+            "range": "2.0 - 3.0",
+            "score": 4,
+            "risk": "สูง"
+          },
+          {
+            "range": "1.2 - 2.0",
+            "score": 3,
+            "risk": "ปานกลาง"
+          },
+          {
+            "range": "0.6 - 1.2",
+            "score": 2,
+            "risk": "ต่ำ"
+          },
+          {
+            "range": "< 0.6",
+            "score": 1,
+            "risk": "ต่ำมาก"
+          }
+        ]
+      },
+      {
+        "id": "rainfall",
+        "name_th": "ปริมาณน้ำฝน/ความเข้มฝน (เกณฑ์ กทม. 60 / >100 มม.)",
+        "unit": "mm/24hr",
+        "weight": 0.0725,
+        "reclass_rules": [
+          {
+            "range": "> 150",
+            "score": 5,
+            "risk": "สูงมาก"
+          },
+          {
+            "range": "90 - 150",
+            "score": 4,
+            "risk": "สูง"
+          },
+          {
+            "range": "60 - 90",
+            "score": 3,
+            "risk": "ปานกลาง"
+          },
+          {
+            "range": "35 - 60",
+            "score": 2,
+            "risk": "ต่ำ"
+          },
+          {
+            "range": "< 35",
+            "score": 1,
+            "risk": "ต่ำมาก"
+          }
+        ]
+      },
+      {
+        "id": "soil_hsg",
+        "name_th": "กลุ่มดินอุทกวิทยา (HSG — ดินเหนียวเจ้าพระยา)",
+        "unit": "group",
+        "weight": 0.0605,
+        "reclass_rules": [
+          {
+            "range": "Group D (ดินเหนียวกรุงเทพฯ ซึมน้ำต่ำมาก)",
+            "score": 5,
+            "risk": "สูงมาก"
+          },
+          {
+            "range": "Group C (ซึมช้า)",
+            "score": 4,
+            "risk": "สูง"
+          },
+          {
+            "range": "Group B (ดินร่วนปานกลาง)",
+            "score": 3,
+            "risk": "ปานกลาง"
+          },
+          {
+            "range": "Group A (ทรายระบายเร็ว)",
+            "score": 1,
+            "risk": "ต่ำมาก"
+          }
+        ]
+      }
+    ],
+    "pairwise_matrix_7x7": [
+      [
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        3.0,
+        3.0,
+        4.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        2.0,
+        2.5,
+        3.0,
+        3.5
+      ],
+      [
+        0.5,
+        1.0,
+        1.0,
+        1.0,
+        2.0,
+        2.5,
+        3.0
+      ],
+      [
+        0.5,
+        0.5,
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      [
+        0.3333,
+        0.4,
+        0.5,
+        0.5,
+        1.0,
+        1.0,
+        2.0
+      ],
+      [
+        0.3333,
+        0.3333,
+        0.4,
+        0.5,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.25,
+        0.2857,
+        0.3333,
+        0.5,
+        0.5,
+        1.0,
+        1.0
+      ]
+    ],
+    "fsi_classification": [
+      {
+        "level": 1,
+        "label_th": "เสี่ยงต่ำมาก",
+        "min": 1.0,
+        "max": 1.8,
+        "color": "#22c55e"
+      },
+      {
+        "level": 2,
+        "label_th": "เสี่ยงต่ำ",
+        "min": 1.8,
+        "max": 2.6,
+        "color": "#84cc16"
+      },
+      {
+        "level": 3,
+        "label_th": "เสี่ยงปานกลาง",
+        "min": 2.6,
+        "max": 3.4,
+        "color": "#eab308"
+      },
+      {
+        "level": 4,
+        "label_th": "เสี่ยงสูง",
+        "min": 3.4,
+        "max": 4.2,
+        "color": "#f97316"
+      },
+      {
+        "level": 5,
+        "label_th": "เสี่ยงสูงมาก",
+        "min": 4.2,
+        "max": 5.0,
+        "color": "#ef4444"
+      }
+    ]
+  },
+  "hydrology_and_hydraulics": {
+    "equations": {
+      "scs_cn": {
+        "S_mm": "(25400 / CN) - 254",
+        "Ia_mm": "0.2 * S",
+        "Q_mm": "P > Ia ? Math.pow(P - Ia, 2) / (P - Ia + S) : 0",
+        "amc_I": "(4.2 * CN2) / (10 - 0.058 * CN2)",
+        "amc_III": "(23 * CN2) / (10 + 0.13 * CN2)"
+      },
+      "rational_method": {
+        "Qp_cms": "0.278 * C_eq * I_mmhr * A_sqkm",
+        "Tc_kirpich_min": "0.0195 * Math.pow(L_m, 0.77) * Math.pow(S_ch, -0.385)"
+      },
+      "mannings_equation": {
+        "V_mps": "(1 / n) * Math.pow(R, 2 / 3) * Math.pow(S0, 0.5)",
+        "Q_cap_cms": "A_c * V",
+        "trapezoid_Ac": "(b + z * y) * y",
+        "trapezoid_Pw": "b + 2 * y * Math.sqrt(1 + z * z)",
+        "circular_full_Ac": "Math.PI * Math.pow(D, 2) / 4",
+        "circular_full_R": "D / 4"
+      }
+    },
+    "scs_cn_table_tr55": {
+      "source": "USDA-NRCS Technical Release 55 (TR-55, 1986) — AMC II",
+      "is_demo_parameter": false,
+      "classes": [
+        {
+          "id": "commercial",
+          "name_th": "ย่านพาณิชยกรรม/CBD กทม. (สีลม–อโศก–ปทุมวัน)",
+          "impervious_pct": 85,
+          "A": 89,
+          "B": 92,
+          "C": 94,
+          "D": 95
+        },
+        {
+          "id": "industrial",
+          "name_th": "เขตอุตสาหกรรม/คลังสินค้า (ลาดกระบัง–บางขุนเทียน)",
+          "impervious_pct": 72,
+          "A": 81,
+          "B": 88,
+          "C": 91,
+          "D": 93
+        },
+        {
+          "id": "residential_dense",
+          "name_th": "ที่อยู่อาศัยหนาแน่น/ตึกแถว/หมู่บ้านจัดสรร",
+          "impervious_pct": 65,
+          "A": 77,
+          "B": 85,
+          "C": 90,
+          "D": 92
+        },
+        {
+          "id": "residential_medium",
+          "name_th": "ที่อยู่อาศัยปานกลางชานเมือง (สายไหม–มีนบุรี–บางแค)",
+          "impervious_pct": 38,
+          "A": 61,
+          "B": 75,
+          "C": 83,
+          "D": 87
+        },
+        {
+          "id": "residential_rural",
+          "name_th": "ชุมชนเกษตร/บ้านสวน (หนองจอก–ตลิ่งชัน–บางขุนเทียน)",
+          "impervious_pct": 20,
+          "A": 51,
+          "B": 68,
+          "C": 79,
+          "D": 84
+        },
+        {
+          "id": "agriculture_orchard_good",
+          "name_th": "พื้นที่เกษตร/สวนสีเขียว/แก้มลิงรอบนอก",
+          "impervious_pct": 0,
+          "A": 39,
+          "B": 61,
+          "C": 74,
+          "D": 80
+        },
+        {
+          "id": "paved_roads",
+          "name_th": "ถนนลาดยาง/คอนกรีต/ลานจอดรถ",
+          "impervious_pct": 98,
+          "A": 98,
+          "B": 98,
+          "C": 98,
+          "D": 98
+        }
+      ]
+    },
+    "rational_c_table": {
+      "source": "Chow, Maidment & Mays (1988) & แนวทางออกแบบระบบระบายน้ำ สำนักการระบายน้ำ กทม.",
+      "is_demo_parameter": false,
+      "classes": [
+        {
+          "id": "commercial",
+          "name_th": "ย่าน CBD/ถนนคอนกรีต-แอสฟัลต์",
+          "min": 0.7,
+          "typical": 0.85,
+          "max": 0.95
+        },
+        {
+          "id": "industrial",
+          "name_th": "นิคมอุตสาหกรรม/คลังสินค้า",
+          "min": 0.5,
+          "typical": 0.8,
+          "max": 0.9
+        },
+        {
+          "id": "residential_dense",
+          "name_th": "อาคารชุด/ชุมชนเมืองหนาแน่น",
+          "min": 0.6,
+          "typical": 0.68,
+          "max": 0.75
+        },
+        {
+          "id": "residential_suburban",
+          "name_th": "ที่อยู่อาศัยชานเมือง (สายไหม–ประเวศ–บางแค)",
+          "min": 0.3,
+          "typical": 0.45,
+          "max": 0.6
+        },
+        {
+          "id": "orchard_park",
+          "name_th": "สวนสาธารณะ/เกษตรกรรม (หนองจอก–บางขุนเทียน)",
+          "min": 0.15,
+          "typical": 0.3,
+          "max": 0.45
+        }
+      ]
+    },
+    "mannings_n_table": {
+      "source": "Chow, V. T. (1959) Open-Channel Hydraulics",
+      "is_demo_parameter": false,
+      "classes": [
+        {
+          "id": "concrete_trowel",
+          "name_th": "อุโมงค์ระบายน้ำ/เขื่อนคลองคอนกรีตขัดมัน",
+          "min": 0.011,
+          "normal": 0.013,
+          "max": 0.015
+        },
+        {
+          "id": "concrete_rough",
+          "name_th": "คลองดาดคอนกรีต/ท่อระบายน้ำ กทม.",
+          "min": 0.015,
+          "normal": 0.017,
+          "max": 0.02
+        },
+        {
+          "id": "earth_clean",
+          "name_th": "คลองดินขุดลอกสะอาด",
+          "min": 0.018,
+          "normal": 0.022,
+          "max": 0.025
+        },
+        {
+          "id": "earth_grass_weeds",
+          "name_th": "คลองมีผักตบชวา/สิ่งกีดขวางปานกลาง",
+          "min": 0.025,
+          "normal": 0.03,
+          "max": 0.035
+        },
+        {
+          "id": "earth_dense_weeds",
+          "name_th": "คลองไม่บำรุงรักษา/ผักตบชวาหนาแน่น",
+          "min": 0.05,
+          "normal": 0.08,
+          "max": 0.12
+        },
+        {
+          "id": "floodplain_urban_brush",
+          "name_th": "พื้นที่น้ำท่วมหลากเขตเมือง",
+          "min": 0.045,
+          "normal": 0.07,
+          "max": 0.12
+        }
+      ]
+    },
+    "subzones_bkk_6_groups": {
+      "is_demo_parameter": true,
+      "warning_th": "พื้นที่ (รวม 1,566.58 ตร.กม. จาก 50 เขต GeoJSON / ทางการ 1,568.737 ตร.กม.) และประชากร DOPA 2566 เป็นข้อมูลจริง ส่วน CN, C และความจุลำน้ำรวมระดับกลุ่มเขตเป็นค่าสาธิต",
+      "zones": [
+        {
+          "id": "central_bkk",
+          "name_th": "กลุ่มกรุงเทพกลาง (9 เขต) (79.5 ตร.กม., ประชากร 599,169 คน)",
+          "districts": [
+            "วังทองหลาง",
+            "ดินแดง",
+            "ราชเทวี",
+            "ดุสิต",
+            "พระนคร",
+            "ห้วยขวาง",
+            "สัมพันธวงศ์",
+            "พญาไท",
+            "ป้อมปราบศัตรูพ่าย"
+          ],
+          "area_sqkm": 79.5,
+          "population_dopa_2566": 599169,
+          "flow_length_m": 14500,
+          "slope_m_per_m": 0.00025,
+          "default_hsg": "D",
+          "composite_cn_amc2": 92,
+          "composite_c": 0.78,
+          "channel_type": "คลองแสนแสบ – คลองสามเสน – คลองผดุงกรุงเกษม + อุโมงค์มักกะสัน (45 ลบ.ม./วิ) & พระราม 9 (60 ลบ.ม./วิ)",
+          "channel_width_b_m": 120.0,
+          "channel_depth_y_m": 2.2,
+          "side_slope_z": 1.2,
+          "channel_slope_s0": 0.00025,
+          "mannings_n": 0.025,
+          "pump_capacity_cms": 130.0,
+          "is_demo_parameter": true
+        },
+        {
+          "id": "south_bkk",
+          "name_th": "กลุ่มกรุงเทพใต้ (10 เขต) (120.79 ตร.กม., ประชากร 769,457 คน)",
+          "districts": [
+            "บางนา",
+            "สาทร",
+            "บางคอแหลม",
+            "วัฒนา",
+            "คลองเตย",
+            "สวนหลวง",
+            "ปทุมวัน",
+            "บางรัก",
+            "ยานนาวา",
+            "พระโขนง"
+          ],
+          "area_sqkm": 120.79,
+          "population_dopa_2566": 769457,
+          "flow_length_m": 16000,
+          "slope_m_per_m": 0.00025,
+          "default_hsg": "D",
+          "composite_cn_amc2": 91,
+          "composite_c": 0.75,
+          "channel_type": "คลองพระโขนง – คลองเตย – คลองช่องนนทรี + สถานีสูบน้ำพระโขนง (173 ลบ.ม./วิ)",
+          "channel_width_b_m": 190.0,
+          "channel_depth_y_m": 2.5,
+          "side_slope_z": 1.5,
+          "channel_slope_s0": 0.00025,
+          "mannings_n": 0.025,
+          "pump_capacity_cms": 210.0,
+          "is_demo_parameter": true
+        },
+        {
+          "id": "north_bkk",
+          "name_th": "กลุ่มกรุงเทพเหนือ (7 เขต) (208.58 ตร.กม., ประชากร 1,045,717 คน)",
+          "districts": [
+            "สายไหม",
+            "หลักสี่",
+            "บางซื่อ",
+            "จตุจักร",
+            "ลาดพร้าว",
+            "ดอนเมือง",
+            "บางเขน"
+          ],
+          "area_sqkm": 208.58,
+          "population_dopa_2566": 1045717,
+          "flow_length_m": 22000,
+          "slope_m_per_m": 0.00022,
+          "default_hsg": "D",
+          "composite_cn_amc2": 89,
+          "composite_c": 0.68,
+          "channel_type": "คลองเปรมประชากร – คลองลาดพร้าว – คลองบางซื่อ + อุโมงค์บางซื่อ (60 ลบ.ม./วิ) & เปรมฯ (30 ลบ.ม./วิ)",
+          "channel_width_b_m": 135.0,
+          "channel_depth_y_m": 2.4,
+          "side_slope_z": 1.5,
+          "channel_slope_s0": 0.00022,
+          "mannings_n": 0.028,
+          "pump_capacity_cms": 120.0,
+          "is_demo_parameter": true
+        },
+        {
+          "id": "east_bkk",
+          "name_th": "กลุ่มกรุงเทพตะวันออก (9 เขต) (692.54 ตร.กม., ประชากร 1,371,711 คน)",
+          "districts": [
+            "คันนายาว",
+            "คลองสามวา",
+            "สะพานสูง",
+            "บึงกุ่ม",
+            "ประเวศ",
+            "บางกะปิ",
+            "หนองจอก",
+            "มีนบุรี",
+            "ลาดกระบัง"
+          ],
+          "area_sqkm": 692.54,
+          "population_dopa_2566": 1371711,
+          "flow_length_m": 38000,
+          "slope_m_per_m": 0.00018,
+          "default_hsg": "D",
+          "composite_cn_amc2": 84,
+          "composite_c": 0.56,
+          "channel_type": "คลองแสนแสบ – คลองประเวศบุรีรมย์ – คลองสอง – ลำปลาทิว + อุโมงค์บึงหนองบอน (60 ลบ.ม./วิ)",
+          "channel_width_b_m": 180.0,
+          "channel_depth_y_m": 2.6,
+          "side_slope_z": 1.5,
+          "channel_slope_s0": 0.00018,
+          "mannings_n": 0.03,
+          "pump_capacity_cms": 85.0,
+          "is_demo_parameter": true
+        },
+        {
+          "id": "thonburi_north",
+          "name_th": "กลุ่มกรุงธนเหนือ (8 เขต) (155.69 ตร.กม., ประชากร 731,354 คน)",
+          "districts": [
+            "ทวีวัฒนา",
+            "บางกอกน้อย",
+            "บางพลัด",
+            "ตลิ่งชัน",
+            "จอมทอง",
+            "คลองสาน",
+            "ธนบุรี",
+            "บางกอกใหญ่"
+          ],
+          "area_sqkm": 155.69,
+          "population_dopa_2566": 731354,
+          "flow_length_m": 19000,
+          "slope_m_per_m": 0.00022,
+          "default_hsg": "D",
+          "composite_cn_amc2": 88,
+          "composite_c": 0.65,
+          "channel_type": "คลองมหาสวัสดิ์ – คลองบางกอกน้อย – คลองบางกอกใหญ่ – คลองชักพระ + อุโมงค์ทวีวัฒนา (40 ลบ.ม./วิ)",
+          "channel_width_b_m": 115.0,
+          "channel_depth_y_m": 2.4,
+          "side_slope_z": 1.5,
+          "channel_slope_s0": 0.00022,
+          "mannings_n": 0.028,
+          "pump_capacity_cms": 70.0,
+          "is_demo_parameter": true
+        },
+        {
+          "id": "thonburi_south",
+          "name_th": "กลุ่มกรุงธนใต้ (7 เขต) (309.48 ตร.กม., ประชากร 954,180 คน)",
+          "districts": [
+            "บางแค",
+            "ทุ่งครุ",
+            "บางบอน",
+            "บางขุนเทียน",
+            "ราษฎร์บูรณะ",
+            "ภาษีเจริญ",
+            "หนองแขม"
+          ],
+          "area_sqkm": 309.48,
+          "population_dopa_2566": 954180,
+          "flow_length_m": 26000,
+          "slope_m_per_m": 0.00018,
+          "default_hsg": "D",
+          "composite_cn_amc2": 86,
+          "composite_c": 0.6,
+          "channel_type": "คลองภาษีเจริญ – คลองสนามชัย – คลองบางมด – คลองแจงร้อน",
+          "channel_width_b_m": 125.0,
+          "channel_depth_y_m": 2.4,
+          "side_slope_z": 1.5,
+          "channel_slope_s0": 0.00018,
+          "mannings_n": 0.03,
+          "pump_capacity_cms": 65.0,
+          "is_demo_parameter": true
+        }
+      ]
+    }
+  },
+  "rainfall_and_idf_bangkok": {
+    "wmo_climate_normals_1991_2020": {
+      "station": "กรุงเทพมหานคร (WMO 48455 / สถานี สกษ.บางนา 48453 / ศูนย์ฯ สิริกิติ์ 455201)",
+      "source": "WMO / กรมอุตุนิยมวิทยา (1991–2020, Bangkok Metropolis Climate Normals)",
+      "is_demo_parameter": false,
+      "annual_total_mm": 1702.1,
+      "wettest_month": {
+        "month": "September",
+        "mm": 335.9
+      },
+      "driest_month": {
+        "month": "December",
+        "mm": 11.6
+      },
+      "monthly_mm": {
+        "Jan": 23.6,
+        "Feb": 21.4,
+        "Mar": 51.0,
+        "Apr": 93.3,
+        "May": 216.8,
+        "Jun": 198.5,
+        "Jul": 189.7,
+        "Aug": 227.1,
+        "Sep": 335.9,
+        "Oct": 288.7,
+        "Nov": 44.6,
+        "Dec": 11.6
+      }
+    },
+    "idf_sherman_demo_baseline": {
+      "is_demo_parameter": true,
+      "warning_th": "อ้างอิงโครงสร้างสมการ Sherman IDF สำหรับสถานี กทม. (เช่น 48455 กรุงเทพฯ / 455301 บางนา / 455201 ศูนย์ฯ สิริกิติ์) โดยค่าพารามิเตอร์ชุดนี้เป็นค่าสาธิต (a=2050, m=0.18, b=18, n=0.82) ต้องปรับด้วยตาราง IDF ทางการของ สนน.กทม./กรมอุตุนิยมวิทยา",
+      "equation": "I = (a * Math.pow(T, m)) / Math.pow(t_min + b, n)",
+      "a": 2050.0,
+      "m": 0.18,
+      "b": 18.0,
+      "n": 0.82,
+      "return_periods": [
+        {
+          "T_years": 2,
+          "I_1hr_mmhr": 65.2,
+          "P_24hr_mm": 141.9,
+          "design_use": "ท่อระบายน้ำถนนสายรองและซอยชุมชน กทม."
+        },
+        {
+          "T_years": 5,
+          "I_1hr_mmhr": 76.9,
+          "P_24hr_mm": 167.3,
+          "design_use": "ท่อระบายน้ำถนนสายหลักและคลองสายรอง"
+        },
+        {
+          "T_years": 10,
+          "I_1hr_mmhr": 87.1,
+          "P_24hr_mm": 189.5,
+          "design_use": "คลองสายหลักและระบบสูบระบายน้ำเขตเมือง"
+        },
+        {
+          "T_years": 25,
+          "I_1hr_mmhr": 102.8,
+          "P_24hr_mm": 223.5,
+          "design_use": "อุโมงค์ระบายน้ำขนาดใหญ่และสถานีสูบน้ำหลัก (เช่น พระโขนง/บางซื่อ)"
+        },
+        {
+          "T_years": 50,
+          "I_1hr_mmhr": 116.4,
+          "P_24hr_mm": 253.2,
+          "design_use": "แก้มลิงขนาดใหญ่และแนวป้องกันน้ำท่วมหลัก กทม."
+        },
+        {
+          "T_years": 100,
+          "I_1hr_mmhr": 131.9,
+          "P_24hr_mm": 286.9,
+          "design_use": "คันกั้นน้ำริมแม่น้ำเจ้าพระยา (ออกแบบ ~+2.80 ถึง +3.50 ม.รทก.)"
+        }
+      ]
+    },
+    "presets_12h_15m": [
+      {
+        "id": "moderate_steady_12h",
+        "name_th": "1. ฝนหนักปานกลางสม่ำเสมอ (รวม 53.4 มม.)",
+        "total_mm": 53.4,
+        "max_15m_mm": 2.4,
+        "ref": "TMD เกณฑ์ฝนหนัก 35.1–90.0 มม./24 ชม. (ท่อ กทม. มาตรฐาน 60 มม./ชม. รับได้)",
+        "values_mm": [
+          0.5,
+          0.6,
+          0.8,
+          1.0,
+          1.2,
+          1.5,
+          1.7,
+          1.8,
+          2.0,
+          2.1,
+          2.2,
+          2.4,
+          2.4,
+          2.2,
+          2.1,
+          2.0,
+          1.9,
+          1.8,
+          1.7,
+          1.6,
+          1.5,
+          1.5,
+          1.4,
+          1.4,
+          1.3,
+          1.3,
+          1.2,
+          1.2,
+          1.1,
+          1.0,
+          1.0,
+          0.9,
+          0.9,
+          0.8,
+          0.7,
+          0.6,
+          0.5,
+          0.4,
+          0.3,
+          0.3,
+          0.2,
+          0.2,
+          0.1,
+          0.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "front_loaded_squall_12h",
+        "name_th": "2. พายุฝนฟ้าคะนองหนักต้นช่วง กทม. (รวม 115.5 มม.)",
+        "total_mm": 115.5,
+        "max_15m_mm": 20.5,
+        "ref": "เกณฑ์เฝ้าระวัง กทม./ศภช. (>90 มม.) — เกิดน้ำขังรอระบายบนจุดอ่อนถนนหลัก",
+        "values_mm": [
+          3.0,
+          6.5,
+          14.5,
+          20.5,
+          17.0,
+          12.0,
+          8.5,
+          6.5,
+          4.5,
+          3.5,
+          2.8,
+          2.3,
+          1.9,
+          1.6,
+          1.4,
+          1.2,
+          1.0,
+          0.9,
+          0.8,
+          0.7,
+          0.6,
+          0.6,
+          0.5,
+          0.5,
+          0.4,
+          0.4,
+          0.3,
+          0.3,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "scs_type2_peak_12h",
+        "name_th": "3. พายุกระจุกช่วงกลาง SCS Type II (รวม 160.1 มม.)",
+        "total_mm": 160.1,
+        "max_15m_mm": 26.5,
+        "ref": "USDA SCS Type II / เกณฑ์วิกฤต ศภช. >150 มม. (~ฝนหนักเขตเมือง กทม. รอบปี 5–10 ปี)",
+        "values_mm": [
+          0.4,
+          0.5,
+          0.7,
+          0.9,
+          1.1,
+          1.4,
+          1.7,
+          2.1,
+          2.5,
+          3.1,
+          4.0,
+          5.2,
+          6.8,
+          9.5,
+          14.0,
+          20.0,
+          26.5,
+          18.0,
+          11.5,
+          7.5,
+          5.2,
+          4.0,
+          3.0,
+          2.3,
+          1.8,
+          1.5,
+          1.2,
+          1.0,
+          0.8,
+          0.6,
+          0.5,
+          0.4,
+          0.3,
+          0.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "double_peak_monsoon_12h",
+        "name_th": "4. พายุมรสุม 2 ระลอกวิกฤต (รวม 226.0 มม.)",
+        "total_mm": 226.0,
+        "max_15m_mm": 31.0,
+        "ref": "ศภช. วิกฤต >150 มม. / เทียบ IDF รอบปี ~25 ปี กรุงเทพมหานคร (สถานีบางนา/ศูนย์ฯ สิริกิติ์)",
+        "values_mm": [
+          0.5,
+          0.8,
+          1.3,
+          2.0,
+          3.0,
+          4.8,
+          8.0,
+          12.5,
+          15.5,
+          11.0,
+          7.0,
+          4.5,
+          2.8,
+          2.0,
+          1.4,
+          1.1,
+          1.4,
+          2.0,
+          3.2,
+          5.0,
+          8.2,
+          13.5,
+          20.5,
+          31.0,
+          24.0,
+          14.5,
+          8.5,
+          5.5,
+          3.5,
+          2.4,
+          1.6,
+          1.2,
+          0.8,
+          0.6,
+          0.4,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "ews_warning_thresholds": {
+      "source": "สำนักการระบายน้ำ กทม. (เกณฑ์ฝนเมือง 60 / >100 มม.) และ ศภช./ปภ.",
+      "is_demo_parameter": false,
+      "levels": [
+        {
+          "level": 1,
+          "name_th": "เฝ้าระวัง (ฝนหนัก กทม.)",
+          "color": "#eab308",
+          "rain_24h_min_mm": 60,
+          "rain_24h_max_mm": 89.9
+        },
+        {
+          "level": 2,
+          "name_th": "แจ้งเตือน / เตรียมพร้อม (จุดอ่อนถนนเริ่มขัง)",
+          "color": "#f97316",
+          "rain_24h_min_mm": 90,
+          "rain_24h_max_mm": 150
+        },
+        {
+          "level": 3,
+          "name_th": "วิกฤต / อพยพ (CBS)",
+          "color": "#ef4444",
+          "rain_24h_min_mm": 150.1,
+          "rain_24h_max_mm": null
+        }
+      ]
+    }
+  },
+  "model_chain_config": {
+    "pipeline_steps": [
+      "1. Hyetograph 12-24 hr + เจ้าพระยา C.29A & น้ำทะเลหนุน (ป้อมพระจุลจอมเกล้าฯ/ปากคลองตลาด)",
+      "2. HEC-HMS (Rainfall-Runoff 6 กลุ่มเขต กทม. ดินเหนียว HSG D)",
+      "3. EPA SWMM (โครงข่ายท่อระบายน้ำ, บ่อสูบ, แก้มลิง 38 แห่ง และอุโมงค์ระบายน้ำยักษ์)",
+      "4. HEC-RAS 1D/2D (เจ้าพระยา–คลองสายหลัก 10+ สาย & Overland Flow)",
+      "5. GIS Flood Hazard & Emergency Routing (50 เขต / 6 กลุ่มเขต)"
+    ],
+    "calibration_validation_metrics": [
+      {
+        "metric": "NSE",
+        "full_name": "Nash-Sutcliffe Efficiency",
+        "acceptable_threshold": ">= 0.50 (Good >= 0.65)"
+      },
+      {
+        "metric": "R2",
+        "full_name": "Coefficient of Determination",
+        "acceptable_threshold": ">= 0.60"
+      },
+      {
+        "metric": "PBIAS",
+        "full_name": "Percent Bias",
+        "acceptable_threshold": "|PBIAS| < 25%"
+      },
+      {
+        "metric": "RMSE",
+        "full_name": "Root Mean Square Error",
+        "acceptable_threshold": "Minimize relative to depth"
+      }
+    ],
+    "uncertainty_sensitivity_bands": {
+      "cn_variation": "+/- 5",
+      "mannings_n_variation_pct": "+/- 15%",
+      "dem_resolution_note": "ในเขตเมืองหนาแน่น Copernicus DEM GLO-90 มีผล DSM bias จากหลังคาอาคาร (เช่น ศิริราช 13 ม., ปากคลองตลาด 10 ม.) ต้องใช้ LiDAR/GNSS สำรวจระดับผิวจราจรและคันกั้นน้ำจริง"
+    }
+  },
+  "scenarios_6_1": [
+    {
+      "id": "S1_baseline",
+      "group": "สถานการณ์ฐาน",
+      "name_th": "S1: สภาพระบบระบายน้ำ กทม. ปัจจุบัน (Baseline)",
+      "description": "ฝนรอบปี 2 ปี (AMC II) แม่น้ำเจ้าพระยา C.29A < 2,000 ลบ.ม./วิ อุโมงค์และสถานีสูบน้ำพระโขนง-บางซื่อทำงานปกติ",
+      "params": {
+        "return_period_years": 2,
+        "amc_mode": "AMC_II",
+        "tailwater_offset_m": 0.0,
+        "pipe_blockage_ratio": 0.0,
+        "mannings_n_multiplier": 1.0,
+        "pump_active": true,
+        "pump_multiplier": 1.0,
+        "channel_width_multiplier": 1.0,
+        "suds_cn_reduction": 0,
+        "detention_volume_m3": 0
+      }
+    },
+    {
+      "id": "S2_rainfall_extremes",
+      "group": "สถานการณ์ฝน",
+      "name_th": "S2: ฝนหนักวิกฤตเขตเมือง (รอบปี 25 ปี / >150 มม.)",
+      "description": "ฝนรอบปี 25 ปี (AMC III) เกินกำลังท่อระบายมาตรฐาน 60 มม./ชม. เกิดน้ำขังจุดอ่อนถนน 6 กลุ่มเขต",
+      "params": {
+        "return_period_years": 25,
+        "amc_mode": "AMC_III",
+        "tailwater_offset_m": 0.5,
+        "pipe_blockage_ratio": 0.0,
+        "mannings_n_multiplier": 1.0,
+        "pump_active": true,
+        "pump_multiplier": 1.0,
+        "channel_width_multiplier": 1.0,
+        "suds_cn_reduction": 0,
+        "detention_volume_m3": 0
+      }
+    },
+    {
+      "id": "S3_tailwater_high_tide",
+      "group": "สถานการณ์น้ำเหนือ-น้ำทะเลหนุน",
+      "name_th": "S3: น้ำเหนือบางไทร (C.29A >3,000 ลบ.ม./วิ) ร่วมน้ำทะเลหนุนสูง",
+      "description": "ระดับน้ำเจ้าพระยาที่ปากคลองตลาดสูง +2.20 ถึง +2.50 ม.รทก. กระทบชุมชนนอกคันกั้นน้ำและจุดฟันหลอ ลดแรงโน้มถ่วงระบายจากคลองลงเจ้าพระยา",
+      "params": {
+        "return_period_years": 10,
+        "amc_mode": "AMC_III",
+        "tailwater_offset_m": 1.4,
+        "effective_slope_penalty_factor": 0.5,
+        "pipe_blockage_ratio": 0.0,
+        "mannings_n_multiplier": 1.05,
+        "pump_active": true,
+        "pump_multiplier": 1.0,
+        "channel_width_multiplier": 1.0,
+        "suds_cn_reduction": 0,
+        "detention_volume_m3": 0
+      }
+    },
+    {
+      "id": "S4_system_failure",
+      "group": "สถานการณ์ระบบขัดข้อง",
+      "name_th": "S4: ตะแกรงท่ออุดตัน 40% + ไฟดับ/บ่อสูบขัดข้อง",
+      "description": "ขยะอุดตันปากบ่อพักถนนสายหลัก 40% ผักตบชวาหนาแน่นในคลอง (n x 1.4) และสูบหลัก/จุดปิดล้อมหยุดทำงานบางส่วน",
+      "params": {
+        "return_period_years": 10,
+        "amc_mode": "AMC_II",
+        "tailwater_offset_m": 0.6,
+        "pipe_blockage_ratio": 0.4,
+        "mannings_n_multiplier": 1.4,
+        "pump_active": false,
+        "pump_multiplier": 0.35,
+        "channel_width_multiplier": 0.85,
+        "suds_cn_reduction": 0,
+        "detention_volume_m3": 0
+      }
+    },
+    {
+      "id": "S5_mitigation_integrated",
+      "group": "สถานการณ์มาตรการผสมผสาน",
+      "name_th": "S5: พร่องคลองล่วงหน้า + แก้มลิง/อุโมงค์เต็มระบบ + SuDS",
+      "description": "ขุดลอก/ล้างท่อลด n เชื่อมอุโมงค์บึงหนองบอน–คลองทวีวัฒนา เพิ่มแก้มลิงและสวนซึมน้ำเมือง (Sponge City)",
+      "params": {
+        "return_period_years": 25,
+        "amc_mode": "AMC_III",
+        "tailwater_offset_m": 0.5,
+        "pipe_blockage_ratio": 0.0,
+        "mannings_n_multiplier": 0.78,
+        "pump_active": true,
+        "pump_multiplier": 1.65,
+        "channel_width_multiplier": 1.25,
+        "suds_cn_reduction": 6,
+        "detention_volume_m3": 500000
+      }
+    }
+  ],
+  "management_measures": {
+    "by_disaster_phase": {
+      "pre_flood": [
+        {
+          "type": "structural",
+          "title_th": "เสริมความมั่นคงแนวป้องกันน้ำท่วมริมเจ้าพระยา (~80 กม., +2.80 ถึง +3.50 ม.รทก.) และปิดจุดฟันหลอถาวร"
+        },
+        {
+          "type": "structural",
+          "title_th": "ขุดลอกคลองสายหลัก–ลอกท่อระบายน้ำ 50 เขต และซ่อมบำรุงอุโมงค์ระบายน้ำ/สถานีสูบน้ำหลัก"
+        },
+        {
+          "type": "structural",
+          "title_th": "เพิ่มแก้มลิงเมืองและระบบ SuDS / Rain Garden (เช่น สวนเบญจกิติ, อุทยาน 100 ปี จุฬาฯ)"
+        },
+        {
+          "type": "non_structural",
+          "title_th": "พร่องน้ำในคลองแสนแสบ–ลาดพร้าว–ประเวศฯ (เช่น -0.80 ม.รทก.) ล่วงหน้าก่อนฝนและน้ำทะเลหนุน"
+        }
+      ],
+      "during_flood": [
+        {
+          "type": "response",
+          "title_th": "ติดตาม C.29A บางไทร (>2,500–3,500 ลบ.ม./วิ), ปากคลองตลาด, GLF001 และเรดาร์ กทม. (หนองจอก–หนองแขม)"
+        },
+        {
+          "type": "response",
+          "title_th": "เดินเครื่องสถานีสูบน้ำพระโขนง (173 ลบ.ม./วิ) และอุโมงค์ยักษ์ทุกแห่งเต็มกำลัง พร้อมเรียงกระสอบทรายจุดฟันหลอ"
+        },
+        {
+          "type": "response",
+          "title_th": "แจ้งเตือนชุมชนนอกคันกั้นน้ำ 6–7 เขต และจัดรถเทศกิจ/ทหารช่วยสัญจรจุดอ่อนถนน"
+        }
+      ],
+      "post_flood": [
+        {
+          "type": "recovery",
+          "title_th": "เร่งสูบน้ำขังตกค้างและรับเรื่องเยียวยา มติ ครม. (ทางรัฐ) / ข้อบัญญัติ กทม. (claim.bangkok.go.th) ภายใน 30 วัน"
+        },
+        {
+          "type": "build_back_better",
+          "title_th": "วิเคราะห์ข้อมูลเซ็นเซอร์ถนน–Traffy Fondue ปรับเทียบแบบจำลองและแก้ไขคอขวดเฉพาะจุด"
+        }
+      ]
+    },
+    "by_horizon": [
+      {
+        "horizon": "เร่งด่วน (0–1 ปี)",
+        "items": [
+          "ล้างท่อ–เก็บขยะจุดอ่อนถนน 6 กลุ่มเขต",
+          "อุดจุดฟันหลอชั่วคราวและเฝ้าระวังชุมชนนอกคันกั้นน้ำ",
+          "พร่องน้ำคลองสายหลักล่วงหน้า"
+        ]
+      },
+      {
+        "horizon": "ระยะกลาง (1–3 ปี)",
+        "items": [
+          "ก่อสร้างเขื่อนถาวรปิดจุดฟันหลอ",
+          "แล้วเสร็จอุโมงค์คลองทวีวัฒนา/เชื่อมคลองบางบัว–เปรมประชากร",
+          "ขยายสถานีสูบน้ำและแก้มลิงครบ 45 แห่ง (>14 ล้าน ลบ.ม.)"
+        ]
+      },
+      {
+        "horizon": "ระยะยาว (3–5 ปี+)",
+        "items": [
+          "บูรณาการผันน้ำเจ้าพระยา–รอยต่อปริมณฑล (ชป./กทม.)",
+          "พัฒนาแนวคิดเมืองฟองน้ำ (Sponge City) และ On-site Detention อาคารใหม่"
+        ]
+      }
+    ]
+  },
+  "workplan_6_months": [
+    {
+      "id": 1,
+      "activity_th": "รวบรวมข้อมูลฐาน 50 เขต / สถานีโทรมาตร สนน.กทม. และ ThaiWater",
+      "months": [
+        1
+      ]
+    },
+    {
+      "id": 2,
+      "activity_th": "ปรับปรุงฐานข้อมูล GIS โครงข่ายคลอง ท่อหลัก อุโมงค์ และจุดอ่อนถนน",
+      "months": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 3,
+      "activity_th": "พัฒนาและเชื่อมต่อแบบจำลองอุทกวิทยา–ชลศาสตร์ Polder 6 กลุ่มเขต",
+      "months": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": 4,
+      "activity_th": "สอบเทียบผลจำลองกับสถิติน้ำท่วม กทม. (2554/2565) และ 5 สถานการณ์",
+      "months": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": 5,
+      "activity_th": "จัดทำแผนที่เสี่ยงภัยรายกลุ่มเขตและมาตรการบรรเทาผลกระทบ",
+      "months": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": 6,
+      "activity_th": "เชื่อมระบบ Web GIS 6 หน้าและถ่ายทอดเทคโนโลยีให้หน่วยปฏิบัติ",
+      "months": [
+        5,
+        6
+      ]
+    }
+  ],
+  "deliverables_6": [
+    {
+      "id": 1,
+      "title_th": "ฐานข้อมูล GIS กรุงเทพมหานคร (50 เขต / 6 กลุ่มเขต)",
+      "format": "GeoJSON + DEM + Metadata"
+    },
+    {
+      "id": 2,
+      "title_th": "รายงานกรอบบริหารจัดการน้ำท่วม Polder กรุงเทพมหานคร",
+      "format": "Markdown + JSON"
+    },
+    {
+      "id": 3,
+      "title_th": "แบบจำลองคณิตศาสตร์อุทกวิทยาและชลศาสตร์รายคลองหลัก",
+      "format": "JSON Model + Documentation"
+    },
+    {
+      "id": 4,
+      "title_th": "แผนที่เสี่ยงภัย เกณฑ์ระดับฝน และผลจำลอง 5 สถานการณ์",
+      "format": "Web GIS Dashboard (Leaflet)"
+    },
+    {
+      "id": 5,
+      "title_th": "ชุดข้อมูลปฏิบัติการฉุกเฉิน 5 หมวด (telemetry, โรงพยาบาล, เขต, เยียวยา)",
+      "format": "Markdown + JSON"
+    },
+    {
+      "id": 6,
+      "title_th": "คู่มืออ้างอิงและป้ายความโปร่งใสพารามิเตอร์",
+      "format": "Metadata + Verification Tags"
+    }
+  ],
+  "risks_and_limitations_4": [
+    {
+      "id": 1,
+      "risk_th": "Copernicus DEM 90 ม. มีค่า DSM bias จากอาคารสูงในเขต CBD",
+      "mitigation_th": "ระบุคำเตือน DSM ชัดเจนและใช้ค่าระดับจากสำรวจภาคสนาม/LiDAR ของ กทม. เมื่อออกแบบจริง"
+    },
+    {
+      "id": 2,
+      "risk_th": "ความจุท่อระบายย่อยระดับซอยแตกต่างกันมากใน 50 เขต",
+      "mitigation_th": "ใช้พารามิเตอร์ระดับกลุ่มเขตติดป้าย is_demo_parameter=true และอ้างอิงเกณฑ์ท่อมาตรฐาน 60 มม./ชม."
+    },
+    {
+      "id": 3,
+      "risk_th": "การระบายน้ำรอยต่อจังหวัด (ปทุมธานี–นนทบุรี–สมุทรปราการ–ฉะเชิงเทรา)",
+      "mitigation_th": "แสดงจุดเชื่อมต่อคลองข้ามเขตและประสานข้อมูลกรมชลประทาน (C.29A / ชลหารพิจิตร)"
+    },
+    {
+      "id": 4,
+      "risk_th": "จุดฟันหลอและจุดอ่อนถนนเปลี่ยนแปลงตามความคืบหน้างานก่อสร้าง",
+      "mitigation_th": "อัปเดตตามประกาศล่าสุดของ สนน.กทม. และติดสถานะตรวจสอบหน้างาน"
+    }
+  ],
+  "references": [
+    {
+      "id": "bma_dds",
+      "citation": "สำนักการระบายน้ำ กรุงเทพมหานคร (dds.bangkok.go.th). แนวป้องกันน้ำท่วมริมเจ้าพระยา (~80 กม.), อุโมงค์ระบายน้ำขนาดใหญ่, สถานีสูบน้ำหลัก และแก้มลิง 38 แห่ง"
+    },
+    {
+      "id": "dopa_bkk",
+      "citation": "สำนักบริหารการทะเบียน กรมการปกครอง. สถิติประชากร กทม. 50 เขต (2566: 5,471,588 คน; 2567: 5,455,020 คน; 2568: 5,422,568 คน)"
+    },
+    {
+      "id": "wmo_tmd",
+      "citation": "WMO / กรมอุตุนิยมวิทยา (1991–2020) สถิติฝน กทม. (1,702.1 มม./ปี) & เกณฑ์ฝนรายวัน (tmd.go.th)"
+    },
+    {
+      "id": "rid_hii",
+      "citation": "กรมชลประทาน (C.29A บางไทร, C.12 สามเสน) & สถาบันสารสนเทศทรัพยากรน้ำ (ThaiWater v3 API)"
+    },
+    {
+      "id": "gis_dem",
+      "citation": "OpenGISData-Thailand (50 BMA Districts), OpenStreetMap Overpass API (454 waterways), Copernicus DEM GLO-90"
+    },
+    {
+      "id": "hydrolit",
+      "citation": "Saaty (1980); Chow (1959; 1988); USDA-NRCS TR-55 (1986); Moriasi et al. (2007); Kazakis et al. (2015); Vojtek & Vojteková (2019)"
+    }
+  ]
+}

@@ -1,0 +1,1135 @@
+{
+  "_meta": {
+    "project": "flood_management_bkk",
+    "area": "กรุงเทพมหานคร (50 เขต / 6 กลุ่มเขต, DOPA 10)",
+    "prepared_for": "Agent 3 (ผู้บริหารเหตุการณ์ฉุกเฉินน้ำท่วม) via GIS Flooding PM for webapp/flood-response.html",
+    "date_compiled": "2026-12-07",
+    "verification_status_legend": [
+      "verified_public",
+      "estimated_from_dem",
+      "unverified_needs_field_check"
+    ],
+    "missing_data_token": "NOT_FOUND_PUBLIC_NEEDS_BMA_FIELD_VERIFY",
+    "key_baseline_references": [
+      "bkk_boundary.geojson",
+      "bkk_waterways.geojson",
+      "bkk_dem_elevation.json",
+      "03_bkk_area_parameters.json",
+      "05_drainage_rainfall_tiers.json",
+      "06_canal_capacity_model.json"
+    ]
+  },
+  "cat_1_bkk_telemetry_stations": {
+    "bkk_req_1_1_chao_phraya_and_tide": {
+      "summary": "สถานีตรวจวัดน้ำเหนือแม่น้ำเจ้าพระยา (C.29A บางไทร, C.12 สามเสน), ระดับน้ำเจ้าพระยาในเขต กทม. (ปากคลองตลาด, สะพานพุทธ, สะพานกรุงเทพ, บางนา) และสถานีน้ำทะเลหนุนอ่าวไทย (GLF001 ป้อมพระจุลจอมเกล้าฯ) พร้อมกฎแปลง ม.รทก. vs ร.ส.ท.",
+      "verification_status": "verified_public",
+      "stations": [
+        {
+          "station_code_and_name": "C.29A — สถานีบางไทร (ศูนย์ศิลปาชีพบางไทร)",
+          "agency_owner": "กรมชลประทาน",
+          "lat_lon": [
+            14.154357,
+            100.518127
+          ],
+          "bank_and_floodwall_level_m_msl": "จุดวัดปริมาณน้ำไหลผ่านเหนือ กทม. (พิกัดอ้างอิงศูนย์ศิลปาชีพบางไทร Nominatim; ไม่พบระดับตลิ่ง ม.รทก. ของ C.29A บน ThaiWater API)",
+          "datum_conversion_rule": "รายงานปริมาณน้ำเป็น ลบ.ม./วินาที (m³/s) และระดับน้ำเทียบ ม.รทก.",
+          "warning_and_critical_thresholds": {
+            "warning_cms": 2500,
+            "critical_cms": 3500,
+            "historical_2554_peak_cms": "3,800 - 3,900+ ลบ.ม./วินาที",
+            "note": "เมื่อ C.29A >= 2,500 ลบ.ม./วิ เริ่มกระทบพื้นที่นอกคันฯ จ.นนทบุรี/ปริมณฑล; เมื่อ >= 3,500 ลบ.ม./วิ เข้าใกล้ขีดความจุสูงสุดของลำน้ำและกดดันแนวคันกั้นน้ำ กทม."
+          },
+          "live_url": "https://water.rid.go.th",
+          "source_citation": "กรมชลประทาน (rid.go.th), ThaiPBS, กรุงเทพธุรกิจ, Nominatim",
+          "verification_status": "verified_public"
+        },
+        {
+          "station_code_and_name": "C.12 — กรมชลประทานสามเสน",
+          "agency_owner": "กรมชลประทาน (เชื่อมต่อ ThaiWater)",
+          "lat_lon": [
+            13.78815,
+            100.509148
+          ],
+          "bank_and_floodwall_level_m_msl": {
+            "min_bank_m_msl": 2.26,
+            "floodwall_segment_m_msl": "+3.25 ถึง +3.50 ม.รทก. (ช่วงสะพานพระราม 7–กรุงธนฯ–ปิ่นเกล้า)"
+          },
+          "datum_conversion_rule": "รายงานโดยตรงเป็น ม.รทก. (MSL)",
+          "warning_and_critical_thresholds": {
+            "bank_m_msl": 2.26,
+            "live_sample_m_msl": "0.97 ม.รทก. (2026-12-07 17:00)"
+          },
+          "live_url": "https://www.thaiwater.net/water/wl",
+          "source_citation": "ThaiWater v3 API (code=C.12) & สนน.กทม.",
+          "verification_status": "verified_public"
+        },
+        {
+          "station_code_and_name": "ปากคลองตลาด (สนน.กทม. / กรมอุทกศาสตร์) & RF.PNK.03",
+          "agency_owner": "สำนักการระบายน้ำ กทม. / กรมอุทกศาสตร์ กองทัพเรือ",
+          "lat_lon": [
+            13.74228,
+            100.49454
+          ],
+          "bank_and_floodwall_level_m_msl": {
+            "reference_bank_m_msl": 2.8,
+            "floodwall_segment_m_msl": "+3.00 ม.รทก. (ช่วงปิ่นเกล้า–สะพานพุทธฯ) และ +2.80 ม.รทก. (ช่วงสะพานพุทธฯ–บางนา)"
+          },
+          "datum_conversion_rule": "สนน.กทม. รายงานระดับน้ำในระบบ ม.รทก. ส่วนเอกสาร/ตารางน้ำเก่าบางบริบทอาจอ้างอิง ร.ส.ท. (ระดับศูนย์ท้องถิ่น กทม./Chart Datum กรมอุทกศาสตร์); ค่าคงที่แปลง ร.ส.ท.->ม.รทก. เฉพาะจุดปากคลองตลาดต้องเทียบภาคผนวกหนังสือมาตราน้ำประจำปีของกรมอุทกศาสตร์ (NOT_FOUND_PUBLIC_NEEDS_BMA_FIELD_VERIFY หากใช้ค่าตัวเลขเฉพาะจุดจากเอกสารเก่า)",
+          "warning_and_critical_thresholds": {
+            "watch_high_tide_m_msl": "1.90 - 2.20 ม.รทก.",
+            "critical_m_msl": "2.50 ม.รทก. (ระดับตลิ่งอ้างอิง ~2.80 ม.รทก.)"
+          },
+          "live_url": "https://dds.bangkok.go.th",
+          "source_citation": "สำนักการระบายน้ำ กทม. (dds.bangkok.go.th) & ThaiWater API (RF.PNK.03)",
+          "verification_status": "verified_public"
+        },
+        {
+          "station_code_and_name": "สะพานพระพุทธยอดฟ้า (G09006-TA100220) & CPY015 สะพานกรุงเทพ",
+          "agency_owner": "กรมอุทกศาสตร์ / ทน. / สสน. (CPY015)",
+          "lat_lon": [
+            13.738694,
+            100.49633
+          ],
+          "bank_and_floodwall_level_m_msl": {
+            "cpy015_min_bank_m_msl": 2.16,
+            "floodwall_m_msl": 2.8
+          },
+          "datum_conversion_rule": "CPY015 รายงานเป็น ม.รทก. บน ThaiWater API",
+          "warning_and_critical_thresholds": {
+            "cpy015_bank_m_msl": 2.16,
+            "cpy015_sample_m_msl": "0.28 ม.รทก. (2026-12-07 18:30)"
+          },
+          "live_url": "https://www.thaiwater.net/water/wl",
+          "source_citation": "ThaiWater v3 API (CPY015: 13.700301, 100.49277 & TA100220 สะพานพุทธ)",
+          "verification_status": "verified_public"
+        },
+        {
+          "station_code_and_name": "บางนา — สถานี สกษ.บางนา (48453) / ส.บางนา (RF.BNA.02)",
+          "agency_owner": "กรมอุตุนิยมวิทยา (48453) / สำนักการระบายน้ำ กทม. (RF.BNA.02)",
+          "lat_lon": [
+            13.66639,
+            100.60611
+          ],
+          "bank_and_floodwall_level_m_msl": "แนวคันกั้นน้ำช่วงพุทธยอดฟ้าฯ–บางนา สูง +2.80 ม.รทก.; ค่าระดับน้ำริมเจ้าพระยาฝั่งบางนารายงานบน dds.bangkok.go.th (NOT_FOUND_PUBLIC_NEEDS_BMA_FIELD_VERIFY ใน API สาธารณะ)",
+          "datum_conversion_rule": "ม.รทก.",
+          "warning_and_critical_thresholds": "เทียบแนวเขื่อน +2.80 ม.รทก.",
+          "live_url": "https://dds.bangkok.go.th",
+          "source_citation": "ThaiWater API (48453, RF.BNA.02) & สนน.กทม.",
+          "verification_status": "verified_public"
+        },
+        {
+          "station_code_and_name": "GLF001 — ป้อมพระจุลจอมเกล้าฯ (ปากอ่าวไทย)",
+          "agency_owner": "กรมอุทกศาสตร์ กองทัพเรือ / โทรมาตร สสน. (GLF001, PSMSL ID 444)",
+          "lat_lon": [
+            13.57378,
+            100.57396
+          ],
+          "bank_and_floodwall_level_m_msl": 1.86,
+          "datum_conversion_rule": "ตารางมาตราน้ำกรมอุทกศาสตร์ใช้หน่วย ร.ส.ท. (Chart Datum / LLW) ซึ่งที่ป้อมพระจุลจอมเกล้าฯ ต่ำกว่าระดับทะเลปานกลาง (ม.รทก.) ประมาณ 1.84 ม. (0.00 ม. ร.ส.ท. ≈ -1.84 ม.รทก.) => สูตรแปลง: ระดับน้ำ(ม.รทก.) = ค่าระดับในตาราง(ร.ส.ท.) - 1.84 ม. (ส่วน API สสน. GLF001 รายงานเป็น ม.รทก. โดยตรง)",
+          "warning_and_critical_thresholds": {
+            "critical_tide_m_msl": ">= +1.70 ถึง +1.80 ม.รทก. (หรือราว 3.5–3.8+ ม. ร.ส.ท.)",
+            "glf001_sample_m_msl": "-0.20 ม.รทก. (2026-12-07 18:30)"
+          },
+          "live_url": "https://www.hydro.navy.mi.th/tide.html",
+          "source_citation": "กรมอุทกศาสตร์ กองทัพเรือ, ThaiWater v3 API (GLF001), PSMSL 444",
+          "verification_status": "verified_public"
+        }
+      ]
+    },
+    "bkk_req_1_2_inner_canals_and_rain_radar": {
+      "summary": "สถานีโทรมาตรตรวจวัดระดับน้ำคลองสายหลัก–ฝนจริงใน 6 กลุ่มเขตจาก ThaiWater v3 API และ สนน.กทม. พร้อมเรดาร์ตรวจอากาศหนองจอก–หนองแขม",
+      "verification_status": "verified_public",
+      "canal_and_rain_stations": [
+        {
+          "station_code_and_name": "AIT001 — คลองแสนแสบ (อโศก)",
+          "district_group": "south_bkk / central_bkk",
+          "lat_lon": [
+            13.74325,
+            100.562164
+          ],
+          "bank_and_alert_level_m_msl": {
+            "min_bank": 2.39,
+            "sample_wl_msl": 1.74
+          },
+          "live_url": "https://www.thaiwater.net/water/wl",
+          "source_citation": "ThaiWater API (AIT001)"
+        },
+        {
+          "station_code_and_name": "BKK008 — คลองแสนแสบ บางกะปิ & RF.SPS.02 (บางชัน) & RF.NJK.02 (หนองจอก)",
+          "district_group": "east_bkk",
+          "lat_lon": [
+            13.76131,
+            100.61601
+          ],
+          "bank_and_alert_level_m_msl": "ตรวจวัดระดับน้ำคลองบน dds.bangkok.go.th & ปริมาณฝน 24 ชม. บน ThaiWater API",
+          "live_url": "https://dds.bangkok.go.th",
+          "source_citation": "ThaiWater API & สนน.กทม."
+        },
+        {
+          "station_code_and_name": "BKK020 — คลองลาดพร้าว ปากคลอง2สายใต้ & BKK021 — คลองลาดพร้าว วัดบางบัว & RF.WTL.02",
+          "district_group": "north_bkk / central_bkk",
+          "lat_lon": [
+            13.85402,
+            100.58746
+          ],
+          "bank_and_alert_level_m_msl": {
+            "BKK020_bank": 1.97,
+            "BKK021_bank": 2.2
+          },
+          "live_url": "https://www.thaiwater.net/water/wl",
+          "source_citation": "ThaiWater API (BKK020, BKK021, RF.WTL.02)"
+        },
+        {
+          "station_code_and_name": "RF.DMG.01 (ดอนเมือง), RF.LSI.01 (หลักสี่), RF.BSU.03 (ส.คลองบางซื่อ)",
+          "district_group": "north_bkk",
+          "lat_lon": [
+            13.80023,
+            100.51848
+          ],
+          "bank_and_alert_level_m_msl": "จุดวัดแนวคลองเปรมประชากร–บางซื่อ (ตรวจค่าระดับน้ำคลองรายชั่วโมงบน dds.bangkok.go.th)",
+          "live_url": "https://dds.bangkok.go.th",
+          "source_citation": "ThaiWater API & สนน.กทม."
+        },
+        {
+          "station_code_and_name": "FW.LKB.01 (ปตร.ลาดกระบัง คลองประเวศฯ), RF.SLG.02 (วัดขจรศิริ), BKK009 (คลองลำปลาทิว)",
+          "district_group": "east_bkk",
+          "lat_lon": [
+            13.72386,
+            100.74979
+          ],
+          "bank_and_alert_level_m_msl": {
+            "FW.LKB.01_bank": 0.28,
+            "FW.LKB.01_warn": 0.08,
+            "BKK009_bank": 0.62
+          },
+          "live_url": "https://dds.bangkok.go.th",
+          "source_citation": "สนน.กทม. & ThaiWater API"
+        },
+        {
+          "station_code_and_name": "BKK003 — คลองมหาสวัสดิ์ บางกรวย-สวนผัก & RF.TWW.03 (ขุนศรีฯ-มหาสวัสดิ์)",
+          "district_group": "thonburi_north",
+          "lat_lon": [
+            13.79965,
+            100.43863
+          ],
+          "bank_and_alert_level_m_msl": {
+            "min_bank": 2.07
+          },
+          "live_url": "https://www.thaiwater.net/water/wl",
+          "source_citation": "ThaiWater API (BKK003, RF.TWW.03)"
+        },
+        {
+          "station_code_and_name": "BKK005 — คลองภาษีเจริญ เพชรเกษม 69 & RF.PSC.04 (ส.คลองภาษีเจริญ)",
+          "district_group": "thonburi_south",
+          "lat_lon": [
+            13.69158,
+            100.38127
+          ],
+          "bank_and_alert_level_m_msl": {
+            "min_bank": 1.42
+          },
+          "live_url": "https://www.thaiwater.net/water/wl",
+          "source_citation": "ThaiWater API (BKK005, RF.PSC.04)"
+        },
+        {
+          "station_code_and_name": "48456 สนามบินดอนเมือง & 48453 สกษ.บางนา (TMD)",
+          "district_group": "north_bkk / south_bkk",
+          "lat_lon": [
+            13.91917,
+            100.605
+          ],
+          "bank_and_alert_level_m_msl": "สถานีตรวจอากาศหลักของกรมอุตุนิยมวิทยาในเขต กทม.",
+          "live_url": "https://www.thaiwater.net/weather/rain",
+          "source_citation": "ThaiWater API (48456, 48453)"
+        }
+      ],
+      "rainfall_alert_thresholds": {
+        "bma_pipe_design_mmhr": "60 มม./ชม. (ท่อระบายน้ำ กทม. รองรับได้ ~60 มม./ชม. หากเกินจะมีน้ำขังรอระบาย)",
+        "bma_urban_severe_mm": "100+ มม. (ฝนหนักมากเขตเมืองทำให้เกิดน้ำท่วมขังจุดอ่อนถนนหลายสาย)",
+        "tmd_24h_classes_mm": {
+          "light": "0.1-10.0",
+          "moderate": "10.1-35.0",
+          "heavy": "35.1-90.0",
+          "very_heavy": ">=90.1"
+        },
+        "source_citation": "สำนักการระบายน้ำ กทม. & กรมอุตุนิยมวิทยา"
+      },
+      "bma_weather_radars": [
+        {
+          "radar_name": "สถานีเรดาร์หนองจอก (สนน.กทม.)",
+          "coverage": "กรุงเทพฯ ฝั่งตะวันออก โซนเหนือ และปริมณฑล",
+          "live_url": "https://weather.bangkok.go.th",
+          "source_citation": "สำนักการระบายน้ำ กทม."
+        },
+        {
+          "radar_name": "สถานีเรดาร์หนองแขม (สนน.กทม.)",
+          "coverage": "ฝั่งธนบุรี โซนใต้ และลุ่มเจ้าพระยาตอนล่าง",
+          "live_url": "https://weather.bangkok.go.th",
+          "source_citation": "สำนักการระบายน้ำ กทม."
+        }
+      ]
+    }
+  },
+  "cat_2_bkk_floodwalls_tunnels_retention": {
+    "bkk_req_2_1_embankments_and_gaps": {
+      "summary": "แนวป้องกันน้ำท่วมถาวรริมเจ้าพระยา–คลองบางกอกน้อย–คลองมหาสวัสดิ์ ยาว ~80 กม. (+2.80 ถึง +3.50 ม.รทก.) พร้อมจุดฟันหลอและรายชื่อ 16 ชุมชนนอกคันกั้นน้ำใน 6–7 เขต",
+      "verification_status": "verified_public",
+      "total_length_km_and_crest_elevation_m_msl": {
+        "permanent_length_km": "~80 กม. (79.63 กม. จากแนวริมแม่น้ำในเขต กทม. ทั้งหมด ~88 กม.)",
+        "crest_levels_by_segment": [
+          "สะพานพระราม 7 – สะพานกรุงธนบุรี: +3.50 ม.รทก.",
+          "สะพานกรุงธนบุรี – สะพานสมเด็จพระปิ่นเกล้า: +3.25 ม.รทก.",
+          "สะพานสมเด็จพระปิ่นเกล้า – สะพานพระพุทธยอดฟ้าฯ: +3.00 ม.รทก.",
+          "สะพานพระพุทธยอดฟ้าฯ – เขตบางนา: +2.80 ม.รทก."
+        ]
+      },
+      "known_gap_locations_and_districts": {
+        "note": "จุดฟันหลอเป็นช่องว่าง/รอยต่อเขื่อน (ท่าเรือ, ที่ดินเอกชน/หน่วยงานอื่นยังไม่ได้ก่อสร้างเขื่อนถาวร หรือจุดชำรุด) โดย กทม. ทยอยก่อสร้างเขื่อนปิดต่อเนื่องและเรียงกระสอบทรายชั่วคราว ตัวอย่างจุดที่ปรากฏในรายงานสาธารณะ: บริเวณชุมชนโรงสี เขตยานนาวา (เร่งก่อสร้างเขื่อน), ท่าเรือสี่พระยา (เขตบางรัก), และแนวเอกชน/ราชการริมน้ำ; บัญชีพิกัดจุดฟันหลอที่อัปเดตรายเดือน: NOT_FOUND_PUBLIC_NEEDS_BMA_FIELD_VERIFY",
+        "verification_status": "unverified_needs_field_check"
+      },
+      "outside_embankment_communities": [
+        {
+          "district": "เขตดุสิต (4 ชุมชน)",
+          "communities": [
+            "ชุมชนซอยสีคาม (ปลายซอยสามเสน 19)",
+            "ชุมชนราชผาทับทิมร่วมใจ (เชิงสะพานกรุงธน)",
+            "ชุมชนปลายซอยมิตตาคาม (ปลายซอยสามเสน 13)",
+            "ชุมชนเทวราชกุญชร"
+          ]
+        },
+        {
+          "district": "เขตพระนคร (2 ชุมชน)",
+          "communities": [
+            "ชุมชนท่าวัง",
+            "ชุมชนท่าเตียน"
+          ]
+        },
+        {
+          "district": "เขตสัมพันธวงศ์ (2 ชุมชน — เฝ้าระวังบางปี)",
+          "communities": [
+            "ชุมชนวัดปทุมคงคา (ท่าน้ำสวัสดี)",
+            "ชุมชนตลาดน้อย"
+          ]
+        },
+        {
+          "district": "เขตบางคอแหลม (4 ชุมชน)",
+          "communities": [
+            "ชุมชนมาตานุสรณ์",
+            "ชุมชนหลังโรงพยาบาลเจริญกรุงประชารักษ์",
+            "ชุมชนวัดอินทร์บรรจง",
+            "ชุมชนวัดบางโคล่นอก"
+          ]
+        },
+        {
+          "district": "เขตยานนาวา (1 ชุมชน)",
+          "communities": [
+            "ชุมชนโรงสี (ถนนพระราม 3)"
+          ]
+        },
+        {
+          "district": "เขตบางกอกน้อย (1 ชุมชน)",
+          "communities": [
+            "ชุมชนวัดดุสิตนิมิตใหม่"
+          ]
+        },
+        {
+          "district": "เขตคลองสาน (2 ชุมชน)",
+          "communities": [
+            "ชุมชนเจริญนคร ซอย 29/2",
+            "ชุมชนช่างนาค–สะพานยาว"
+          ]
+        }
+      ],
+      "source_citation": "สำนักการระบายน้ำ กทม., กรมประชาสัมพันธ์, Anti-Fake News Center, ThaiPBS, ฐานเศรษฐกิจ"
+    },
+    "bkk_req_2_2_tunnels_pumps_kaemling": {
+      "summary": "อุโมงค์ระบายน้ำขนาดใหญ่ 6 โครงการ สถานีสูบน้ำหลัก กทม. และแก้มลิง 38 แห่ง (13.71 ล้าน ลบ.ม.)",
+      "verification_status": "verified_public",
+      "tunnels": [
+        {
+          "structure_name_th": "อุโมงค์ระบายน้ำพระราม 9 – คลองแสนแสบ/ลาดพร้าว",
+          "district_and_group": "ห้วยขวาง/วัฒนา/พระโขนง (กรุงเทพกลาง–ใต้)",
+          "lat_lon": [
+            13.759819,
+            100.59405
+          ],
+          "design_capacity_cms_or_storage_m3": "60 ลบ.ม./วินาที (D=5.0 ม., L=5.11 กม.)",
+          "operational_status": "เปิดใช้งาน",
+          "source_citation": "สนน.กทม. / ข่าวสด"
+        },
+        {
+          "structure_name_th": "อุโมงค์ระบายน้ำบึงมักกะสัน – เจ้าพระยา",
+          "district_and_group": "ราชเทวี/ดินแดง/ห้วยขวาง (กรุงเทพกลาง)",
+          "lat_lon": [
+            13.755314,
+            100.55368
+          ],
+          "design_capacity_cms_or_storage_m3": "45 ลบ.ม./วินาที (D=4.6 ม., L=5.98 กม.)",
+          "operational_status": "เปิดใช้งาน",
+          "source_citation": "สนน.กทม. / ThaiPBS"
+        },
+        {
+          "structure_name_th": "อุโมงค์ระบายน้ำใต้คลองบางซื่อ",
+          "district_and_group": "จตุจักร/ดินแดง/บางซื่อ (กรุงเทพเหนือ–กลาง)",
+          "lat_lon": [
+            13.80023,
+            100.51848
+          ],
+          "design_capacity_cms_or_storage_m3": "60 ลบ.ม./วินาที (D=5.0 ม., L=6.40 กม.)",
+          "operational_status": "เปิดใช้งาน",
+          "source_citation": "สนน.กทม. / MgrOnline / ThaiPBS"
+        },
+        {
+          "structure_name_th": "อุโมงค์ระบายน้ำบึงหนองบอน – เจ้าพระยา",
+          "district_and_group": "ประเวศ/สวนหลวง/พระโขนง/บางนา (กรุงเทพตะวันออก–ใต้)",
+          "lat_lon": [
+            13.69529,
+            100.65375
+          ],
+          "design_capacity_cms_or_storage_m3": "60 ลบ.ม./วินาที (D=5.0 ม., L=9.40 กม.)",
+          "operational_status": "เปิดใช้งาน",
+          "source_citation": "สนน.กทม. / JS100 / MgrOnline"
+        },
+        {
+          "structure_name_th": "อุโมงค์ระบายน้ำคลองเปรมประชากร (เดิม) และส่วนขยายคลองบางบัว–เจ้าพระยา",
+          "district_and_group": "หลักสี่/ดอนเมือง/บางเขน/บางซื่อ (กรุงเทพเหนือ)",
+          "lat_lon": [
+            13.85402,
+            100.58746
+          ],
+          "design_capacity_cms_or_storage_m3": "อุโมงค์เดิม 30 ลบ.ม./วินาที (D=3.4 ม., L=1.88 กม.); โครงการจากคลองบางบัว–เจ้าพระยา 60 ลบ.ม./วินาที",
+          "operational_status": "เดิมเปิดใช้งาน / ส่วนขยายคลองบางบัวเป็นโครงการก่อสร้างเพิ่มประสิทธิภาพ",
+          "source_citation": "สนน.กทม. / BuilderNews / TeamGroup"
+        },
+        {
+          "structure_name_th": "อุโมงค์ระบายน้ำคลองทวีวัฒนา (คอขวด)",
+          "district_and_group": "ทวีวัฒนา/หนองแขม/บางแค (กรุงธนเหนือ–ใต้)",
+          "lat_lon": [
+            13.73793,
+            100.35927
+          ],
+          "design_capacity_cms_or_storage_m3": "สถานีปลาย 32 ลบ.ม./วินาที (ออกแบบระบบ >=40 ลบ.ม./วินาที, D=3.70 ม., L=2.03 กม.)",
+          "operational_status": "ขุดเจาะอุโมงค์แล้วเสร็จ อยู่ระหว่างก่อสร้างอาคารรับ–สถานีสูบน้ำ (กำหนดเสร็จ 2570)",
+          "source_citation": "ฐานเศรษฐกิจ / กรมประชาสัมพันธ์ / P&C"
+        }
+      ],
+      "major_pumping_stations": [
+        {
+          "structure_name_th": "สถานีสูบน้ำพระโขนง",
+          "district_and_group": "คลองเตย/พระโขนง (กรุงเทพใต้)",
+          "lat_lon": [
+            13.70857,
+            100.59542
+          ],
+          "design_capacity_cms_or_storage_m3": "173 ลบ.ม./วินาที (145–233 ลบ.ม./วิ ร่วมระบบเสริม)",
+          "operational_status": "เปิดใช้งาน",
+          "source_citation": "สนน.กทม. / ThaiPBS / ThaiWater RF.KTY.03"
+        },
+        {
+          "structure_name_th": "สถานีสูบน้ำคลองเตย",
+          "district_and_group": "คลองเตย (กรุงเทพใต้)",
+          "lat_lon": [
+            13.70791,
+            100.58363
+          ],
+          "design_capacity_cms_or_storage_m3": "36 ลบ.ม./วินาที (เครื่องสูบ 10 + ผลักดันน้ำ 2)",
+          "operational_status": "เปิดใช้งาน",
+          "source_citation": "สนน.กทม."
+        },
+        {
+          "structure_name_th": "สถานีสูบน้ำคลองบางเขนใหม่",
+          "district_and_group": "จตุจักร/หลักสี่ (กรุงเทพเหนือ)",
+          "lat_lon": [
+            13.81624,
+            100.50717
+          ],
+          "design_capacity_cms_or_storage_m3": "30 ลบ.ม./วินาที",
+          "operational_status": "เปิดใช้งาน",
+          "source_citation": "สนน.กทม."
+        },
+        {
+          "structure_name_th": "สถานีสูบน้ำคลองช่องนนทรี",
+          "district_and_group": "สาทร/ยานนาวา (กรุงเทพใต้)",
+          "lat_lon": [
+            13.69627,
+            100.54222
+          ],
+          "design_capacity_cms_or_storage_m3": "28.5 ลบ.ม./วินาที (ระดับระบบโซน 60–90 ลบ.ม./วิ)",
+          "operational_status": "เปิดใช้งาน",
+          "source_citation": "สนน.กทม."
+        },
+        {
+          "structure_name_th": "สถานีสูบน้ำกรุงเกษม",
+          "district_and_group": "ป้อมปราบฯ/พระนคร (กรุงเทพกลาง)",
+          "lat_lon": [
+            13.7537,
+            100.513
+          ],
+          "design_capacity_cms_or_storage_m3": "25 ลบ.ม./วินาที",
+          "operational_status": "เปิดใช้งาน",
+          "source_citation": "สนน.กทม. / AnyFlip"
+        }
+      ],
+      "retention_ponds_kaemling": [
+        {
+          "structure_name_th": "ภาพรวมแก้มลิง กทม. 38 แห่ง (แผนขยายเป็น 45 แห่ง)",
+          "district_and_group": "ทุกกลุ่มเขต กทม.",
+          "lat_lon": [
+            13.7563,
+            100.55
+          ],
+          "design_capacity_cms_or_storage_m3": "13,712,305 ลบ.ม. (13.71 ล้าน ลบ.ม.; เป้าหมาย 45 แห่ง >14 ล้าน ลบ.ม.)",
+          "operational_status": "เปิดใช้งาน",
+          "source_citation": "ThaiPBS / สนน.กทม."
+        },
+        {
+          "structure_name_th": "บึงหนองบอน (ใหญ่ที่สุดของ กทม.)",
+          "district_and_group": "ประเวศ (กรุงเทพตะวันออก)",
+          "lat_lon": [
+            13.69529,
+            100.65375
+          ],
+          "design_capacity_cms_or_storage_m3": "หน่วง/รองรับน้ำ 5,000,000 ลบ.ม. (ความจุเก็บกัก ~9.3 ล้าน ลบ.ม. ในพื้นที่ 644 ไร่)",
+          "operational_status": "เปิดใช้งาน",
+          "source_citation": "RYT9 / สนน.กทม."
+        },
+        {
+          "structure_name_th": "บึงมักกะสัน",
+          "district_and_group": "ราชเทวี (กรุงเทพกลาง)",
+          "lat_lon": [
+            13.755314,
+            100.55368
+          ],
+          "design_capacity_cms_or_storage_m3": "ระบบรับ–บำบัดน้ำเสีย 260,000 ลบ.ม./วัน เชื่อมอุโมงค์บึงมักกะสัน",
+          "operational_status": "เปิดใช้งาน",
+          "source_citation": "สนน.กทม. / กรมประมง"
+        },
+        {
+          "structure_name_th": "แก้มลิงสวนเบญจกิติ & อุทยาน 100 ปี จุฬาฯ",
+          "district_and_group": "คลองเตย / ปทุมวัน (กรุงเทพใต้)",
+          "lat_lon": [
+            13.729224,
+            100.558521
+          ],
+          "design_capacity_cms_or_storage_m3": "สวนเบญจกิติ 13,700 ลบ.ม.; อุทยาน 100 ปี จุฬาฯ ใช้เป็น Rain Garden/Retention Pond เอกชน",
+          "operational_status": "เปิดใช้งาน",
+          "source_citation": "OIC / ข่าวสด / โพสต์ทูเดย์"
+        }
+      ]
+    }
+  },
+  "cat_3_bkk_hotspots_shelters_hospitals": {
+    "bkk_req_3_1_flood_prone_roads": {
+      "summary": "บัญชีจุดเสี่ยง/จุดเฝ้าระวังน้ำท่วมขังบนถนนสายหลัก แยกครบ 6 กลุ่มเขต จากข้อมูล สนน.กทม. และรายงานสถานการณ์จริง",
+      "verification_status": "verified_public",
+      "roads": [
+        {
+          "road_and_segment_name": "ถ.แจ้งวัฒนะ (คลองประปา – คลองเปรมประชากร, หน้า มรภ.พระนคร, วงเวียนบางเขน)",
+          "district_and_group": "หลักสี่ / บางเขน (กรุงเทพเหนือ)",
+          "lat_lon_approx": [
+            13.8875,
+            100.5789
+          ],
+          "recurring_cause_and_typical_depth_cm": "แอ่งลุ่มต่ำและระบายลงคลองเปรมฯ ช้าเมื่อฝน >60 มม.; ขัง 15–30+ ซม.",
+          "source_citation": "สนน.กทม. / ข่าวสด"
+        },
+        {
+          "road_and_segment_name": "ถ.พหลโยธิน (หน้าตลาดอมรพันธุ์–แยกเกษตรฯ, กรมทหารราบ 11, ห้าแยกลาดพร้าว–สะพานใหม่)",
+          "district_and_group": "จตุจักร / บางเขน (กรุงเทพเหนือ)",
+          "lat_lon_approx": [
+            13.838,
+            100.574
+          ],
+          "recurring_cause_and_typical_depth_cm": "จุดรับน้ำรอระบายลงคลองลาดพร้าว/บางเขน; ขัง ~20–30 ซม.",
+          "source_citation": "สนน.กทม. / NationTV"
+        },
+        {
+          "road_and_segment_name": "ถ.รัชดาภิเษก (หน้าธนาคารกรุงเทพ/ศาลอาญา, รัชโยธิน–ลาดพร้าว, พระราม 9–ห้วยขวาง)",
+          "district_and_group": "จตุจักร / ห้วยขวาง / ดินแดง (กรุงเทพเหนือ–กลาง)",
+          "lat_lon_approx": [
+            13.8097,
+            100.575
+          ],
+          "recurring_cause_and_typical_depth_cm": "ผิวจราจรเป็นแอ่งกระทะ น้ำเข้าท่อช้ากว่าฝนหนัก; ขัง 15–30 ซม.",
+          "source_citation": "สนน.กทม. / DDProperty / เดลินิวส์"
+        },
+        {
+          "road_and_segment_name": "ถ.ศรีนครินทร์ (แยกลำสาลี, กรุงเทพกรีฑา, พัฒนาการ, แยกอ่อนนุช, หน้าซีคอนสแควร์)",
+          "district_and_group": "บางกะปิ / สวนหลวง / ประเวศ (กรุงเทพตะวันออก–ใต้)",
+          "lat_lon_approx": [
+            13.695,
+            100.648
+          ],
+          "recurring_cause_and_typical_depth_cm": "โซนรับน้ำตะวันออกเชื่อมคลองแสนแสบ–ประเวศฯ; ขัง 15–40 ซม.",
+          "source_citation": "สนน.กทม. / ThaiPBS / เดลินิวส์"
+        },
+        {
+          "road_and_segment_name": "ถ.สุขุมวิท (ช่วงบางนา–อุดมสุข และซอยสุขุมวิท 22, 39) & ถ.พระราม 4",
+          "district_and_group": "วัฒนา / คลองเตย / พระโขนง / บางนา (กรุงเทพใต้)",
+          "lat_lon_approx": [
+            13.6732,
+            100.6067
+          ],
+          "recurring_cause_and_typical_depth_cm": "ซอยลุ่มต่ำและฝนกระจุกตัวรอระบายสู่คลองพระโขนง; ขัง 15–30 ซม.",
+          "source_citation": "สนน.กทม. / bangkok.go.th"
+        },
+        {
+          "road_and_segment_name": "ถ.เพชรเกษม (ช่วงคลองทวีวัฒนา – คลองราชมนตรี และ ซ.หมู่บ้านเศรษฐกิจ)",
+          "district_and_group": "บางแค / หนองแขม (กรุงธนใต้)",
+          "lat_lon_approx": [
+            13.7075,
+            100.4262
+          ],
+          "recurring_cause_and_typical_depth_cm": "พื้นที่ฝั่งธนบุรีตอนปลายลุ่มต่ำใกล้น้ำคลองทวีวัฒนา–ภาษีเจริญ; ขัง 20–40 ซม.",
+          "source_citation": "สนน.กทม. / ข่าวสด"
+        },
+        {
+          "road_and_segment_name": "ถ.จรัญสนิทวงศ์ / ถ.บรมราชชนนี / ถ.พระราม 2 (จุดเฝ้าระวังฝั่งธนบุรี)",
+          "district_and_group": "บางกอกน้อย / บางพลัด / ตลิ่งชัน / จอมทอง–บางขุนเทียน (กรุงธนเหนือ–ใต้)",
+          "lat_lon_approx": [
+            13.7578,
+            100.4854
+          ],
+          "recurring_cause_and_typical_depth_cm": "จุดเชื่อมคลองบางกอกน้อย–สนามชัยและน้ำหนุน; ความลึกจริงรายจุดตรวจสอบผ่านเซ็นเซอร์ถนน dds.bangkok.go.th",
+          "source_citation": "สนน.กทม. (dds.bangkok.go.th)"
+        }
+      ]
+    },
+    "bkk_req_3_2_shelters_and_hospitals_6_groups": {
+      "summary": "รายชื่อโรงพยาบาลสังกัดสำนักการแพทย์ กทม. และโรงพยาบาลรัฐหลักครบทั้ง 6 กลุ่มเขต พร้อมเกณฑ์ศูนย์พักพิงชั่วคราว กทม. (โรงเรียน/วัด/ศูนย์บริการสาธารณสุข, มาตรฐาน 3.5 ตร.ม./คน)",
+      "verification_status": "verified_public",
+      "hospitals_by_6_groups": [
+        {
+          "district_group": "central_bkk (กลุ่มกรุงเทพกลาง)",
+          "name": "โรงพยาบาลกลาง (สำนักการแพทย์ กทม.)",
+          "address": "514 ถ.หลวง เขตป้อมปราบศัตรูพ่าย 10100",
+          "phone": "02-220-8000",
+          "lat_lon": [
+            13.746512,
+            100.509164
+          ],
+          "source_citation": "สำนักการแพทย์ กทม. (msdbangkok.go.th)"
+        },
+        {
+          "district_group": "central_bkk (กลุ่มกรุงเทพกลาง)",
+          "name": "โรงพยาบาลวชิรพยาบาล & โรงพยาบาลรามาธิบดี (รพ.รัฐหลัก)",
+          "address": "วชิรพยาบาล: 681 ถ.สามเสน เขตดุสิต; รามาฯ: 270 ถ.พระราม 6 เขตราชเทวี",
+          "phone": "วชิรพยาบาล: 02-244-3000 / 3333; รามาฯ: 02-201-1000 / 02-200-3000",
+          "lat_lon": [
+            13.77476,
+            100.504526
+          ],
+          "source_citation": "vajira.ac.th / mahidol.ac.th"
+        },
+        {
+          "district_group": "south_bkk (กลุ่มกรุงเทพใต้)",
+          "name": "โรงพยาบาลเจริญกรุงประชารักษ์ (สำนักการแพทย์ กทม.)",
+          "address": "8 ถ.เจริญกรุง เขตบางคอแหลม 10120",
+          "phone": "02-289-7000",
+          "lat_lon": [
+            13.693577,
+            100.494524
+          ],
+          "source_citation": "msdbangkok.go.th"
+        },
+        {
+          "district_group": "south_bkk (กลุ่มกรุงเทพใต้)",
+          "name": "โรงพยาบาลบางนากรุงเทพมหานคร (สำนักการแพทย์ กทม.) & รพ.จุฬาลงกรณ์",
+          "address": "รพ.บางนา กทม.: 884 ถ.สรรพาวุธ เขตบางนา 10260; รพ.จุฬาฯ: 1873 ถ.พระราม 4 เขตปทุมวัน",
+          "phone": "รพ.บางนา กทม.: 02-180-0201-3 / 080-051-0599; รพ.จุฬาฯ: 02-256-4000",
+          "lat_lon": [
+            13.679716,
+            100.592674
+          ],
+          "source_citation": "gcc.go.th / bangkok.go.th / redcross.or.th"
+        },
+        {
+          "district_group": "north_bkk (กลุ่มกรุงเทพเหนือ)",
+          "name": "โรงพยาบาลภูมิพลอดุลยเดช กรมแพทย์ทหารอากาศ (รพ.รัฐหลักโซนเหนือ)",
+          "address": "171 ถ.พหลโยธิน แขวงคลองถนน เขตสายไหม 10220",
+          "phone": "02-534-7000",
+          "lat_lon": [
+            13.910714,
+            100.617396
+          ],
+          "source_citation": "Wikipedia / rsathai.org"
+        },
+        {
+          "district_group": "east_bkk (กลุ่มกรุงเทพตะวันออก)",
+          "name": "โรงพยาบาลสิรินธร (ประเวศ), รพ.เวชการุณย์รัศมิ์ (หนองจอก), รพ.นคราภิบาล/ลาดกระบัง (ลาดกระบัง), รพ.รัตนประชารักษ์/คลองสามวา",
+          "address": "สิรินธร: 20 ซ.อ่อนนุช ประเวศ; เวชการุณย์ฯ: 48 ม.2 ถ.เลียบวารี หนองจอก; ลาดกระบัง: 2 ซ.ลาดกระบัง 15; รัตนประชารักษ์: 175 ถ.ไมตรีจิตต์ คลองสามวา",
+          "phone": "สิรินธร: 02-328-6900-19; เวชการุณย์ฯ: 02-543-1150; ลาดกระบัง: 02-326-7711; คลองสามวา: 02-171-5900",
+          "lat_lon": [
+            13.717504,
+            100.706842
+          ],
+          "source_citation": "msdbangkok.go.th / healthserv.net"
+        },
+        {
+          "district_group": "thonburi_north (กลุ่มกรุงธนเหนือ)",
+          "name": "โรงพยาบาลตากสิน (สำนักการแพทย์ กทม.) & โรงพยาบาลศิริราช (รพ.รัฐหลัก)",
+          "address": "รพ.ตากสิน: 543 ถ.สมเด็จเจ้าพระยา เขตคลองสาน 10600; ศิริราช: เขตบางกอกน้อย",
+          "phone": "รพ.ตากสิน: 02-437-0123, 02-437-1206; ศิริราช (จากฐานข้อมูล): 13.757822, 100.485383",
+          "lat_lon": [
+            13.730855,
+            100.507863
+          ],
+          "source_citation": "msdbangkok.go.th / Nominatim"
+        },
+        {
+          "district_group": "thonburi_south (กลุ่มกรุงธนใต้)",
+          "name": "โรงพยาบาลราชพิพัฒน์ (บางแค), รพ.หลวงพ่อทวีศักดิ์ฯ (หนองแขม), รพ.ผู้สูงอายุบางขุนเทียน",
+          "address": "ราชพิพัฒน์: ถ.พุทธมณฑลสาย 3 บางแค; หลวงพ่อทวีศักดิ์ฯ: แขวงหนองแขม; ผู้สูงอายุบางขุนเทียน: 1075/1 ถ.บางขุนเทียน-ชายทะเล",
+          "phone": "ราชพิพัฒน์: 02-421-2222 / 02-444-0138; หลวงพ่อทวีศักดิ์ฯ: 02-429-3575-81; บางขุนเทียน: 02-452-7999",
+          "lat_lon": [
+            13.730538,
+            100.366738
+          ],
+          "source_citation": "msdbangkok.go.th / bkt-hospital.go.th / bangkok.go.th"
+        }
+      ],
+      "bma_temporary_shelter_protocol": {
+        "space_standard_sqm_per_person": 3.5,
+        "facility_types": [
+          "โรงเรียนสังกัด กทม. (อาคารเรียนหลายชั้น)",
+          "วัด/ศาสนสถานในชุมชน",
+          "ศูนย์บริการสาธารณสุข / ศูนย์พัฒนาเด็กเล็ก"
+        ],
+        "examples_from_public_ops": [
+          "รร.วัดหลักสี่ / วัดหลักสี่",
+          "วัดลาดปลาเค้า (เขตลาดพร้าว)",
+          "วัดเทวสุนทร (เขตจตุจักร)",
+          "รร.วัดดอนเมือง"
+        ],
+        "activation_and_verification_note": "กทม. จะประกาศเปิดศูนย์พักพิงชั่วคราวเฉพาะเหตุการณ์เป็นรายเขตเมื่อเกิดอุทกภัย (เช็กสถานะ/จำนวนว่างผ่าน 1555 หรือ Traffy Fondue); บัญชีความจุและรายชื่ออาคารเปิดใช้งานจริงทุกรอบเหตุการณ์: รอตรวจรับรองหน้างาน (NOT_FOUND_PUBLIC_NEEDS_BMA_FIELD_VERIFY)",
+        "verification_status": "unverified_needs_field_check",
+        "source_citation": "แผน ปภ. กทม. / SlideShare BMA Shelter Standards / ไทยรัฐ / PPTV"
+      }
+    }
+  },
+  "cat_4_bkk_50_districts_and_hotlines": {
+    "bkk_req_4_1_verified_bma_directory": {
+      "summary": "สายด่วนส่วนกลาง กทม. หน่วยงานฉุกเฉิน และรายชื่อสำนักงานเขตครบทั้ง 50 เขต (แบ่ง 6 กลุ่มเขต); เขตที่ไม่มีเบอร์ตรงในแหล่งสาธารณะที่ตรวจสอบให้ติดต่อผ่านสายด่วน กทม. 1555 โดยไม่แต่งเลข",
+      "verification_status": "verified_public",
+      "central_hotlines": [
+        {
+          "agency": "สายด่วนกรุงเทพมหานคร (ศูนย์รับเรื่องราวร้องทุกข์ / เปิดศูนย์พักพิง)",
+          "phone": "1555"
+        },
+        {
+          "agency": "ศูนย์ควบคุมระบบป้องกันน้ำท่วม สำนักการระบายน้ำ กทม.",
+          "phone": "02-248-5115"
+        },
+        {
+          "agency": "ศาลาว่าการ กทม. 1 (เสาชิงช้า) & กทม. 2 (ดินแดง)",
+          "phone": "กทม.1: 02-221-2141 / กทม.2: 02-246-0301"
+        },
+        {
+          "agency": "สำนักป้องกันและบรรเทาสาธารณภัย กทม. / แจ้งเหตุไฟไหม้–กู้ภัย",
+          "phone": "199 / 02-354-6858 (จากข้อกำหนด)"
+        },
+        {
+          "agency": "ศูนย์เอราวัณ สำนักการแพทย์ กทม. / แพทย์ฉุกเฉิน",
+          "phone": "1669 / สำนักการแพทย์ 02-220-7500"
+        },
+        {
+          "agency": "กองบังคับการตำรวจจราจร (บก.จร.)",
+          "phone": "1197"
+        },
+        {
+          "agency": "การไฟฟ้านครหลวง (MEA)",
+          "phone": "1130"
+        },
+        {
+          "agency": "การประปานครหลวง (MWA)",
+          "phone": "1125"
+        },
+        {
+          "agency": "กรมป้องกันและบรรเทาสาธารณภัย (ปภ.)",
+          "phone": "1784"
+        },
+        {
+          "agency": "แจ้งเหตุออนไลน์ กทม.",
+          "phone": "Traffy Fondue (LINE @traffyfondue)"
+        }
+      ],
+      "50_districts_contact_list": [
+        {
+          "district": "พระนคร",
+          "zone_group": "central_bkk",
+          "phone": "02-628-9068",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "ดุสิต",
+          "zone_group": "central_bkk",
+          "phone": "02-243-5311-5",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "ป้อมปราบศัตรูพ่าย",
+          "zone_group": "central_bkk",
+          "phone": "02-281-0281, 02-282-4902",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "สัมพันธวงศ์",
+          "zone_group": "central_bkk",
+          "phone": "1555 (สายด่วน กทม.) / NOT_FOUND_PUBLIC_NEEDS_BMA_FIELD_VERIFY",
+          "verification_status": "unverified_needs_field_check"
+        },
+        {
+          "district": "ดินแดง",
+          "zone_group": "central_bkk",
+          "phone": "02-245-2658, 02-245-1612",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "ห้วยขวาง",
+          "zone_group": "central_bkk",
+          "phone": "02-277-9100-3, 02-277-1981",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "ราชเทวี",
+          "zone_group": "central_bkk",
+          "phone": "1555 (สายด่วน กทม.) / NOT_FOUND_PUBLIC_NEEDS_BMA_FIELD_VERIFY",
+          "verification_status": "unverified_needs_field_check"
+        },
+        {
+          "district": "พญาไท",
+          "zone_group": "central_bkk",
+          "phone": "02-279-4140-3",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "วังทองหลาง",
+          "zone_group": "central_bkk",
+          "phone": "02-538-5350",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "ปทุมวัน",
+          "zone_group": "south_bkk",
+          "phone": "02-214-3004",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "บางรัก",
+          "zone_group": "south_bkk",
+          "phone": "02-236-1395",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "สาทร",
+          "zone_group": "south_bkk",
+          "phone": "1555 (สายด่วน กทม.) / NOT_FOUND_PUBLIC_NEEDS_BMA_FIELD_VERIFY",
+          "verification_status": "unverified_needs_field_check"
+        },
+        {
+          "district": "บางคอแหลม",
+          "zone_group": "south_bkk",
+          "phone": "02-291-3800, 02-291-0281-6",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "ยานนาวา",
+          "zone_group": "south_bkk",
+          "phone": "02-294-2393",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "คลองเตย",
+          "zone_group": "south_bkk",
+          "phone": "02-240-2121, 02-249-9705",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "วัฒนา",
+          "zone_group": "south_bkk",
+          "phone": "1555 (สายด่วน กทม.) / NOT_FOUND_PUBLIC_NEEDS_BMA_FIELD_VERIFY",
+          "verification_status": "unverified_needs_field_check"
+        },
+        {
+          "district": "พระโขนง",
+          "zone_group": "south_bkk",
+          "phone": "02-333-0964",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "สวนหลวง",
+          "zone_group": "south_bkk",
+          "phone": "1555 (สายด่วน กทม.) / NOT_FOUND_PUBLIC_NEEDS_BMA_FIELD_VERIFY",
+          "verification_status": "unverified_needs_field_check"
+        },
+        {
+          "district": "บางนา",
+          "zone_group": "south_bkk",
+          "phone": "02-397-3705-6",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "จตุจักร",
+          "zone_group": "north_bkk",
+          "phone": "02-513-3444",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "ลาดพร้าว",
+          "zone_group": "north_bkk",
+          "phone": "1555 (สายด่วน กทม.) / NOT_FOUND_PUBLIC_NEEDS_BMA_FIELD_VERIFY",
+          "verification_status": "unverified_needs_field_check"
+        },
+        {
+          "district": "บางซื่อ",
+          "zone_group": "north_bkk",
+          "phone": "02-586-9977",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "หลักสี่",
+          "zone_group": "north_bkk",
+          "phone": "1555 (สายด่วน กทม.) / NOT_FOUND_PUBLIC_NEEDS_BMA_FIELD_VERIFY",
+          "verification_status": "unverified_needs_field_check"
+        },
+        {
+          "district": "ดอนเมือง",
+          "zone_group": "north_bkk",
+          "phone": "02-565-9424-33",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "สายไหม",
+          "zone_group": "north_bkk",
+          "phone": "1555 (สายด่วน กทม.) / NOT_FOUND_PUBLIC_NEEDS_BMA_FIELD_VERIFY",
+          "verification_status": "unverified_needs_field_check"
+        },
+        {
+          "district": "บางเขน",
+          "zone_group": "north_bkk",
+          "phone": "02-521-0666",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "หนองจอก",
+          "zone_group": "east_bkk",
+          "phone": "1555 (สายด่วน กทม.) / NOT_FOUND_PUBLIC_NEEDS_BMA_FIELD_VERIFY",
+          "verification_status": "unverified_needs_field_check"
+        },
+        {
+          "district": "มีนบุรี",
+          "zone_group": "east_bkk",
+          "phone": "02-540-7160",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "ลาดกระบัง",
+          "zone_group": "east_bkk",
+          "phone": "1555 (สายด่วน กทม.) / NOT_FOUND_PUBLIC_NEEDS_BMA_FIELD_VERIFY",
+          "verification_status": "unverified_needs_field_check"
+        },
+        {
+          "district": "บางกะปิ",
+          "zone_group": "east_bkk",
+          "phone": "02-377-5494",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "บึงกุ่ม",
+          "zone_group": "east_bkk",
+          "phone": "02-364-7349, 02-364-7000",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "คันนายาว",
+          "zone_group": "east_bkk",
+          "phone": "02-379-9961-3",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "สะพานสูง",
+          "zone_group": "east_bkk",
+          "phone": "1555 (สายด่วน กทม.) / NOT_FOUND_PUBLIC_NEEDS_BMA_FIELD_VERIFY",
+          "verification_status": "unverified_needs_field_check"
+        },
+        {
+          "district": "ประเวศ",
+          "zone_group": "east_bkk",
+          "phone": "02-328-7149",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "คลองสามวา",
+          "zone_group": "east_bkk",
+          "phone": "02-548-0326, 02-548-0327",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "ธนบุรี",
+          "zone_group": "thonburi_north",
+          "phone": "02-465-0025",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "คลองสาน",
+          "zone_group": "thonburi_north",
+          "phone": "02-437-2342, 02-437-5279",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "จอมทอง",
+          "zone_group": "thonburi_north",
+          "phone": "02-427-1240, 02-427-2738",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "บางกอกใหญ่",
+          "zone_group": "thonburi_north",
+          "phone": "02-457-0069",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "บางกอกน้อย",
+          "zone_group": "thonburi_north",
+          "phone": "02-424-0056",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "บางพลัด",
+          "zone_group": "thonburi_north",
+          "phone": "02-424-3777",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "ตลิ่งชัน",
+          "zone_group": "thonburi_north",
+          "phone": "02-424-1742",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "ทวีวัฒนา",
+          "zone_group": "thonburi_north",
+          "phone": "02-441-4973-84",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "ภาษีเจริญ",
+          "zone_group": "thonburi_south",
+          "phone": "02-413-0565",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "บางแค",
+          "zone_group": "thonburi_south",
+          "phone": "02-867-1631, 02-867-1635",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "หนองแขม",
+          "zone_group": "thonburi_south",
+          "phone": "1555 (สายด่วน กทม.) / NOT_FOUND_PUBLIC_NEEDS_BMA_FIELD_VERIFY",
+          "verification_status": "unverified_needs_field_check"
+        },
+        {
+          "district": "บางขุนเทียน",
+          "zone_group": "thonburi_south",
+          "phone": "02-415-1522",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "บางบอน",
+          "zone_group": "thonburi_south",
+          "phone": "02-450-3201-10",
+          "verification_status": "verified_public"
+        },
+        {
+          "district": "ราษฎร์บูรณะ",
+          "zone_group": "thonburi_south",
+          "phone": "1555 (สายด่วน กทม.) / NOT_FOUND_PUBLIC_NEEDS_BMA_FIELD_VERIFY",
+          "verification_status": "unverified_needs_field_check"
+        },
+        {
+          "district": "ทุ่งครุ",
+          "zone_group": "thonburi_south",
+          "phone": "02-464-4385",
+          "verification_status": "verified_public"
+        }
+      ],
+      "source_citation": "bangkok.go.th, msdbangkok.go.th, propertyhub.in.th, manoontham.com, oic.go.th"
+    }
+  },
+  "cat_5_bkk_public_guidance_and_compensation": {
+    "bkk_req_5_1_citizen_sop_and_utilities": {
+      "summary": "คู่มือปฏิบัติ 3 ระยะสำหรับคนกรุง กฎความปลอดภัยไฟฟ้า MEA 1130 และประปา MWA 1125 พร้อมเกณฑ์ระดับน้ำบนถนน 4 ระดับและการเปลี่ยนถ่ายสู่ BTS/MRT/เรือคลอง",
+      "verification_status": "verified_public",
+      "pre_during_post_citizen_checklist": {
+        "pre_flood": [
+          "เตรียมกระเป๋าฉุกเฉิน 72 ชม. (บัตรประชาชน, ทะเบียนบ้าน, ยาประจำตัว, Power Bank, น้ำดื่ม, อาหารแห้ง)",
+          "ยกปลั๊กพ่วง/อุปกรณ์ไฟฟ้า/ตู้เย็นขึ้นสูงจากพื้น >= 30 ซม. เหนือระดับน้ำคาดการณ์ และปิดฝาถังเก็บน้ำสำรอง",
+          "ติดตามระดับน้ำเจ้าพระยา (C.29A/ปากคลองตลาด), เรดาร์หนองจอก–หนองแขม (`weather.bangkok.go.th`) และย้ายรถออกจากซอย/ลานจอดชั้นใต้ดินเสี่ยงท่วม"
+        ],
+        "during_flood": [
+          "ตัดเมนเบรกเกอร์ไฟฟ้าทันทีเมื่อน้ำเริ่มเข้าบ้าน/ใกล้ปลั๊ก (แยกตัดเฉพาะชั้นล่างในบ้าน 2 ชั้น)",
+          "ห้ามเดินลุยน้ำเท้าเปล่า (เสี่ยงโรคไข้ฉี่หนู น้ำกัดเท้า ไฟดูด และสัตว์มีพิษ) ล้างสบู่ทันทีเมื่อขึ้นจากน้ำ",
+          "แจ้งเหตุท่วมขัง ท่อตัน ต้นไม้ล้ม หรือขอความช่วยเหลือด่วนผ่าน Traffy Fondue หรือโทร 1555 / 02-248-5115"
+        ],
+        "post_flood": [
+          "ถ่ายภาพความเสียหายของตัวบ้าน (โครงสร้าง ผนัง ประตู พื้น) เก็บไว้ทันทีเพื่อยื่นขอเยียวยา มติ ครม. และ `claim.bangkok.go.th` ภายใน 30 วัน",
+          "ห้ามสับเบรกเกอร์ที่เคยจมน้ำโดยไม่ให้ช่างตรวจสอบ; เปิดก๊อกปลายสายระบายน้ำประปาทิ้งจนใสก่อนใช้"
+        ]
+      },
+      "mea_1130_flood_electrical_safety_rules": [
+        "ปลดเมนเบรกเกอร์ทันทีเมื่อน้ำใกล้ถึงปลั๊กหรือเข้าตัวบ้าน ขณะมือ เท้า และพื้นยืนแห้งสนิท",
+        "หากน้ำท่วมถึงตู้ไฟแล้ว 'ห้ามสัมผัสเด็ดขาด' ให้แจ้ง MEA 1130 เข้าตัดไฟจากภายนอก",
+        "หนุนเครื่องใช้ไฟฟ้าสูง >= 30 ซม. เหนือระดับน้ำคาดการณ์ หรือขอ MEA เลื่อนย้ายมิเตอร์/ปลั๊ก",
+        "ห้ามเข้าใกล้เสาไฟฟ้า/ตู้ไฟริมถนนที่มีน้ำขัง แจ้ง MEA 1130 ตลอด 24 ชม."
+      ],
+      "mwa_1125_water_sanitation_rules": [
+        "ปิดฝาถังพักน้ำให้สนิทป้องกันน้ำท่วมปนเปื้อน",
+        "ตรวจสอบท่อรั่วภายในโดยปิดก๊อกทุกจุดแล้วดูมิเตอร์น้ำว่ายังหมุนหรือไม่",
+        "พบท่อประปาแตกบนถนนหรือน้ำประปาขุ่นผิดปกติ โทร 1125 หรือ Line @MWAthailand"
+      ],
+      "road_water_depth_4_tiers_cm": [
+        {
+          "depth_cm": "0 - 15 ซม.",
+          "guidance": "ปลอดภัย รถทุกประเภทผ่านได้ปกติ ชะลอความเร็วลดคลื่นน้ำ"
+        },
+        {
+          "depth_cm": "15 - 30 ซม.",
+          "guidance": "รถเก๋ง/อีโคคาร์เริ่มเสี่ยง (ถึงท่อ/ขอบประตู) ควรปิดแอร์วิ่งระยะสั้นหรือเปลี่ยนไปใช้รถกระบะ/รถสาธารณะ"
+        },
+        {
+          "depth_cm": "30 - 50 ซม.",
+          "guidance": "รถเก๋งห้ามผ่านเด็ดขาด (เสี่ยงเครื่องดับ Hydro-lock) แนะนำเปลี่ยนไปใช้ BTS/MRT หรือรถเทศกิจ/เรือคลองแสนแสบ–เจ้าพระยา (ตรวจสอบจุดจอดเรือปิดทำการช่วงน้ำหนุนสูง)"
+        },
+        {
+          "depth_cm": "> 50 ซม. (ถึง 80+ ซม.)",
+          "guidance": "ห้ามรถยนต์ทั่วไปทุกชนิดผ่าน ปิดการจราจรจุดอ่อนถนน รอรถยกสูงทหาร/เทศกิจ กทม. และใช้ระบบรางลอยฟ้า BTS/MRT แทน"
+        }
+      ],
+      "source_citation": "การไฟฟ้านครหลวง (mea.or.th), การประปานครหลวง (mwa.co.th), สนน.กทม., กรมควบคุมโรค"
+    },
+    "bkk_req_5_2_bma_and_mof_2568_compensation": {
+      "summary": "ประชาชนในเขต กทม. มีสิทธิ์รับความช่วยเหลือควบคู่ได้ 2 ส่วน: (1) เงินดำรงชีพ มติ ครม. 9,000 บาท/ครัวเรือน และ (2) ค่าเสียหายซ่อมบ้าน/สงเคราะห์ตามข้อบัญญัติ กทม. (ฉบับที่ 6 พ.ศ. 2567) เทียบเคียงระเบียบ กค. 2568 ผ่าน claim.bangkok.go.th ภายใน 30 วัน",
+      "verification_status": "verified_public",
+      "bma_disaster_relief_regulations": {
+        "regulation_name": "ข้อบัญญัติกรุงเทพมหานคร เรื่อง การสงเคราะห์ผู้ประสบสาธารณภัย พ.ศ. 2536 และฉบับแก้ไขเพิ่มเติม (ฉบับที่ 5 พ.ศ. 2564, ฉบับที่ 6 พ.ศ. 2567) สอดคล้องระเบียบ กค. พ.ศ. 2568",
+        "housing_repair_limit_thb": "ค่าวัสดุซ่อมแซมที่อยู่อาศัยประจำ (เฉพาะส่วนโครงสร้างที่เสียหายจริง ไม่รวมเครื่องใช้ไฟฟ้า/เฟอร์นิเจอร์): ปรับเพิ่มเพดานจาก 49,500 บาท เป็นไม่เกิน 88,600 บาท/หลัง ตามความเสียหายจริง",
+        "temporary_rent_and_other_grants": "ค่าที่พักอาศัยชั่วคราว/เช่าบ้าน (กรณีบ้านเสียหายหนักอยู่ไม่ได้): ตามจ่ายจริงไม่เกิน 3,000 บาท/เดือน สูงสุด 2 เดือน; พร้อมรายการช่วยเหลือค่าเครื่องมือประกอบอาชีพ/ทุน, ค่ารักษาพยาบาล, ค่าจัดการศพ และเงินปลอบขวัญ (ตามหลักเกณฑ์ประเมินของคณะกรรมการเขต)",
+        "note_no_police_report": "ตามระเบียบปัจจุบัน 'ไม่ต้องใช้ใบแจ้งความหรือบันทึกประจำวันจากสถานีตำรวจ'"
+      },
+      "cabinet_resolution_relief_rate": {
+        "amount_thb": "9,000 บาท/ครัวเรือน (หรือ 5,000 บาท/ครัวเรือนในบางรอบเกณฑ์กรณีน้ำล้อม/อาคารสูง >7 วัน ตามประกาศ มติ ครม. รอบนั้น)",
+        "eligibility": "ที่อยู่อาศัยประจำถูกน้ำท่วมขัง <7 วันและทรัพย์สินเสียหาย หรือน้ำท่วมขัง/ล้อมรอบ/อาคารสูงดำรงชีวิตไม่ได้ >7 วัน",
+        "note": "รับควบคู่กับเงินช่วยเหลือค่าวัสดุซ่อมแซมบ้านตามข้อบัญญัติ กทม. ได้หากเข้าเงื่อนไขทั้งคู่"
+      },
+      "mof_regulation_2568_housing_repair_limit": "88,600 บาท/หลัง ตามจริง (สอดคล้องกับการปรับเพดานในข้อบัญญัติ กทม. ฉบับที่ 6 พ.ศ. 2567 จากเดิม 49,500 บาท)",
+      "required_documents_and_district_office_submission_steps": [
+        "เอกสาร: บัตรประชาชน, สำเนาทะเบียนบ้าน/สัญญาเช่า, ภาพถ่ายความเสียหายชัดเจน, บัญชีธนาคาร/PromptPay เลขบัตรประชาชน",
+        "ช่องทางส่วนที่ 1 (มติ ครม. 9,000 บาท): ลงทะเบียนผ่านแอปพลิเคชัน 'ทางรัฐ' หรือยื่นที่สำนักงานเขตพื้นที่",
+        "ช่องทางส่วนที่ 2 (สงเคราะห์ กทม.): ยื่นออนไลน์ผ่าน https://claim.bangkok.go.th หรือยื่นด้วยตนเองที่ฝ่ายปกครอง/พัฒนาชุมชน สำนักงานเขตทั้ง 50 เขต ภายใน 30 วันนับแต่วันเกิดภัย"
+      ],
+      "source_citation": "bangkok.go.th, claim.bangkok.go.th, traffy.in.th, ไทยรัฐ, กรุงเทพธุรกิจ, ปภ."
+    }
+  }
+}

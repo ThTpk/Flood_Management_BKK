@@ -1,0 +1,284 @@
+{
+  "metadata": {
+    "title": "ICS Information System Technical Specification — กรุงเทพมหานคร (กทม. 50 เขต / 6 กลุ่มเขต)",
+    "version": "1.0.0",
+    "last_updated": "2026-12-07",
+    "prepared_by": "ผู้บริหารเหตุการณ์ฉุกเฉินน้ำท่วม (Flood Incident Commander) — ทีม GIS_Flooding",
+    "target_developer": "Agent 2 (GIS & Flood Web Developer)",
+    "target_webapp_root": "webapp/",
+    "target_repo": "https://github.com/ThTpk/Flood_Management_BKK",
+    "hosting_architecture": "Client-side Static Web Application (GitHub Pages: Vanilla HTML/CSS/ES Modules + Leaflet 1.9.4 + localStorage + JSON/Markdown Export)",
+    "source_matrix": "emergency/02_incident_action_matrix.json",
+    "source_playbook": "emergency/01_flood_ics_playbook_bkk.md",
+    "transparency_policy": {
+      "require_demo_and_verification_labels": true,
+      "no_fabricated_equipment_or_official_shelters": true,
+      "unverified_shelter_badge_th": "รอตรวจรับรองหน้างาน",
+      "placeholder_pump_badge_th": "ค่าตั้งต้นแบบจำลอง (ปรับแก้ตามจริงได้)"
+    }
+  },
+  "ui_modules": [
+    {
+      "module_path": "js/models/icsEscalation.js",
+      "type": "model",
+      "responsibility": "ประเมินระดับเหตุการณ์ 0–3 แบบ Worst-Signal Escalation จาก 4 สัญญาณเฉพาะ กทม. (rain1hMm/rain24hMm, maxCanalTunnelLoadRatio, c29aAndTideLevel, waterLevelMsl) พร้อมระบุ Primary Trigger, คำนวณ AEP = 1/T และสร้างข้อความ SitRep/CBS/ประกาศประชาชน กทม.",
+      "exports": [
+        "evaluateWorstSignalEscalation(signals)",
+        "computeAnnualExceedanceProbability(returnPeriodYears)",
+        "buildSitRepText(state)",
+        "buildCbsRequestText(state)",
+        "buildCitizenAlertText(state)"
+      ]
+    },
+    {
+      "module_path": "js/ui/icsCommandPanel.js",
+      "type": "ui",
+      "responsibility": "เรนเดอร์แถบ Worst-Signal 4 สัญญาณ (รวมตัวเลือก C.29A บางไทร + น้ำหนุนปากคลองตลาด), คำเตือน AEP/Model vs Forecast, ลิงก์ตรวจเทียบข้อมูลสด กทม. (dds.bangkok.go.th, weather.bangkok.go.th, ThaiWater, TMD, RID, GISTDA), แท็บบัญชาการ ICS (Checklist รายบทบาทบันทึกใน localStorage), SOP 6 โซนเสี่ยง กทม., ตัวจัดการทรัพยากร/ศูนย์พักพิง 6 กลุ่มเขต, เครื่องมือสร้าง SitRep/CBS/ประกาศประชาชน และตารางสายด่วน กทม."
+    },
+    {
+      "module_path": "js/ui/citizenEmergencyView.js",
+      "type": "ui",
+      "responsibility": "มุมมองโหมดประชาชน (body.citizen-mode) รองรับเลือก 6 กลุ่มเขต กทม. (50 เขต), สถานะจุดอ่อนถนนและจราจรสำคัญ, ศูนย์พักพิง (แสดงเฉพาะที่ตรวจรับรองแล้ว หรือแจ้งรอสำนักงานเขต/กทม. ยืนยันหน้างาน), และปุ่มสายด่วน กทม. โทรออก (1555, 02-248-5115, 199, 1669, 1197, 1130, 1125)"
+    },
+    {
+      "module_path": "js/ui/gisMap.js",
+      "type": "ui_extension",
+      "responsibility": "เพิ่ม 4 operational ICS Leaflet layers (ics_command_posts, ics_shelter_candidates, ics_road_crossings, ics_pump_sandbag_deployments) สำหรับพื้นที่ กทม. 50 เขต และ focusCoordinates(lat, lon, zoom)"
+    },
+    {
+      "module_path": "js/ui/actionCenter.js",
+      "type": "ui_extension",
+      "responsibility": "อัปเกรด checkedIds ให้บันทึกและกู้คืนจาก localStorage พร้อมเชื่อมต่อระดับ ICS กทม."
+    },
+    {
+      "module_path": "js/main.js",
+      "type": "controller_extension",
+      "responsibility": "เชื่อมสัญญาณผลจำลองเข้า icsEscalation, ฟัง event เปลี่ยนสถานะถนน/C.29A-น้ำหนุน/ทรัพยากร/ศูนย์พักพิง, อัปเดตแผนที่และโหมดประชาชนแบบเรียลไทม์"
+    }
+  ],
+  "local_storage_schema": {
+    "storage_key": "bkk_ics_ops_state_v1",
+    "version": 1,
+    "fields": {
+      "chao_phraya_tide_level": "number (0 | 1 | 2 | 3)",
+      "chao_phraya_tide_note": "string",
+      "checked_ics_tasks": "Record<string, { checked: boolean, checked_at: string }>",
+      "checked_action_center_tasks": "string[]",
+      "road_statuses": "Record<string, 'OPEN' | 'CAUTION_SMALL_CARS' | 'DETOUR_CLOSED'>",
+      "shelters": "Record<string, { verified_by_bma: boolean, checklist_5: boolean[], capacity_people: number, current_evacuees: number, note: string }>",
+      "custom_shelters": "Array<{ id: string, name_th: string, district_group: string, district_name: string, lat: number | null, lon: number | null, verified_by_bma: boolean, capacity_people: number, current_evacuees: number }>",
+      "resources_by_group": "Record<string, { pumps_count: number, total_pump_cms: number, pump_status: 'STANDBY' | 'RUNNING' | 'FAULT', sandbags_deployed: number, boats_count: number, trucks_count: number, is_user_verified_inventory: boolean }>"
+    }
+  },
+  "escalation_rules": {
+    "policy": "Worst-Signal Escalation (final_level = max(rain_level, canal_tunnel_lr_level, chao_phraya_tide_level, msl_level))",
+    "levels": [
+      { "level": 0, "id": "level_0_normal", "code": "GREEN", "color": "#22c55e", "label_th": "ระดับ 0: ปกติ" },
+      { "level": 1, "id": "level_1_watch", "code": "YELLOW", "color": "#eab308", "label_th": "ระดับ 1: เฝ้าระวัง" },
+      { "level": 2, "id": "level_2_warning", "code": "ORANGE", "color": "#f97316", "label_th": "ระดับ 2: แจ้งเตือน / เปิด กอปภ.กทม." },
+      { "level": 3, "id": "level_3_critical_evacuation", "code": "RED", "color": "#ef4444", "label_th": "ระดับ 3: วิกฤต / อพยพ" }
+    ],
+    "signal_thresholds": {
+      "signal_1_rainfall_bkk": {
+        "level_0": "ฝน 1 ชม. < 30.0 มม. และฝน 24 ชม. < 60.0 มม.",
+        "level_1": "ฝน 1 ชม. 30.0–59.9 มม. หรือฝน 24 ชม. 60.0–89.9 มม.",
+        "level_2": "ฝน 1 ชม. 60.0–99.9 มม. (เกินเกณฑ์ท่อ 60 มม./ชม.) หรือฝน 24 ชม. 90.0–150.0 มม.",
+        "level_3": "ฝน 1 ชม. >= 100.0 มม. หรือฝน 24 ชม. > 150.0 มม."
+      },
+      "signal_2_canal_tunnel_pump_load_ratio": {
+        "major_tunnels_reference": [
+          { "id": "tunnel_makkasan", "name_th": "อุโมงค์ระบายน้ำบึงมักกะสัน", "capacity_cms": 45.0, "is_demo_parameter": false },
+          { "id": "tunnel_rama9", "name_th": "อุโมงค์ระบายน้ำพระราม 9 (คลองแสนแสบ–ลาดพร้าว)", "capacity_cms": 60.0, "is_demo_parameter": false },
+          { "id": "tunnel_bang_sue", "name_th": "อุโมงค์ระบายน้ำใต้คลองบางซื่อ", "capacity_cms": 60.0, "is_demo_parameter": false },
+          { "id": "tunnel_nong_bon", "name_th": "อุโมงค์ระบายน้ำบึงหนองบอน", "capacity_cms": 60.0, "is_demo_parameter": false },
+          { "id": "tunnel_prem_prachakon", "name_th": "อุโมงค์ระบายน้ำคลองเปรมประชากร (เดิม)", "capacity_cms": 30.0, "is_demo_parameter": false }
+        ],
+        "level_0": "L_R < 0.80 ทุกคลองหลัก/สถานีสูบน้ำ",
+        "level_1": "L_R 0.80–0.99 ในคลองแสนแสบ/ลาดพร้าว/เปรมประชากร/ทวีวัฒนา หรือเริ่มมีน้ำขังจุดอ่อนถนน",
+        "level_2": "L_R >= 1.00 ในคลองหลักหลายสาย ท่อเต็มระบบ เดินอุโมงค์ยักษ์เต็มกำลัง",
+        "level_3": "L_R >= 1.50 คลองหลักล้นตลิ่งวงกว้าง หรือแนวคันกั้นน้ำ/จุดฟันหลอพัง–น้ำล้นข้ามคัน"
+      },
+      "signal_3_chao_phraya_c29a_and_tide": [
+        { "level": 0, "label_th": "ปกติ (C.29A บางไทร <1,800 ลบ.ม./วิ และปากคลองตลาด <+1.70 ม.รทก.)" },
+        { "level": 1, "label_th": "เฝ้าระวัง (C.29A 1,800–2,499 ลบ.ม./วิ หรือปากคลองตลาด +1.70 ถึง +1.99 ม.รทก.)" },
+        { "level": 2, "label_th": "แจ้งเตือน (C.29A 2,500–2,999 ลบ.ม./วิ หรือปากคลองตลาด +2.00 ถึง +2.49 ม.รทก. — เตือนชุมชนนอกคันฯ)" },
+        { "level": 3, "label_th": "วิกฤต (C.29A >=3,000–3,500 ลบ.ม./วิ หรือปากคลองตลาด >=+2.50 ม.รทก. ประชิดคันกั้นน้ำ +2.80–3.50 ม.รทก.)" }
+      ],
+      "signal_4_water_level_msl": {
+        "level_0": "< +1.00",
+        "level_1": "+1.00 - +1.49",
+        "level_2": "+1.50 - +2.19",
+        "level_3": ">= +2.20"
+      }
+    }
+  },
+  "aep_return_periods": [
+    { "T_years": 2, "aep_pct": 50.0, "label_th": "รอบ 2 ปี (โอกาสเกิด 50%/ปี)" },
+    { "T_years": 5, "aep_pct": 20.0, "label_th": "รอบ 5 ปี (โอกาสเกิด 20%/ปี)" },
+    { "T_years": 10, "aep_pct": 10.0, "label_th": "รอบ 10 ปี (โอกาสเกิด 10%/ปี)" },
+    { "T_years": 25, "aep_pct": 4.0, "label_th": "รอบ 25 ปี (โอกาสเกิด 4%/ปี)" },
+    { "T_years": 50, "aep_pct": 2.0, "label_th": "รอบ 50 ปี (โอกาสเกิด 2%/ปี)" },
+    { "T_years": 100, "aep_pct": 1.0, "label_th": "รอบ 100 ปี (โอกาสเกิด 1%/ปี)" }
+  ],
+  "live_verification_links": [
+    { "id": "bma_dds", "name_th": "สำนักการระบายน้ำ กทม. (DDS)", "url": "https://dds.bangkok.go.th", "purpose_th": "ตรวจระดับน้ำคลอง, ปากคลองตลาด, สถานีสูบน้ำ, และจุดน้ำท่วมถนน กทม." },
+    { "id": "bma_weather", "name_th": "เรดาร์ฝนและพยากรณ์ กทม.", "url": "https://weather.bangkok.go.th", "purpose_th": "ตรวจกลุ่มฝนเรดาร์ กทม. แบบเรียลไทม์" },
+    { "id": "thaiwater", "name_th": "ThaiWater / ศภช.-สสน.", "url": "https://www.thaiwater.net", "purpose_th": "ตรวจฝน 24 ชม. และระดับน้ำแม่น้ำ–คลองลุ่มเจ้าพระยา" },
+    { "id": "tmd", "name_th": "กรมอุตุนิยมวิทยา (TMD)", "url": "https://www.tmd.go.th", "purpose_th": "ประกาศเตือนภัยพายุและฝนตกหนัก" },
+    { "id": "rid_water", "name_th": "กรมชลประทาน (C.29A บางไทร)", "url": "https://water.rid.go.th", "purpose_th": "ติดตามปริมาณน้ำเหนือไหลผ่านสถานี C.29A อ.บางไทร" },
+    { "id": "gistda_flood", "name_th": "GISTDA Flood (แผนที่น้ำท่วมดาวเทียม)", "url": "http://flood.gistda.or.th", "purpose_th": "ตรวจขอบเขตน้ำท่วมจากดาวเทียม Near Real-Time" }
+  ],
+  "gis_operational_layers": [
+    {
+      "layer_id": "ics_command_posts",
+      "label_th": "ศูนย์บัญชาการ กอปภ.กทม. และศูนย์ป้องกันน้ำท่วม",
+      "default_visible": true,
+      "features": [
+        {
+          "id": "cmd_bma_flood_control_dindaeng",
+          "name_th": "ศูนย์ป้องกันน้ำท่วม สำนักการระบายน้ำ กทม. (ดินแดง)",
+          "role": "PRIMARY_FLOOD_CONTROL_CENTER",
+          "lat": 13.7695,
+          "lon": 100.5521,
+          "phone": "02-248-5115",
+          "is_verified_location": true
+        },
+        {
+          "id": "ref_pak_khlong_talat_gauge",
+          "name_th": "จุดเฝ้าระวังระดับน้ำเจ้าพระยา ปากคลองตลาด (เขตพระนคร)",
+          "role": "CHAO_PHRAYA_MONITORING_REF",
+          "lat": 13.7432,
+          "lon": 100.4975,
+          "is_verified_location": true
+        }
+      ]
+    },
+    {
+      "layer_id": "ics_shelter_candidates",
+      "label_th": "ศูนย์พักพิงชั่วคราว 6 กลุ่มเขต กทม. (รอตรวจรับรองหน้างาน)",
+      "default_visible": true,
+      "verification_checklist_5": [
+        "1. อาคารชั้นพักพิงสูงพ้นระดับน้ำท่วมคาดการณ์และไม่ติดแนวจุดฟันหลอ",
+        "2. ถนนเข้า–ออกรองรับรถยกสูง/รถพยาบาล กทม. (1669)",
+        "3. มีระบบน้ำประปา กปน. (1125) / น้ำดื่ม และห้องสุขาเพียงพอ",
+        "4. มีระบบไฟฟ้าปลอดภัย / ไฟสำรอง กฟน. (1130)",
+        "5. แยกโซนกลุ่มเปราะบาง ผู้สูงอายุ ผู้ป่วยติดเตียง พร้อมเจ้าหน้าที่ประจำศูนย์"
+      ],
+      "features": [
+        {
+          "id": "bkk_shelter_east_nongbon_zone",
+          "name_th": "โซนบึงหนองบอน / ศูนย์พักพิงกลุ่มกรุงเทพตะวันออก (รอสำนักงานเขตรับรอง)",
+          "district_group": "กลุ่มกรุงเทพตะวันออก",
+          "lat": 13.693,
+          "lon": 100.6622,
+          "verified_by_bma": false,
+          "requires_field_verification_by_bma": true,
+          "default_capacity_people": null
+        }
+      ]
+    },
+    {
+      "layer_id": "ics_road_crossings",
+      "label_th": "จุดอ่อนน้ำท่วมถนน & โซนเฝ้าระวัง 6 กลุ่มเขต (สถานะเปิด/ปิดจราจร)",
+      "default_visible": true,
+      "allowed_statuses": ["OPEN", "CAUTION_SMALL_CARS", "DETOUR_CLOSED"],
+      "features": [
+        {
+          "id": "bkk_zone_chao_phraya_gap",
+          "name_th": "แนวริมเจ้าพระยา–จุดฟันหลอ–ปากคลองตลาด (กรุงเทพกลาง/ใต้/ธนฯ)",
+          "district_group": "กลุ่มกรุงเทพกลาง / ใต้ / กรุงธนเหนือ–ใต้",
+          "lat": 13.7432,
+          "lon": 100.4975,
+          "road_agency": "สำนักการระบายน้ำ กทม. (02-248-5115) / บก.จร. (1197)",
+          "default_status": "OPEN"
+        },
+        {
+          "id": "bkk_zone_saensaeb_latphrao",
+          "name_th": "แกนคลองแสนแสบ–คลองลาดพร้าว–รัชดาภิเษก–พระราม 9",
+          "district_group": "กลุ่มกรุงเทพกลาง / เหนือ / ตะวันออก",
+          "lat": 13.7695,
+          "lon": 100.5521,
+          "road_agency": "สำนักการระบายน้ำ กทม. / บก.จร. (1197)",
+          "default_status": "OPEN"
+        },
+        {
+          "id": "bkk_zone_east_nongbon",
+          "name_th": "โซนกรุงเทพตะวันออก (มีนบุรี–หนองจอก–ลาดกระบัง–ประเวศ–บึงหนองบอน)",
+          "district_group": "กลุ่มกรุงเทพตะวันออก",
+          "lat": 13.693,
+          "lon": 100.6622,
+          "road_agency": "สำนักงานเขตกลุ่มกรุงเทพตะวันออก / บก.จร. (1197)",
+          "default_status": "OPEN"
+        }
+      ]
+    },
+    {
+      "layer_id": "ics_pump_sandbag_deployments",
+      "label_th": "จุดวางกำลังสูบน้ำ–อุโมงค์ยักษ์–กระสอบทราย 6 กลุ่มเขต (ค่าตั้งต้นปรับได้)",
+      "default_visible": false,
+      "seed_zones": [
+        { "zone_id": "bkk_group_central", "name_th": "กลุ่มกรุงเทพกลาง (9 เขต)", "model_default_pump_cms": 0.0, "is_configurable_placeholder": true },
+        { "zone_id": "bkk_group_north", "name_th": "กลุ่มกรุงเทพเหนือ (7 เขต)", "model_default_pump_cms": 0.0, "is_configurable_placeholder": true },
+        { "zone_id": "bkk_group_east", "name_th": "กลุ่มกรุงเทพตะวันออก (9 เขต)", "model_default_pump_cms": 0.0, "is_configurable_placeholder": true },
+        { "zone_id": "bkk_group_south", "name_th": "กลุ่มกรุงเทพใต้ (10 เขต)", "model_default_pump_cms": 0.0, "is_configurable_placeholder": true },
+        { "zone_id": "bkk_group_thon_north", "name_th": "กลุ่มกรุงธนเหนือ (8 เขต)", "model_default_pump_cms": 0.0, "is_configurable_placeholder": true },
+        { "zone_id": "bkk_group_thon_south", "name_th": "กลุ่มกรุงธนใต้ (7 เขต)", "model_default_pump_cms": 0.0, "is_configurable_placeholder": true }
+      ]
+    }
+  ],
+  "report_templates": {
+    "sitrep_template_th": "รายงานสถานการณ์อุทกภัย (SitRep) — กอปภ.กทม. / ศูนย์ป้องกันน้ำท่วม สำนักการระบายน้ำ กทม.\nวัน/เวลา: {{timestamp}}\nระดับบัญชาการเหตุการณ์: {{ics_level_label}} ({{ddpm_statutory_level}})\nสัญญาณหลักที่ยกระดับ (Worst-Signal): {{primary_trigger_reason}}\n1) ฝน กทม.: {{rain_1h_mm}} มม./ชม. ({{rain_24h_mm}} มม./24 ชม.) | น้ำเหนือ C.29A & เจ้าพระยา: {{chao_phraya_status_label}} | ระดับน้ำอ้างอิง: {{flood_msl}} ม.รทก.\n2) คลอง/อุโมงค์ระบายน้ำที่มีภาระเกินเกณฑ์ (L_R >= 1.0): {{overflow_canals_summary}}\n3) สถานะจุดอ่อนถนนและจราจร (บก.จร. 1197): {{road_statuses_summary}}\n4) ทรัพยากรสูบน้ำและศูนย์พักพิง 6 กลุ่มเขต: {{resources_and_shelters_summary}}\n5) ข้อเสนอ/การประสานงานสนับสนุน: {{support_request}}\nผู้รายงาน: กอปภ.กทม. / ศูนย์ป้องกันน้ำท่วม (โทร. 02-248-5115, สายด่วน 1555)",
+    "cbs_request_template_th": "แบบคำขอส่งข้อความแจ้งเตือนภัยฉุกเฉิน Cell Broadcast Service (CBS)\nถึง: กรมป้องกันและบรรเทาสาธารณภัย (1784) / กอปภ.กทม.\nพื้นที่เป้าหมาย: กรุงเทพมหานคร — กลุ่มเขต/เขต {{target_bkk_districts}}\nระดับความรุนแรง: {{ics_level_label}} | สาเหตุ: {{primary_trigger_reason}}\nร่างข้อความแจ้งเตือนประชาชน (TH-ALERT): \"[กทม.] เตือนภัยน้ำท่วมระดับวิกฤต พื้นที่ {{target_bkk_districts_short}} โปรดยกของขึ้นที่สูง ระวังไฟดูด (MEA 1130) หลีกเลี่ยงเส้นทาง {{closed_roads_short}} ติดตามจุดพักพิงและแจ้งเหตุโทร 1555 หรือ 199\"\nผู้รับรองคำขอ: ผู้อำนวยการกรุงเทพมหานคร / กอปภ.กทม.",
+    "citizen_announcement_template_th": "ประกาศแจ้งเตือนน้ำท่วม — กรุงเทพมหานคร (สายด่วน 1555 | ศูนย์ป้องกันน้ำท่วม 02-248-5115)\nเวลา: {{timestamp}} | สถานะ: {{ics_level_label}}\nขอให้ประชาชนใน {{affected_groups_th}} เตรียมความพร้อม:\n- เส้นทางควรหลีกเลี่ยง/จุดอ่อนน้ำท่วม (เช็กจราจร 1197): {{road_statuses_summary}}\n- ศูนย์พักพิงที่เปิดรับรองแล้ว: {{verified_shelters_or_notice}}\n- แจ้งน้ำท่วม 1555 / @traffyfondue | กู้ภัย สปภ. 199 | เจ็บป่วย 1669 | ไฟฟ้า MEA 1130 | ประปา MWA 1125"
+  },
+  "citizen_view_spec": {
+    "district_groups": [
+      {
+        "id": "bkk_group_central",
+        "name_th": "กลุ่มกรุงเทพกลาง (9 เขต)",
+        "districts": ["พระนคร", "ดุสิต", "ป้อมปราบศัตรูพ่าย", "สัมพันธวงศ์", "พญาไท", "ราชเทวี", "ดินแดง", "ห้วยขวาง", "วังทองหลาง"],
+        "key_water_focus": "แนวเจ้าพระยา/จุดฟันหลอ, คลองสามเสน, อุโมงค์มักกะสัน, รัชดาภิเษก–พระราม 9"
+      },
+      {
+        "id": "bkk_group_north",
+        "name_th": "กลุ่มกรุงเทพเหนือ (7 เขต)",
+        "districts": ["บางเขน", "จตุจักร", "บางซื่อ", "ลาดพร้าว", "หลักสี่", "ดอนเมือง", "สายไหม"],
+        "key_water_focus": "คลองเปรมประชากร, คลองบางซื่อ, คลองลาดพร้าว, ถ.แจ้งวัฒนะ, ถ.พหลโยธิน"
+      },
+      {
+        "id": "bkk_group_east",
+        "name_th": "กลุ่มกรุงเทพตะวันออก (9 เขต)",
+        "districts": ["หนองจอก", "บางกะปิ", "มีนบุรี", "ลาดกระบัง", "บึงกุ่ม", "ประเวศ", "คันนายาว", "สะพานสูง", "คลองสามวา"],
+        "key_water_focus": "คลองแสนแสบ, คลองประเวศบุรีรมย์, บึงหนองบอน, พื้นที่รับน้ำฝั่งตะวันออก"
+      },
+      {
+        "id": "bkk_group_south",
+        "name_th": "กลุ่มกรุงเทพใต้ (10 เขต)",
+        "districts": ["ปทุมวัน", "บางรัก", "พระโขนง", "ยานนาวา", "สาทร", "บางคอแหลม", "คลองเตย", "สวนหลวง", "วัฒนา", "บางนา"],
+        "key_water_focus": "แนวเจ้าพระยาตอนล่าง/บางคอแหลม, คลองพระโขนง, อุโมงค์พระราม 9 และบึงหนองบอน"
+      },
+      {
+        "id": "bkk_group_thon_north",
+        "name_th": "กลุ่มกรุงธนเหนือ (8 เขต)",
+        "districts": ["ธนบุรี", "คลองสาน", "บางกอกใหญ่", "บางกอกน้อย", "ตลิ่งชัน", "บางพลัด", "จอมทอง", "ทวีวัฒนา"],
+        "key_water_focus": "คลองบางกอกน้อย, คลองมหาสวัสดิ์, คลองทวีวัฒนา, ชุมชนนอกคันฯ ฝั่งธนฯ"
+      },
+      {
+        "id": "bkk_group_thon_south",
+        "name_th": "กลุ่มกรุงธนใต้ (7 เขต)",
+        "districts": ["ภาษีเจริญ", "หนองแขม", "บางขุนเทียน", "บางแค", "บางบอน", "ราษฎร์บูรณะ", "ทุ่งครุ"],
+        "key_water_focus": "คลองภาษีเจริญ, ถ.เพชรเกษม, ถ.บางขุนเทียนชายทะเล, ราษฎร์บูรณะริมเจ้าพระยา"
+      }
+    ],
+    "emergency_quick_dials": [
+      { "label_th": "สายด่วน กทม.", "tel": "1555", "display": "1555" },
+      { "label_th": "ศูนย์ป้องกันน้ำท่วม กทม.", "tel": "022485115", "display": "02-248-5115" },
+      { "label_th": "สปภ. กู้ภัย กทม.", "tel": "199", "display": "199" },
+      { "label_th": "กู้ชีพฉุกเฉิน", "tel": "1669", "display": "1669" },
+      { "label_th": "สายด่วนจราจร บก.จร.", "tel": "1197", "display": "1197" },
+      { "label_th": "การไฟฟ้านครหลวง (MEA)", "tel": "1130", "display": "1130" },
+      { "label_th": "การประปานครหลวง (MWA)", "tel": "1125", "display": "1125" }
+    ],
+    "unverified_shelter_fallback_message_th": "อยู่ระหว่างรอ กอปภ.กทม. และสำนักงานเขตตรวจรับรองและประกาศเปิดศูนย์พักพิงชั่วคราวอย่างเป็นทางการ — กรุณาติดต่อสายด่วน กทม. 1555 หรือ 199 เพื่อตรวจสอบศูนย์ใกล้บ้านและรถรับส่งประชาชน"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "_meta": {
+    "phase": "Bangkok (BMA) ICS Baseline — 50 Districts / 6 District Groups",
+    "status": "VERIFIED_CONTACTS_WITH_CONFIGURABLE_DEMO_RESOURCES",
+    "source": "01_flood_ics_playbook_bkk.md & 02_incident_action_matrix.json",
+    "legal_and_agency_sources": [
+      { "label": "พ.ร.บ. ป้องกันและบรรเทาสาธารณภัย พ.ศ. 2550 (กอปภ.กทม.)", "url": "https://www.bangkok.go.th" },
+      { "label": "สำนักการระบายน้ำ กทม. (ศูนย์ป้องกันน้ำท่วม 02-248-5115)", "url": "https://dds.bangkok.go.th" },
+      { "label": "พยากรณ์และเรดาร์ฝน กทม.", "url": "https://weather.bangkok.go.th" },
+      { "label": "สำนักป้องกันและบรรเทาสาธารณภัย กทม. (199)", "url": "https://www.bangkokfire199.com/home/" },
+      { "label": "ปภ. (1784 / CBS), บก.จร. (1197), MEA (1130), MWA (1125), สพฉ. (1669)", "url": "https://www.disaster.go.th" }
+    ]
+  },
+  "ews_guidance": {
+    "normal": {
+      "title": "สถานการณ์ปกติ (ฝน กทม. <30 มม./ชม. | C.29A <1,800 m³/s | ปากคลองตลาด <+1.70 ม.รทก.)",
+      "summary": "เน้นการบำรุงรักษาระบบระบายน้ำ 50 เขต ล้างท่อ–ขุดลอกคลอง ตรวจแนวคันกั้นน้ำ ~80 กม. และทดสอบเครื่องสูบน้ำ–อุโมงค์ระบายน้ำ",
+      "source": "สำนักการระบายน้ำ กทม. (dds.bangkok.go.th) & พ.ร.บ. ปภ. 2550"
+    },
+    "level1": {
+      "title": "ระดับ 1: เฝ้าระวัง (ฝน 30–59.9 มม./ชม. หรือ C.29A 1,800–2,499 m³/s / ปากคลองตลาด +1.70–1.99 ม.รทก.)",
+      "summary": "ลดระดับน้ำในคลอง–แก้มลิงล่วงหน้า ส่งหน่วย BEST 50 เขตประจำจุดอ่อนถนน ตรวจแนวกระสอบทรายจุดฟันหลอ และติดตามเรดาร์ กทม.",
+      "source": "ศูนย์ป้องกันน้ำท่วม กทม. (02-248-5115), weather.bangkok.go.th"
+    },
+    "level2": {
+      "title": "ระดับ 2: แจ้งเตือน / ปฏิบัติการเต็มรูป (ฝน >=60 มม./ชม. หรือ C.29A >=2,500 m³/s / ปากคลองตลาด >=+2.00 ม.รทก.)",
+      "summary": "เปิด กอปภ.กทม. เต็มรูปแบบ เดินอุโมงค์ระบายน้ำหลักและสถานีสูบน้ำเต็มพิกัด เตือนชุมชนนอกคันฯ ยกของขึ้นที่สูง จัดรถรับส่งประชาชนร่วม บก.จร. (1197)",
+      "source": "กอปภ.กทม. (1555), สำนักการระบายน้ำ กทม., กรมชลประทาน (rid.go.th)"
+    },
+    "level3": {
+      "title": "ระดับ 3: วิกฤต / อพยพ (ฝน >=100 มม./ชม. หรือ C.29A >=3,000–3,500 m³/s / ปากคลองตลาด >=+2.50 ม.รทก.)",
+      "summary": "ผู้ว่าฯ กทม. สั่งอพยพจุดวิกฤตสู่ศูนย์พักพิงที่ตรวจรับรองแล้วใน 6 กลุ่มเขต ประสาน ปภ. (1784) ส่ง CBS, MEA (1130) ตัดไฟจุดท่วมสูง, และ สปภ. (199)/1669",
+      "source": "พ.ร.บ. ปภ. 2550, กอปภ.กทม., ปภ. CBS (1784), MEA (1130)"
+    }
+  },
+  "phases": [
+    {
+      "id": "pre_flood",
+      "title": "ระยะที่ 1: ก่อนเกิดสาธารณภัย (Mitigation & Preparedness — กทม. 50 เขต)",
+      "source": "พ.ร.บ. ปภ. 2550, สำนักการระบายน้ำ กทม. (dds.bangkok.go.th)",
+      "active_on_ews": ["normal", "level1"],
+      "official_tasks": [
+        { "id": "bkk_pre_off_1", "text": "ขุดลอกคลองสายหลัก (แสนแสบ, ลาดพร้าว, เปรมประชากร, บางซื่อ, ทวีวัฒนา, ภาษีเจริญ) และล้างท่อระบายน้ำ 50 เขตก่อนฤดูฝน", "priority": "high" },
+        { "id": "bkk_pre_off_2", "text": "ตรวจสอบแนวคันกั้นน้ำเจ้าพระยา ~80 กม. (+2.80–3.50 ม.รทก.) และจัดเรียงกระสอบทรายปิดจุดฟันหลออย่างมั่นคง", "priority": "high" },
+        { "id": "bkk_pre_off_3", "text": "ทดสอบเดินระบบอุโมงค์ระบายน้ำยักษ์ (มักกะสัน 45, พระราม 9 60, บางซื่อ 45–60, บึงหนองบอน 60, เปรมประชากร 30 m³/s) และสถานีสูบน้ำหลัก", "priority": "medium" },
+        { "id": "bkk_pre_off_4", "text": "ตรวจสอบความพร้อมศูนย์พักพิงชั่วคราวใน 6 กลุ่มเขต (ติดสถานะรอตรวจรับรองหน้างาน) และทะเบียนกลุ่มเปราะบางชุมชนนอกคันฯ", "priority": "medium" }
+      ],
+      "citizen_tasks": [
+        { "id": "bkk_pre_cit_1", "text": "ไม่ทิ้งขยะหรือไขมันลงท่อระบายน้ำและคูคลอง; หากพบท่อตันหรือน้ำขังแจ้งสายด่วน กทม. 1555 หรือ Traffy Fondue (@traffyfondue)", "priority": "high" },
+        { "id": "bkk_pre_cit_2", "text": "เตรียมถุงยังชีพ ยาประจำตัว ไฟฉาย และบันทึกเบอร์สำคัญ: กทม. 1555, น้ำท่วม 02-248-5115, สปภ. 199, MEA 1130, จราจร 1197, กู้ชีพ 1669", "priority": "medium" }
+      ]
+    },
+    {
+      "id": "during_flood",
+      "title": "ระยะที่ 2: ระหว่างเกิดสาธารณภัย (EWS & Response — กอปภ.กทม.)",
+      "source": "ศูนย์ป้องกันน้ำท่วม กทม. (02-248-5115), สปภ. (199), บก.จร. (1197), ปภ. (1784)",
+      "active_on_ews": ["level2", "level3"],
+      "official_tasks": [
+        { "id": "bkk_dur_off_1", "text": "เปิด กอปภ.กทม. (ผู้ว่าฯ กทม. เป็น ผอ.กทม.) ติดตามฝน >60–100 มม./ชม., น้ำเหนือ C.29A บางไทร และระดับน้ำปากคลองตลาดตลอด 24 ชม.", "priority": "high" },
+        { "id": "bkk_dur_off_2", "text": "เดินเครื่องอุโมงค์ระบายน้ำและสถานีสูบน้ำเต็มพิกัด, เสริมแนวกระสอบทราย–สูบน้ำซึมจุดฟันหลอ และส่งหน่วย BEST เร่งระบายจุดอ่อนถนน 50 เขต", "priority": "high" },
+        { "id": "bkk_dur_off_3", "text": "จัดรถยกสูงเทศกิจ–เรือ สปภ. (199) ช่วยอพยพชุมชนนอกคันฯ และกลุ่มเปราะบาง, ประสาน บก.จร. (1197) เบี่ยงจราจร, MEA (1130) ตัดไฟ, ปภ. (1784) ส่ง CBS", "priority": "high" }
+      ],
+      "citizen_tasks": [
+        { "id": "bkk_dur_cit_1", "text": "ติดตามเรดาร์ฝน กทม. (weather.bangkok.go.th), สายด่วน 1555 / 1197 และข้อความ Cell Broadcast (TH-ALERT) ก่อนเดินทาง", "priority": "high" },
+        { "id": "bkk_dur_cit_2", "text": "ยกทรัพย์สินขึ้นที่สูง ตัดคัตเอาต์ไฟชั้นล่างหากน้ำเข้าบ้าน และหลีกเลี่ยงเส้นทางน้ำท่วม >30 ซม. รวมถึงจุดเสี่ยงไฟดูดริมเสาไฟ", "priority": "high" }
+      ]
+    },
+    {
+      "id": "post_flood",
+      "title": "ระยะที่ 3: หลังเกิดสาธารณภัย (Relief & Build Back Better)",
+      "source": "แผน ปภ.แห่งชาติ 2564–2570 & ระเบียบ กทม./กระทรวงการคลัง",
+      "active_on_ews": ["normal", "level1", "level2", "level3"],
+      "official_tasks": [
+        { "id": "bkk_post_off_1", "text": "สำรวจความเสียหายใน 50 สำนักงานเขตเพื่อรับรองผู้ประสบภัยและจ่ายเงินช่วยเหลือตามระเบียบ กทม./กระทรวงการคลัง พ.ศ. 2568", "priority": "medium" },
+        { "id": "bkk_post_off_2", "text": "เก็บข้อมูลความลึก–ระยะเวลาน้ำขัง–รอยคราบน้ำ (High Water Marks) และถอดบทเรียน AAR เพื่อปรับปรุงจุดอ่อนและสอบเทียบแบบจำลอง GIS กทม.", "priority": "high" }
+      ],
+      "citizen_tasks": [
+        { "id": "bkk_post_cit_1", "text": "ตรวจสภาพระบบไฟฟ้าก่อนสับสวิตช์ใช้งาน ถ่ายภาพความเสียหายยื่นคำร้องที่สำนักงานเขต และแจ้งจุดขยะตกค้าง/ท่อตันผ่าน Traffy Fondue", "priority": "medium" }
+      ]
+    }
+  ],
+  "configurable_demo_resources": {
+    "is_configurable_placeholder": true,
+    "notice_th": "รายการทรัพยากรระดับ 6 กลุ่มเขตด้านล่างเป็นค่าตั้งต้นแบบ Demo (0 / ปรับแก้ได้) สำหรับให้เจ้าหน้าที่ กทม. กรอกยอดจริงจากศูนย์ป้องกันน้ำท่วม/50 เขต ห้ามนำไปอ้างอิงเป็นยอดครุภัณฑ์จริงของ กทม.",
+    "zones": [
+      { "zone_id": "bkk_group_central", "name_th": "กลุ่มกรุงเทพกลาง (9 เขต)", "pumps_count_demo": 0, "total_pump_cms_demo": 0.0, "sandbags_stock_demo": 0, "boats_count_demo": 0, "trucks_count_demo": 0 },
+      { "zone_id": "bkk_group_north", "name_th": "กลุ่มกรุงเทพเหนือ (7 เขต)", "pumps_count_demo": 0, "total_pump_cms_demo": 0.0, "sandbags_stock_demo": 0, "boats_count_demo": 0, "trucks_count_demo": 0 },
+      { "zone_id": "bkk_group_east", "name_th": "กลุ่มกรุงเทพตะวันออก (9 เขต)", "pumps_count_demo": 0, "total_pump_cms_demo": 0.0, "sandbags_stock_demo": 0, "boats_count_demo": 0, "trucks_count_demo": 0 },
+      { "zone_id": "bkk_group_south", "name_th": "กลุ่มกรุงเทพใต้ (10 เขต)", "pumps_count_demo": 0, "total_pump_cms_demo": 0.0, "sandbags_stock_demo": 0, "boats_count_demo": 0, "trucks_count_demo": 0 },
+      { "zone_id": "bkk_group_thon_north", "name_th": "กลุ่มกรุงธนเหนือ (8 เขต)", "pumps_count_demo": 0, "total_pump_cms_demo": 0.0, "sandbags_stock_demo": 0, "boats_count_demo": 0, "trucks_count_demo": 0 },
+      { "zone_id": "bkk_group_thon_south", "name_th": "กลุ่มกรุงธนใต้ (7 เขต)", "pumps_count_demo": 0, "total_pump_cms_demo": 0.0, "sandbags_stock_demo": 0, "boats_count_demo": 0, "trucks_count_demo": 0 }
+    ]
+  },
+  "interagency_hotlines": [
+    { "agency_th": "สายด่วนกรุงเทพมหานคร (แจ้งเหตุ 50 เขต / Traffy Fondue)", "phone": "1555", "fax": null, "url": "https://www.bangkok.go.th" },
+    { "agency_th": "ศูนย์ป้องกันน้ำท่วม สำนักการระบายน้ำ กทม. (24 ชม.)", "phone": "02-248-5115", "fax": null, "url": "https://dds.bangkok.go.th" },
+    { "agency_th": "สำนักป้องกันและบรรเทาสาธารณภัย กทม. (สปภ. / วิทยุพระราม)", "phone": "199 / 02-354-6858 / 02-354-6842", "fax": null, "url": "https://www.bangkokfire199.com/home/" },
+    { "agency_th": "กรมป้องกันและบรรเทาสาธารณภัย (ปภ.) / CBS", "phone": "1784", "fax": null, "url": "https://www.disaster.go.th" },
+    { "agency_th": "กองบังคับการตำรวจจราจร (บก.จร.)", "phone": "1197", "fax": null, "url": null },
+    { "agency_th": "ศูนย์เอราวัณ กทม. / สพฉ. กู้ชีพฉุกเฉิน", "phone": "1669", "fax": null, "url": null },
+    { "agency_th": "การไฟฟ้านครหลวง (MEA)", "phone": "1130", "fax": null, "url": "https://www.mea.or.th" },
+    { "agency_th": "การประปานครหลวง (MWA)", "phone": "1125", "fax": null, "url": "https://www.mwa.co.th" },
+    { "agency_th": "กรมชลประทาน (ติดตาม C.29A บางไทร และปริมณฑล)", "phone": "1460", "fax": null, "url": "https://water.rid.go.th" }
+  ]
+}

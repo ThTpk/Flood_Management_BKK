@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>พื้นที่น้ำท่วมตามระดับน้ำทะเล (ม.รทก. / m MSL) — กรุงเทพมหานคร (50 เขต / 6 กลุ่มเขต)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261207bkk1" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>ประเมินพื้นที่น้ำท่วมตามระดับน้ำทะเลปานกลาง (ม.รทก. / m MSL) — กรุงเทพมหานคร</h1>
+      <div class="subtitle">50 เขต / 6 กลุ่มเขต (1,566.58 ตร.กม.) | Copernicus DEM GLO-90 &amp; พิกัดอ้างอิงจริง 17 จุด กทม. | เทียบคันกั้นน้ำเจ้าพระยา +2.80–3.50 ม.รทก.</div>
+    </div>
+    <div class="topbar-right">
+      <div id="msl-risk-badge" class="overall-badge" style="background:#0369a1;">+1.5 ม.รทก.</div>
+    </div>
+  </header>
+
+  <nav class="page-nav" aria-label="เมนูหลัก 6 หน้า">
+    <a class="page-nav-link" href="./index.html">1. ภาพรวมพื้นที่ &amp; ICS</a>
+    <a class="page-nav-link" href="./rain-flood.html">2. น้ำท่วมจากฝน 12 ชม. (ทีละ 15 นาที)</a>
+    <a class="page-nav-link active" href="./msl-flood.html">3. น้ำท่วมตามระดับน้ำทะเล (ม.รทก.)</a>
+    <a class="page-nav-link" href="./theory.html">4. ทฤษฎี &amp; สมการคำนวณ</a>
+    <a class="page-nav-link" href="./references.html">5. เอกสารอ้างอิง &amp; งานวิจัย</a>
+    <a class="page-nav-link" href="./flood-response.html">6. ข้อมูลรับมือน้ำท่วม</a>
+  </nav>
+
+  <details id="data-status-banner" class="status-banner">
+    <summary><strong>ความโปร่งใส &amp; ข้อจำกัด Bathtub Flood Surface (กรุงเทพมหานคร):</strong> Copernicus DEM GLO-90 + แนวเขต 50 เขต DOPA 10 <span class="badge-verified">DEM จริง m MSL</span></summary>
+    <div class="status-banner-body">
+      <strong>หมายเหตุสำคัญ (Bathtub vs คันกั้นน้ำเจ้าพระยา):</strong> แบบจำลองระดับ ม.รทก. เปรียบเทียบระดับน้ำอ้างอิงกับระดับพื้นดิน DEM โดยตรง (0.00–6.00 ม.รทก.) เหมาะสำหรับประเมินชุมชนนอกคันกั้นน้ำ 16 แห่ง และสมมติฐานหากแนวคันกั้นน้ำไม่ทำงาน — ในสถานการณ์จริง กทม. มีแนวพนังกั้นน้ำริมเจ้าพระยา +2.80 ถึง +3.50 ม.รทก. ป้องกันเมืองชั้นใน และน้ำท่วมซอยจากฝนเฉพาะจุดจำลองได้ที่หน้า <a href="./rain-flood.html">2. น้ำท่วมจากฝน 12 ชม.</a>
+    </div>
+  </details>
+
+  <main class="msl-page-wrap">
+    <section class="panel" aria-label="ตัวปรับระดับน้ำ ม.รทก.">
+      <div class="msl-control-bar" style="margin-bottom:0;">
+        <div class="msl-slider-row">
+          <label for="input-flood-msl">ประเมินระดับน้ำท่วมจากระดับน้ำทะเลปานกลาง: <strong id="val-flood-msl" style="color:#1d4ed8;">+1.5 ม.รทก. (m MSL)</strong></label>
+          <input id="input-flood-msl" type="range" min="0" max="6" step="0.1" value="1.5" />
+        </div>
+        <div class="preset-row" style="margin:6px 0 0;">
+          <button class="preset-btn" data-msl-preset="0.8" type="button">+0.8 ม. (ระดับปกติ/คลองชั้นใน)</button>
+          <button class="preset-btn active-preset" data-msl-preset="1.5" type="button">+1.5 ม. (เฝ้าระวัง / ลุ่มต่ำ กทม.)</button>
+          <button class="preset-btn" data-msl-preset="2.3" type="button">+2.3 ม. (น้ำหนุนสูง ปากคลองตลาด / นอกคันฯ)</button>
+          <button class="preset-btn" data-msl-preset="3.0" type="button">+3.0 ม. (ระดับคันกั้นน้ำหลักบางช่วง)</button>
+          <button class="preset-btn" data-msl-preset="3.5" type="button">+3.5 ม. (เทียบสันพนังเจ้าพระยาชั้นใน)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="msl-page-grid" aria-label="แผนที่และผลสรุประดับน้ำ ม.รทก.">
+      <article class="panel split-map-card">
+        <div class="split-map-header">
+          <div>
+            <h2>แผนที่พื้นที่ต่ำกว่าระดับน้ำ ม.รทก. กรุงเทพมหานคร 50 เขต (<code>L.imageOverlay</code> + Shoreline)</h2>
+            <div class="citation-line">อ้างอิงแนวเขต DOPA 50 เขต (1,566.58 ตร.กม.), ลำน้ำ OSM 454 features, ความสูง Copernicus DEM GLO-90</div>
+          </div>
+          <div class="map-actions">
+            <select id="input-basemap" title="เลือกแผนที่ฐาน">
+              <option value="osm" selected>แผนที่ถนน (OSM)</option>
+              <option value="satellite">ดาวเทียม (Esri)</option>
+              <option value="topo">ภูมิประเทศ (OpenTopo)</option>
+            </select>
+            <button id="btn-map-reset" class="preset-btn" type="button">รีเซ็ตมุมมอง</button>
+          </div>
+        </div>
+        <div id="msl-flood-stats-bar" class="split-stats-bar">กำลังคำนวณพื้นที่ต่ำกว่าระดับ ม.รทก....</div>
+        <div id="map-msl-flood" class="dedicated-map-canvas"></div>
+        <div class="split-map-legend">
+          <span><i class="dot" style="background:#0284c7"></i>พื้นที่ต่ำกว่าระดับน้ำ ม.รทก. + เส้นขอบน้ำ (Shoreline)</span>
+          <span><i class="dot" style="background:#16a34a"></i>จุดอ้างอิงพ้นน้ำ</span>
+          <span><i class="dot" style="background:#dc2626"></i>จุดอ้างอิงต่ำกว่าระดับน้ำ</span>
+        </div>
+      </article>
+
+      <aside class="panel panel-side" style="max-height:none;" aria-label="ตารางเทียบความสูงจุดสำคัญและสรุปพื้นที่">
+        <h2>สรุปพื้นที่ตามระดับน้ำ &amp; 17 จุดอ้างอิง กทม.</h2>
+        <div id="msl-assessment-panel"></div>
+        <div class="gov-section gov-warning" style="margin-top:10px;">
+          <h3>ข้อจำกัด Bathtub &amp; ระดับอ้างอิง ร.ส.ท. / ม.รทก.</h3>
+          <ul class="gov-list" style="margin:4px 0 0;padding-left:18px;font-size:0.75rem;">
+            <li>Copernicus DEM GLO-90 (~90 ม.) เป็น DSM ซึ่งอาจอ่านระดับหลังคา/อาคารสูงกว่าพื้นผิวจราจรจริงในเมืองชั้นใน</li>
+            <li>หากอ่านค่าระดับน้ำ กทม. ในหน่วย ร.ส.ท. ต้องแปลงเทียบ ม.รทก. ประมาณการด้วยสูตร <code>ม.รทก. ≈ ร.ส.ท. − 1.84 ม.</code> (ดูตัวแปลงที่หน้า 6)</li>
+            <li>คันกั้นน้ำริมเจ้าพระยายาว 80 กม. ระดับ +2.80 ถึง +3.50 ม.รทก. ช่วยป้องกันเมืองชั้นใน ยกเว้น 16 ชุมชนนอกคันกั้นน้ำและแนวฟันหลอ</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script type="module" src="./js/mslFloodApp.js?v=20261207bkk1"></script>
+</body>
+</html>

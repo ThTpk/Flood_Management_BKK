@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบ GIS และแบบจำลองน้ำท่วม กรุงเทพมหานคร (50 เขต / 6 กลุ่มเขต) — ภาพรวมพื้นที่ &amp; ICS</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261207bkk1" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>ระบบ GIS วิเคราะห์จุดเสี่ยงน้ำท่วมและคาดการณ์การไหลของน้ำ — กรุงเทพมหานคร (50 เขต / 6 กลุ่มเขต)</h1>
+      <div class="subtitle">ศูนย์ป้องกันน้ำท่วม สำนักการระบายน้ำ กทม. (02-248-5115 / สายด่วน 1555) | รหัส DOPA 10 (1,568.737 ตร.กม.) | ประชากร 5,422,568 คน</div>
+    </div>
+    <div class="topbar-right">
+      <div class="role-switcher" role="group" aria-label="สลับบทบาทผู้ใช้งาน">
+        <button class="role-btn active" data-role="official" type="button">เจ้าหน้าที่ กทม.</button>
+        <button class="role-btn" data-role="citizen" type="button">ประชาชน</button>
+      </div>
+      <div id="overall-risk-badge" class="overall-badge" style="background:#64748b;">กำลังประเมิน...</div>
+    </div>
+  </header>
+
+  <nav class="page-nav" aria-label="เมนูหลัก 6 หน้า">
+    <a class="page-nav-link active" href="./index.html">1. ภาพรวมพื้นที่ &amp; ICS</a>
+    <a class="page-nav-link" href="./rain-flood.html">2. น้ำท่วมจากฝน 12 ชม. (ทีละ 15 นาที)</a>
+    <a class="page-nav-link" href="./msl-flood.html">3. น้ำท่วมตามระดับน้ำทะเล (ม.รทก.)</a>
+    <a class="page-nav-link" href="./theory.html">4. ทฤษฎี &amp; สมการคำนวณ</a>
+    <a class="page-nav-link" href="./references.html">5. เอกสารอ้างอิง &amp; งานวิจัย</a>
+    <a class="page-nav-link" href="./flood-response.html">6. ข้อมูลรับมือน้ำท่วม</a>
+  </nav>
+
+  <details id="data-status-banner" class="status-banner">
+    <summary><strong>ความโปร่งใสของข้อมูล:</strong> กรุงเทพมหานคร 50 เขต / 6 กลุ่มเขต | แนวเขต DOPA 10 (1,566.58 ตร.กม.) + คลองจริง OSM 454 features + อุโมงค์ยักษ์ 6 แห่ง + สถานีพระโขนง 173 cms + Lowland DEM <span class="badge-demo">คลิกดูรายละเอียดข้อจำกัดสาธิต</span></summary>
+    <div class="status-banner-body">
+      ข้อมูลอ้างอิงจริง: แผนที่ฐานพื้นที่กรุงเทพมหานคร 50 เขต (OSM / Esri / OpenTopoMap), แนวเขต DOPA 10 (1,566.58 ตร.กม. จากรูปทรงเรขาคณิต / 1,568.737 ตร.กม. ทางการ), ลำน้ำ/แม่น้ำ/คลองจริง 454 features (OpenStreetMap Overpass API), ความยาว (L) และความลาดชัน (S) แม่น้ำเจ้าพระยา + 13 คลองหลัก (คลองแสนแสบ, คลองลาดพร้าว, คลองเปรมประชากร, คลองบางซื่อ, คลองประเวศบุรีรมย์, คลองพระโขนง, คลองสามเสน, คลองผดุงกรุงเกษม, คลองบางกอกใหญ่, คลองภาษีเจริญ, คลองมหาสวัสดิ์, คลองทวีวัฒนา, คลองสนามชัย), กำลังสูบสถานีพระโขนง 173 cms, อุโมงค์พระราม 9 (60 cms), บางซื่อ (60 cms), หนองบอน (60 cms), มักกะสัน (45 cms), และระดับน้ำเจ้าพระยา C.29A/ปากคลองตลาด | ส่วนหน้าตัดคลองสี่เหลี่ยมคางหมู (<strong>Demo Cross-Section</strong>) และค่าพารามิเตอร์แบบจำลอง ใช้เพื่อการวางแผน <strong>Wait Calibration</strong> กับสถานีโทรมาตร สนน.กทม.
+    </div>
+  </details>
+
+  <section id="ics-escalation-strip" class="ics-strip" aria-label="สถานะระดับเหตุการณ์ ICS กรุงเทพมหานคร"></section>
+
+  <main id="workspace-main" class="overview-workspace">
+    <section class="panel panel-map" aria-label="แผนที่ภูมิประเทศและลำน้ำ กรุงเทพมหานคร">
+      <h2>แผนที่ภูมิประเทศ &amp; ลำน้ำ กรุงเทพมหานคร 50 เขต (เปิดเริ่มต้น 3 ชั้นข้อมูล)</h2>
+      <div class="citation-line" style="margin-bottom:6px;">แผนที่ฐาน: OSM / Esri / OpenTopoMap | แนวเขตจริง: DOPA 50 เขต (1,566.58 ตร.กม.) | ความสูง: Copernicus DEM GLO-90 (-1.0 ถึง +15.0 ม.รทก.)</div>
+
+      <div class="map-toolbar">
+        <details class="layer-drawer">
+          <summary>ปรับชั้นข้อมูลบนแผนที่ (เปิดเริ่มต้น 3 / 16 ชั้น)</summary>
+          <div class="layer-toggles">
+            <label><input type="checkbox" data-layer="boundary_bkk" checked /> แนวเขต กทม. 50 เขต / 6 กลุ่มเขต</label>
+            <label><input type="checkbox" data-layer="osm_waterways" checked /> แม่น้ำและคลองจริง (OSM 454)</label>
+            <label><input type="checkbox" data-layer="dem_elevation_msl" checked /> ความสูง Lowland + Contour (ม.รทก.)</label>
+            <label><input type="checkbox" data-layer="canal_overflow_zones" /> จุดเสี่ยงลำน้ำล้นตลิ่ง 14 สาย</label>
+            <label><input type="checkbox" data-layer="dynamic_rain_flood" /> พื้นที่น้ำท่วมจากแบบจำลอง (ฝน × เวลา)</label>
+            <label><input type="checkbox" data-layer="inundation_msl" /> พื้นที่น้ำท่วมตามระดับ ม.รทก.</label>
+            <label><input type="checkbox" data-layer="verified_points" /> จุดอ้างอิงจริง 17 จุด กทม.</label>
+            <label><input type="checkbox" data-layer="pumping_stations_ref" /> สถานีสูบน้ำและอุโมงค์ระบายน้ำหลัก</label>
+            <label><input type="checkbox" data-layer="canal_flow" /> ทิศทางไหล D8 ผิวดิน</label>
+            <label><input type="checkbox" data-layer="flood_risk_heatmap" /> แผนที่ FSI (AHP 5 ระดับ)</label>
+            <label><input type="checkbox" data-layer="land_use" /> LULC (สาธิต)</label>
+            <label><input type="checkbox" data-layer="twi_layer" /> ดัชนี TWI</label>
+            <label><input type="checkbox" data-layer="ics_command_posts" /> ศูนย์ป้องกันน้ำท่วม ดินแดง &amp; ปากคลองตลาด</label>
+            <label><input type="checkbox" data-layer="ics_shelter_candidates" /> จุดรอรับรองศูนย์พักพิง</label>
+            <label><input type="checkbox" data-layer="ics_road_crossings" /> แนวเฝ้าระวังสำคัญ 3 จุด (สถานะจราจร)</label>
+            <label><input type="checkbox" data-layer="ics_pump_sandbag_deployments" /> จุดวางกำลังสูบน้ำ–กระสอบทราย 6 กลุ่มเขต</label>
+          </div>
+        </details>
+
+        <div class="map-actions">
+          <select id="input-basemap" title="เลือกแผนที่ฐาน">
+            <option value="osm" selected>แผนที่ถนน (OSM)</option>
+            <option value="satellite">ดาวเทียม (Esri)</option>
+            <option value="topo">ภูมิประเทศ (OpenTopo)</option>
+          </select>
+          <div class="zoom-controls">
+            <button id="btn-zoom-in" type="button" title="ซูมเข้า">+</button>
+            <button id="btn-zoom-out" type="button" title="ซูมออก">-</button>
+            <button id="btn-zoom-reset" type="button" title="รีเซ็ตมุมมอง">รีเซ็ต</button>
+            <button id="btn-expand-map" type="button" title="ขยายแผนที่กว้างเต็มจอ">⛶ ขยายแผนที่</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="gis-map"></div>
+
+      <div class="map-footer">
+        <div class="legend">
+          <span>ความสูง (ม.รทก.):</span>
+          <span><i class="dot" style="background:#0ea5e9"></i>&lt;0.8</span>
+          <span><i class="dot" style="background:#22c55e"></i>0.8–1.5</span>
+          <span><i class="dot" style="background:#84cc16"></i>1.5–2.5</span>
+          <span><i class="dot" style="background:#eab308"></i>2.5–4.0</span>
+          <span><i class="dot" style="background:#f97316"></i>4.0–6.0</span>
+          <span><i class="dot" style="background:#b91c1c"></i>&gt;6.0</span>
+          <span>|</span>
+          <span><i class="dot" style="background:#7e22ce"></i>ขอบเขต 50 เขต กทม.</span>
+          <span><i class="dot" style="background:#1d4ed8"></i>แม่น้ำ/คลองจริง OSM</span>
+        </div>
+        <div id="coords-readout">EPSG:4326 | เลื่อนเมาส์บนแผนที่เพื่อดูพิกัดและความสูง (ม.รทก.)</div>
+      </div>
+
+      <div id="feature-inspector" class="inspector-box">
+        <div class="inspector-title">ตัวตรวจดูข้อมูลเชิงพื้นที่ (Feature Inspector)</div>
+        <div class="inspector-note">คลิกบนเขตใดก็ได้ใน 50 เขต กทม. หรือจุดอ้างอิงจริง เพื่อดูความสูง (m MSL), ระยะห่างคลอง และแหล่งอ้างอิง</div>
+      </div>
+      <details id="verified-sources-details" class="sources-details"></details>
+    </section>
+
+    <section class="panel panel-side" aria-label="ศูนย์สถานการณ์ ICS และทางลัดประเมินน้ำท่วม กรุงเทพมหานคร">
+      <div class="quick-nav-cards tech-only">
+        <a class="quick-nav-card" href="./rain-flood.html">
+          <div class="quick-nav-title">🌧️ จำลองน้ำท่วมจากกราฟฝน 12 ชม.</div>
+          <div class="quick-nav-desc">ป้อนปริมาณฝนทีละ 15 นาที (48 ช่วง) ดูผล 14 ลำน้ำหลัก &amp; 6 กลุ่มเขต</div>
+        </a>
+        <a class="quick-nav-card msl-card" href="./msl-flood.html">
+          <div class="quick-nav-title">🌊 ประเมินน้ำท่วม ม.รทก.</div>
+          <div class="quick-nav-desc">ปรับระดับน้ำ 0.0–6.0 ม.รทก. เทียบคันกั้นน้ำเจ้าพระยา &amp; 17 จุด กทม.</div>
+        </a>
+      </div>
+
+      <div class="panel-tabs tech-only">
+        <button class="panel-tab active" data-tab="ics-command" type="button">บัญชาการ ICS</button>
+        <button class="panel-tab" data-tab="risk-action" type="button">พื้นที่เสี่ยง 6 กลุ่มเขต &amp; ปฏิบัติการ</button>
+        <button class="panel-tab" data-tab="governance" type="button">แหล่งอ้างอิง &amp; มาตรฐาน</button>
+      </div>
+
+      <div id="tab-ics-command">
+        <div id="ics-command-panel"></div>
+      </div>
+
+      <div id="tab-risk-action" style="display:none;">
+        <div id="village-risk-list" class="village-list tech-only"></div>
+        <div id="action-center-content"></div>
+      </div>
+
+      <div id="tab-governance" style="display:none;">
+        <div id="governance-panel"></div>
+      </div>
+
+      <div id="citizen-emergency-panel" class="citizen-emergency-panel"></div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script type="module" src="./js/main.js?v=20261207bkk1"></script>
+</body>
+</html>
